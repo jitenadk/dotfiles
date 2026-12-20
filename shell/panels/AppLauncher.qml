@@ -112,6 +112,7 @@ Item {
             selectionColor: Theme.accent
             clip: true
             focus: true
+            text: Panels.query
             Component.onCompleted: forceActiveFocus()
             Keys.onDownPressed: list.incrementCurrentIndex()
             Keys.onUpPressed: list.decrementCurrentIndex()

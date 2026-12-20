@@ -6,9 +6,11 @@ import Quickshell.Hyprland
 Singleton {
     property string current: ""
     property string screen: ""
-    function toggle(name: string) {
+    property string query: ""   // what the launcher starts with
+    function toggle(name: string, text = "") {
         if (current === name) return close();
         screen = Hyprland.focusedMonitor?.name ?? Quickshell.screens[0].name;
+        query = text;
         current = name;
     }
     function close() { current = ""; }
