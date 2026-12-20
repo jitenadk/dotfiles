@@ -32,9 +32,26 @@ Icon names: https://fonts.google.com/icons
 Type to find apps. `>` commands and themes, `;` clipboard, `=` calculator.
 
 ## Keybinds
-    qs -p ~/dotfiles/shell ipc call panel toggle launcher   # or control, settings, session
-    qs -p ~/dotfiles/shell ipc call brightness up           # or down
+| Keys | Does |
+|---|---|
+| `SUPER+Space` / `SUPER+V` | launcher / clipboard |
+| `SUPER+N` / `SUPER+K` | control center / settings |
+| `SUPER+Return` `W` `C` `E` | terminal, browser, editor, files |
+| `SUPER+Q` / `SUPER+F` | close / fullscreen |
+| `SUPER+1..0`, with `SHIFT` | go to workspace, send window there |
+| `SUPER+S` / `SUPER+D` / `SUPER+R` | scratchpad / chat / to-do |
+| `Print` / `SUPER+SHIFT+S` | screenshot of the screen / an area |
+| `SUPER+L` / `SUPER+SHIFT+L` | lock / sleep |
+| `CTRL+ALT+Delete` | power menu |
+
+All of them are in `hypr/keybinds.lua`.
+
+## Use it full-time
+`./install.sh` links `~/.config/hypr` to `hypr/` and keeps the old folder. Then log out and in.
+`./install.sh --undo` goes back. If the desktop won't start, press `CTRL+ALT+F3`, log in and run the undo there.
+Don't run `caelestia update` while it's installed: it would write into this repo.
 
 ## Needs
-Hyprland, Quickshell, matugen, cliphist, wl-clipboard, libqalculate, brightnessctl, hyprlock, uwsm,
+Hyprland, Quickshell, matugen, cliphist, wl-clipboard, libqalculate, brightnessctl, hyprlock, hypridle, uwsm,
+grim, slurp, swappy, jq, gpu-screen-recorder, hyprpicker, polkit-gnome, gnome-keyring, trash-cli,
 and the fonts Rubik and Material Symbols Rounded. `try.sh` also expects Caelestia to be installed.

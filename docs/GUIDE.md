@@ -24,6 +24,30 @@ system         -> services -+               --> panels  (open from the edges)
 | `shell/widgets/` | Things on the bar, one file each | change or add a bar item |
 | `shell/panels/` | Launcher, control center, settings, and so on | change or add a panel |
 
+## The Hyprland files
+Hyprland manages windows and keys; the shell draws the bar and panels.
+
+| File in `hypr/` | Job |
+|---|---|
+| `hyprland.lua` | Starting point; loads the others |
+| `settings.lua` | **Start here:** apps, gaps, rounding, touchpad, colours |
+| `keybinds.lua` | Every shortcut |
+| `rules.lua` | Which windows float, are see-through, or open on a hidden workspace |
+| `look.lua` / `input.lua` / `env.lua` | Animations and blur / keyboard and touchpad / environment |
+| `autostart.lua` | What starts when you log in |
+| `hyprlock.conf` / `hypridle.conf` | Lock screen / when to lock, turn the screen off and sleep |
+| `scripts/` | Screenshots and recording |
+
+Add a shortcut in `keybinds.lua`:
+```lua
+bind("SUPER + G", "steam")                 -- run a program
+bind("SUPER + B", shell("control"))        -- open something in our shell
+```
+The names `shell(...)` accepts are listed in `shell/services/Shortcuts.qml`.
+
+Check your changes before logging out:
+`Hyprland --verify-config --config ~/dotfiles/hypr/hyprland.lua`
+
 ## "I want to change..."
 | What | File |
 |---|---|
@@ -34,7 +58,7 @@ system         -> services -+               --> panels  (open from the edges)
 | The quick toggles | `panels/ControlCenter.qml` (`Toggle`) |
 | The power menu | `panels/SessionMenu.qml`; its commands are in `settings.json` |
 | The clock format | `widgets/Clock.qml` |
-| What a keybind can call | `services/Ipc.qml` |
+| What a keybind can call | `services/Shortcuts.qml` (or `services/Ipc.qml` for terminal commands) |
 
 ## QML in one minute
 ```qml
