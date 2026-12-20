@@ -1,0 +1,54 @@
+{
+    "appearance": {
+        "animationSpeed": 1,
+        "font": "Rubik",
+        "fontSize": 13,
+        "opacity": 1,
+        "rounding": 16,
+        "theme": "wallpaper"
+    },
+    "apps": {
+        "terminal": "foot"
+    },
+    "bar": {
+        "center": [
+            "ActiveWindow"
+        ],
+        "end": [
+            "Media",
+            "Tray",
+            "Clock",
+            "Status",
+            "Session"
+        ],
+        "position": "left",
+        "start": [
+            "Launcher",
+            "Workspaces",
+            "SysMon"
+        ],
+        "thickness": 48,
+        "workspaces": 5
+    },
+    "frame": {
+        "enabled": true,
+        "rounding": 22,
+        "thickness": 10
+    },
+    "notifications": {
+        "doNotDisturb": false,
+        "timeout": 5000
+    },
+    "session": {
+        "lock": "hyprlock",
+        "logout": "uwsm stop",
+        "reboot": "systemctl reboot",
+        "shutdown": "systemctl poweroff",
+        "suspend": "systemctl suspend"
+    },
+    "wallpaper": {
+        "enabled": true,
+        "folder": "~/Pictures/Wallpapers",
+        "path": "~/Pictures/Wallpapers/floating-islands-fantasy-landscape.jpg"
+    }
+}

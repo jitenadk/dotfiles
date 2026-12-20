@@ -1,0 +1,123 @@
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Quickshell.Widgets
+import Qt.labs.folderlistmodel
+import qs.components
+import qs.config
+import qs.services
+
+// Type to find apps.  ">" commands and themes   ";" clipboard   "=" calculator
+Item {
+    id: root
+    property var clips: []
+    property string answer: ""
+    readonly property string query: input.text
+    readonly property string mode: [">", ";", "="].includes(query[0]) ? query[0] : ""
+    readonly property string term: (mode ? query.slice(1) : query).trim().toLowerCase()
+
+    FolderListModel { id: themes; folder: Qt.resolvedUrl("../themes"); nameFilters: ["*.json"]; showDirs: false }
+    Process {
+        running: true
+        command: ["cliphist", "list"]
+        stdout: StdioCollector { onStreamFinished: root.clips = text.split("\n").filter(l => l).slice(0, 200) }
+    }
+    Process { id: calc; stdout: StdioCollector { onStreamFinished: root.answer = text.trim() } }
+    Timer {
+        id: calcDelay
+        interval: 150
+        onTriggered: { calc.running = false; calc.command = ["qalc", "-t", "--", root.term]; calc.running = true; }
+    }
+    onTermChanged: { list.currentIndex = 0; if (mode === "=" && term) calcDelay.restart(); }
+
+    function score(name, other) {
+        const n = name.toLowerCase();
+        if (n.startsWith(term)) return 3;
+        if (n.split(/[\s-]+/).some(w => w.startsWith(term))) return 2;
+        return n.includes(term) ? 1 : other.toLowerCase().includes(term) ? 0.5 : 0;
+    }
+    readonly property var results: {
+        if (mode === "=") return term && answer ? [{ name: answer, hint: "Enter to copy", icon: "calculate", run: () => Quickshell.execDetached(["wl-copy", "--", answer]) }] : [];
+        if (mode === ";") return clips.filter(c => c.toLowerCase().includes(term)).slice(0, 50).map(c => ({
+            name: c.replace(/^\d+\t/, ""), hint: "", icon: "content_paste",
+            run: () => Quickshell.execDetached(["sh", "-c", 'printf "%s" "$1" | cliphist decode | wl-copy', "sh", c])
+        }));
+        if (mode === ">") {
+            const cmds = [
+                { name: "Settings", hint: "Customize the shell", icon: "settings", run: () => Panels.toggle("settings"), keep: true },
+                { name: "Power menu", hint: "Lock, log out, shut down", icon: "power_settings_new", run: () => Panels.toggle("session"), keep: true },
+                { name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper" }
+            ];
+            for (let i = 0; i < themes.count; i++) {
+                const t = themes.get(i, "fileBaseName");
+                cmds.push({ name: "Theme: " + t, hint: "", icon: "palette", run: () => Config.appearance.theme = t });
+            }
+            return cmds.filter(c => c.name.toLowerCase().includes(term));
+        }
+        return DesktopEntries.applications.values.filter(a => !a.noDisplay)
+            .map(a => ({ s: term ? score(a.name, a.genericName + " " + a.keywords.join(" ")) : 1, a }))
+            .filter(x => x.s > 0).sort((x, y) => y.s - x.s || x.a.name.localeCompare(y.a.name))
+            .map(x => ({ name: x.a.name, hint: x.a.comment || x.a.genericName, image: x.a.icon, run: () => launch(x.a) }));
+    }
+    function launch(app) {
+        if (app.runInTerminal) Quickshell.execDetached({ command: [Config.apps.terminal, ...app.command], workingDirectory: app.workingDirectory });
+        else app.execute();
+    }
+    function activate(i) {
+        const r = results[i];
+        if (!r) return;
+        if (!r.keep) Panels.close();
+        r.run();
+    }
+
+    ListView {
+        id: list
+        anchors { left: parent.left; right: parent.right; top: parent.top; bottom: box.top; margins: 14 }
+        clip: true
+        spacing: 4
+        model: root.results
+        highlightMoveDuration: Theme.dur(120)
+        highlight: Rectangle { radius: Theme.radius; color: Theme.surface }
+        delegate: Item {
+            id: entry
+            required property var modelData
+            required property int index
+            width: ListView.view.width
+            height: 52
+            IconImage { visible: entry.modelData.image !== undefined; x: 12; anchors.verticalCenter: parent.verticalCenter; implicitSize: 32; source: entry.modelData.image ? Quickshell.iconPath(entry.modelData.image, "application-x-executable") : "" }
+            Icon { visible: entry.modelData.icon !== undefined; x: 12; width: 32; anchors.verticalCenter: parent.verticalCenter; text: entry.modelData.icon ?? ""; color: Theme.accent }
+            Column {
+                anchors { left: parent.left; leftMargin: 58; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                Label { width: parent.width; text: entry.modelData.name; maximumLineCount: 1 }
+                Label { width: parent.width; visible: text; text: entry.modelData.hint ?? ""; color: Theme.subtext; font.pixelSize: Theme.fs - 2; maximumLineCount: 1 }
+            }
+            MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: list.currentIndex = entry.index; onClicked: root.activate(entry.index) }
+        }
+        Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : "No results"; color: Theme.subtext }
+    }
+    Rectangle {
+        id: box
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 14 }
+        height: 46
+        radius: Math.min(height / 2, Theme.radius)
+        color: Theme.surface
+        Icon { id: glass; x: 14; anchors.verticalCenter: parent.verticalCenter; text: "search"; color: Theme.subtext }
+        Label { anchors.fill: input; visible: !input.text; text: "Search apps    > commands    ; clipboard    = calculate"; color: Theme.subtext }
+        TextInput {
+            id: input
+            anchors { left: glass.right; right: parent.right; margins: 12; top: parent.top; bottom: parent.bottom }
+            verticalAlignment: TextInput.AlignVCenter
+            font { family: Config.appearance.font; pixelSize: Theme.fs + 1 }
+            color: Theme.text
+            selectionColor: Theme.accent
+            clip: true
+            focus: true
+            Component.onCompleted: forceActiveFocus()
+            Keys.onDownPressed: list.incrementCurrentIndex()
+            Keys.onUpPressed: list.decrementCurrentIndex()
+            Keys.onTabPressed: list.incrementCurrentIndex()
+            Keys.onEscapePressed: Panels.close()
+            onAccepted: root.activate(list.currentIndex)
+        }
+    }
+}

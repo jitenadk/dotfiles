@@ -1,0 +1,11 @@
+{
+    "bg": "#eff1f5",
+    "surface": "#dce0e8",
+    "surfaceHigh": "#ccd0da",
+    "text": "#4c4f69",
+    "subtext": "#5c5f77",
+    "accent": "#7287fd",
+    "onAccent": "#eff1f5",
+    "secondary": "#179299",
+    "error": "#d20f39"
+}

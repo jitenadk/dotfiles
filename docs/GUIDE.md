@@ -1,0 +1,113 @@
+# How this shell works
+
+## The idea
+Every file has one job, and they connect like this:
+
+```
+settings.json <-> Config  --+
+themes/*.json  -> Theme   --+--> components --> widgets (on the bar)
+system         -> services -+               --> panels  (open from the edges)
+```
+
+- **Config** holds your choices, **Theme** your colours, **services** what the computer is doing.
+- Widgets and panels only *display* those and call their functions.
+- QML updates itself. If a label says `text: Audio.volume`, it changes whenever the volume does.
+
+## The folders
+| Folder | Job | Edit it when you want to... |
+|---|---|---|
+| `shell/shell.qml` | Starting point; creates the windows for each screen | add a whole new window |
+| `shell/config/` | `Config.qml` (settings) and `Theme.qml` (colours) | add a setting or a colour |
+| `shell/themes/` | One JSON file of 9 colours per theme | add a theme |
+| `shell/services/` | Talk to the system: audio, network, media, notifications | show new information |
+| `shell/components/` | Reusable parts: Button, Label, Icon, Slider, Pill, Drawer | restyle everything at once |
+| `shell/widgets/` | Things on the bar, one file each | change or add a bar item |
+| `shell/panels/` | Launcher, control center, settings, and so on | change or add a panel |
+
+## "I want to change..."
+| What | File |
+|---|---|
+| How all buttons look | `components/Button.qml` |
+| The curved shape and opening animation of panels | `components/Drawer.qml` |
+| Which edge a panel opens from, and its size | `panels/ShellWindow.qml` |
+| What the launcher can do | `panels/AppLauncher.qml` (`results`) |
+| The quick toggles | `panels/ControlCenter.qml` (`Toggle`) |
+| The power menu | `panels/SessionMenu.qml`; its commands are in `settings.json` |
+| The clock format | `widgets/Clock.qml` |
+| What a keybind can call | `services/Ipc.qml` |
+
+## QML in one minute
+```qml
+import qs.components              // use files from shell/components
+import qs.config
+
+Button {                          // an object
+    property int count: 0         // your own variable
+    icon: "add"                   // set a property
+    text: "Clicked " + count      // updates whenever count changes
+    tint: Theme.accent
+    onClicked: count++            // runs when clicked
+}
+```
+`id: name` lets other lines in the same file refer to an object. A file called
+`Foo.qml` can be used as `Foo {}`. Files starting with `pragma Singleton`
+(Config, Theme and most services) exist once and are used by name from anywhere.
+
+## Walkthrough: a widget with its own setting
+**1. Add the setting** in `config/Config.qml`, inside the `bar` block:
+```qml
+property string greeting: "Hi"
+```
+**2. Create** `widgets/Greeting.qml`:
+```qml
+import qs.components
+import qs.config
+import qs.services
+
+Button {
+    text: Config.bar.greeting
+    tint: Theme.accent
+    onClicked: Panels.toggle("control")
+}
+```
+**3. Show it:** Settings > Widgets > pick a section > Greeting.
+
+**4. Change it:** edit `"greeting"` in `settings.json` and save.
+
+To put it in the Settings panel too, copy a similar `Choice`, `Range` or `Switch`
+line in `panels/Settings.qml`. The left bar is narrow, so keep text short or use an icon.
+
+## Add a panel
+1. Create `panels/MyPanel.qml` with an `Item { }` as its root.
+2. In `panels/ShellWindow.qml`, copy a `Drawer { }` block. Change `edge`, the anchors,
+   the size, the name in `open: win.panel === "mypanel"`, and the content.
+3. Open it with `Panels.toggle("mypanel")`, or from a terminal:
+   `qs -p ~/dotfiles/shell ipc call panel toggle mypanel`
+
+## Add a theme
+Copy `themes/nord.json` to a new name and change the colours. It appears in Settings.
+
+## When something breaks
+- Run `./try.sh` and read that terminal: errors name the file and line, like `@panels/Bar.qml[12:5]`.
+- Saving a QML file reloads the shell. If it doesn't, save again.
+- If a saved file has an error, the message is in the terminal. Fix it and save again.
+- `console.log("here", value)` prints to the same terminal.
+- `git diff` shows what you changed. `git restore <file>` throws away that file's changes for good.
+
+## Save your work to GitHub
+```sh
+cd ~/dotfiles
+git status                  # what changed
+git add -A
+git commit -m "Add greeting widget"
+git push
+```
+Commit after each small change that works, so there's always a good version to go back to.
+For a big experiment, use a branch: `git switch -c lockscreen`.
+
+Never put passwords or API keys in these files.
+
+## Learn more
+- Quickshell: https://quickshell.org/docs/
+- QML: https://doc.qt.io/qt-6/qmlapplications.html
+- Icon names: https://fonts.google.com/icons

@@ -1,0 +1,79 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+// Colours from themes/<name>.json, or generated from the wallpaper by matugen.
+Singleton {
+    id: root
+    readonly property string generated: Quickshell.statePath("wallpaper-theme.json")
+    property var c: ({ bg: "#1e1e2e", surface: "#313244", surfaceHigh: "#45475a", text: "#cdd6f4",
+        subtext: "#a6adc8", accent: "#b4befe", onAccent: "#1e1e2e", secondary: "#94e2d5", error: "#f38ba8" })
+
+    property color bg: c.bg
+    property color surface: c.surface
+    property color surfaceHigh: c.surfaceHigh
+    property color text: c.text
+    property color subtext: c.subtext
+    property color accent: c.accent
+    property color onAccent: c.onAccent
+    property color secondary: c.secondary
+    property color error: c.error
+    readonly property color panel: Qt.alpha(bg, Config.appearance.opacity)
+
+    Behavior on bg { ColorAnimation { duration: 300 } }
+    Behavior on surface { ColorAnimation { duration: 300 } }
+    Behavior on text { ColorAnimation { duration: 300 } }
+    Behavior on accent { ColorAnimation { duration: 300 } }
+
+    readonly property int fs: Config.appearance.fontSize
+    readonly property int radius: Config.appearance.rounding
+    readonly property var curve: [0.05, 0.7, 0.1, 1, 1, 1]
+    function dur(ms: int): int {
+        const s = Config.appearance.animationSpeed;
+        return s <= 0 ? 0 : ms / s;
+    }
+
+    FileView {
+        id: file
+        path: Config.appearance.theme === "wallpaper" ? root.generated
+            : Quickshell.shellPath("themes/" + Config.appearance.theme + ".json")
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: {
+            try { root.c = Object.assign({}, root.c, JSON.parse(text())); }
+            catch (e) { console.warn("Theme is not valid JSON:", path, e); }
+        }
+    }
+
+    readonly property string source: Config.appearance.theme === "wallpaper" ? Config.expand(Config.wallpaper.path) : ""
+    onSourceChanged: generate()
+    Component.onCompleted: generate()
+    function generate() {
+        if (!source) return;
+        matugen.running = false;
+        matugen.command = ["matugen", "image", source, "--json", "hex", "--dry-run", "-m", "dark", "--source-color-index", "0"];
+        matugen.running = true;
+    }
+    FileView { id: output; path: root.generated; printErrors: false }
+    Process {
+        id: matugen
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (!text.trim()) return;
+                try {
+                    const all = JSON.parse(text).colors;
+                    const pick = n => { const v = (all[n].dark ?? all[n].default); return v.color ?? v; };
+                    output.setText(JSON.stringify({
+                        bg: pick("surface"), surface: pick("surface_container_high"),
+                        surfaceHigh: pick("surface_container_highest"), text: pick("on_surface"),
+                        subtext: pick("on_surface_variant"), accent: pick("primary"), onAccent: pick("on_primary"),
+                        secondary: pick("tertiary"), error: pick("error")
+                    }, null, 4));
+                    file.reload();
+                } catch (e) { console.warn("Could not read matugen colours:", e); }
+            }
+        }
+    }
+}
