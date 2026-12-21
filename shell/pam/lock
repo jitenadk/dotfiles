@@ -1,0 +1,2 @@
+# Password check for the lock screen, the same as hyprlock uses
+auth        include     login

@@ -90,7 +90,6 @@ Singleton {
                 property list<int> warnAt: [20, 10, 5]
             }
             property JsonObject session: JsonObject {
-                property string lock: "hyprlock"
                 property string logout: "uwsm stop"
                 property string suspend: "systemctl suspend"
                 property string reboot: "systemctl reboot"

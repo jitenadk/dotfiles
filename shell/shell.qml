@@ -16,6 +16,7 @@ ShellRoot {
         }
     }
     Ipc {}
+    Lock {}
     Shortcuts {}
     // Start these now, so warnings and recording state work before any panel opens
     readonly property var services: [Battery, Toggles]

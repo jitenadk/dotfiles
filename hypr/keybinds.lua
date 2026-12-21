@@ -159,8 +159,10 @@ bind("XF86MonBrightnessUp", shell("brightnessUp"), both)
 bind("XF86MonBrightnessDown", shell("brightnessDown"), both)
 
 -------------------- Lock and sleep --------------------
--- SUPER+ALT+L restarts the lock screen if it ever crashes
-bind({ "SUPER + L", "SUPER + ALT + L" }, "pidof hyprlock || hyprlock", locked)
+-- Our lock screen, or hyprlock if the shell isn't running.
+-- SUPER+ALT+L brings up hyprlock if the lock screen ever crashes.
+bind("SUPER + L", "qs -p " .. s.shell .. " ipc call lock lock || pidof hyprlock || hyprlock", locked)
+bind("SUPER + ALT + L", "pidof hyprlock || hyprlock", locked)
 bind("SUPER + SHIFT + L", "systemctl suspend", locked)  -- hypridle locks first
 
 -- Types the newest clipboard entry, for places that block pasting

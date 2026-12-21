@@ -26,7 +26,8 @@ Item {
                 onClicked: {
                     if (modelData.ask && !active) { root.armed = modelData.id; return; }
                     Panels.close();
-                    Quickshell.execDetached(["sh", "-c", Config.session[modelData.id]]);
+                    if (modelData.id === "lock") LockState.locked = true;
+                    else Quickshell.execDetached(["sh", "-c", Config.session[modelData.id]]);
                 }
             }
         }
