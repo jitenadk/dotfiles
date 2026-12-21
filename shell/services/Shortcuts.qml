@@ -26,8 +26,10 @@ Scope {
     Key { name: "wallpaperRandom"; onPressed: Wallpapers.random() }
     Key { name: "focusTimer"; onPressed: Focus.toggle() }
     Key { name: "clearNotifications"; onPressed: Notifs.clear() }
-    Key { name: "brightnessUp"; onPressed: Brightness.set(Brightness.value + 0.05) }
-    Key { name: "brightnessDown"; onPressed: Brightness.set(Brightness.value - 0.05) }
+    Key { name: "volumeUp"; onPressed: Audio.up() }
+    Key { name: "volumeDown"; onPressed: Audio.down() }
+    Key { name: "brightnessUp"; onPressed: Brightness.up() }
+    Key { name: "brightnessDown"; onPressed: Brightness.down() }
     Key { name: "mediaToggle"; onPressed: Player.active?.togglePlaying() }
     Key { name: "mediaNext"; onPressed: Player.active?.next() }
     Key { name: "mediaPrevious"; onPressed: Player.active?.previous() }

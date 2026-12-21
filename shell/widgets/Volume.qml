@@ -10,5 +10,5 @@ Pill {
     Icon { text: Audio.icon }
     Label { text: Math.round(Audio.volume * 100); font.pixelSize: Theme.fs - 2; color: Theme.subtext }
     TapHandler { acceptedButtons: Qt.LeftButton | Qt.RightButton; onTapped: (p, b) => b === Qt.RightButton ? Panels.toggle("control", "sound") : Audio.toggleMute() }
-    WheelHandler { onWheel: e => Audio.setVolume(Audio.volume + (e.angleDelta.y > 0 ? 0.05 : -0.05)) }
+    WheelHandler { onWheel: e => e.angleDelta.y > 0 ? Audio.up() : Audio.down() }
 }

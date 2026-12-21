@@ -5,7 +5,8 @@ import qs.components
 import qs.config
 import qs.services
 
-// Network, Bluetooth, volume and battery. Click for the control center.
+// Network, Bluetooth, volume and battery. Click an icon for its menu; scroll on the
+// speaker for volume, on the battery for brightness.
 Pill {
     id: root
     padding: 9
@@ -30,7 +31,7 @@ Pill {
     Entry {
         text: Audio.icon
         onClicked: Audio.toggleMute()
-        onScrolled: d => Audio.setVolume(Audio.volume + (d > 0 ? 0.05 : -0.05))
+        onScrolled: d => d > 0 ? Audio.up() : Audio.down()
     }
     Entry {
         visible: root.battery?.isLaptopBattery ?? false
@@ -39,6 +40,7 @@ Pill {
         color: !root.charging && root.percent <= 25 ? Theme.error : Theme.text
         filled: true
         onClicked: Panels.toggle("control")
+        onScrolled: d => d > 0 ? Brightness.up() : Brightness.down()
     }
     Label { visible: root.battery?.isLaptopBattery ?? false; text: root.percent; font.pixelSize: Theme.fs - 2; color: Theme.subtext }
 }

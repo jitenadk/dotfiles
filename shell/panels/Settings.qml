@@ -326,6 +326,24 @@ Item {
         id: systemPage
         Column {
             spacing: 12
+            Title { text: "Volume and brightness" }
+            RowLayout {
+                width: parent.width
+                Label { text: "Volume"; Layout.preferredWidth: 220 }
+                Slider { Layout.fillWidth: true; implicitHeight: 14; value: Audio.muted ? 0 : Audio.volume; onMoved: v => Audio.setVolume(v) }
+                Label { text: Math.round(Audio.volume * 100); Layout.preferredWidth: 44; horizontalAlignment: Text.AlignRight; color: Theme.subtext }
+            }
+            RowLayout {
+                width: parent.width
+                visible: Brightness.available
+                Label { text: "Brightness"; Layout.preferredWidth: 220 }
+                Slider { Layout.fillWidth: true; implicitHeight: 14; value: Brightness.value; onMoved: v => Brightness.set(v) }
+                Label { text: Math.round(Brightness.value * 100); Layout.preferredWidth: 44; horizontalAlignment: Text.AlignRight; color: Theme.subtext }
+            }
+            Range { label: "Volume step (%)"; from: 1; to: 20; value: Config.controls.volumeStep; onChanged: v => Config.controls.volumeStep = v }
+            Range { label: "Brightness step (%)"; from: 1; to: 20; value: Config.controls.brightnessStep; onChanged: v => Config.controls.brightnessStep = v }
+            Switch { label: "Show the level in the bar when it changes"; on: Config.controls.osd; onToggled: Config.controls.osd = !Config.controls.osd }
+            Note { text: "One step is one key press or one scroll. Keys: volume SUPER+] and SUPER+[ (or the volume keys), mute SUPER+SHIFT+M; brightness SUPER+SHIFT+] and SUPER+SHIFT+[. Scroll on the speaker in the bar, the Volume or Brightness widget, or the level strip itself." }
             Title { text: "When you step away" }
             Range { label: "Lock after (minutes)"; from: 0; to: 60; value: Config.idle.lockAfter; onChanged: v => Config.idle.lockAfter = v }
             Range { label: "Screen off after (minutes)"; from: 0; to: 60; value: Config.idle.screenOffAfter; onChanged: v => Config.idle.screenOffAfter = v }

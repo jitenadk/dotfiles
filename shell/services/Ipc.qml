@@ -13,8 +13,17 @@ Scope {
     }
     IpcHandler {
         target: "brightness"
-        function up(): void { Brightness.set(Brightness.value + 0.05); }
-        function down(): void { Brightness.set(Brightness.value - 0.05); }
+        function up(): void { Brightness.up(); }
+        function down(): void { Brightness.down(); }
+        function set(percent: int): void { Brightness.set(percent / 100); }
+    }
+    IpcHandler {
+        target: "volume"
+        function up(): void { Audio.up(); }
+        function down(): void { Audio.down(); }
+        function set(percent: int): void { Audio.setVolume(percent / 100); }
+        function mute(): void { Audio.toggleMute(); }
+        function mic(): void { Audio.toggleMic(); }
     }
     IpcHandler {
         target: "toggle"

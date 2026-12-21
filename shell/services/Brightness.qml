@@ -1,12 +1,17 @@
 pragma Singleton
 import Quickshell
 import Quickshell.Io
+import qs.config
 
 Singleton {
     id: root
     property real value: 1
     property bool available: false
     signal changed()
+    // One step, as set in Settings > System
+    readonly property real step: (Config.controls.brightnessStep || 5) / 100
+    function up() { set(value + step); }
+    function down() { set(value - step); }
     function set(v: real) {
         value = Math.max(0.01, Math.min(1, v));
         Quickshell.execDetached(["brightnessctl", "-q", "s", Math.round(value * 100) + "%"]);

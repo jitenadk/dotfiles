@@ -23,6 +23,7 @@ Singleton {
     property alias desktop: data.desktop
     property alias idle: data.idle
     property alias timer: data.timer
+    property alias controls: data.controls
 
     readonly property bool vertical: bar.position === "left" || bar.position === "right"
 
@@ -125,6 +126,11 @@ Singleton {
             }
             property JsonObject timer: JsonObject {
                 property int minutes: 25            // focus timer length
+            }
+            property JsonObject controls: JsonObject {
+                property int volumeStep: 5          // percent per key press or scroll
+                property int brightnessStep: 5      // percent per key press or scroll
+                property bool osd: true             // show the level in the middle island when it changes
             }
             property JsonObject session: JsonObject {
                 property string logout: "uwsm stop"

@@ -1,6 +1,7 @@
 pragma Singleton
 import Quickshell
 import Quickshell.Services.Pipewire
+import qs.config
 
 Singleton {
     id: root
@@ -21,6 +22,10 @@ Singleton {
         sink.audio.muted = false;
         sink.audio.volume = Math.max(0, Math.min(1, v));
     }
+    // One step, as set in Settings > System
+    readonly property real step: (Config.controls.volumeStep || 5) / 100
+    function up() { setVolume(volume + step); }
+    function down() { setVolume(volume - step); }
     function toggleMute() { if (sink?.audio) sink.audio.muted = !sink.audio.muted; }
     function toggleMic() { if (source?.audio) source.audio.muted = !source.audio.muted; }
     PwObjectTracker { objects: [root.sink, root.source] }
