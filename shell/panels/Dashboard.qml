@@ -15,7 +15,7 @@ RowLayout {
     Component.onDestruction: SysInfo.users--
     SystemClock { id: clock; precision: SystemClock.Seconds }
 
-    component Card: Rectangle {
+    component Card: Shaped {
         Layout.fillHeight: true
         radius: Theme.radius
         color: Theme.card
@@ -60,7 +60,7 @@ RowLayout {
                 width: parent.width
                 wrapMode: Text.Wrap
                 color: Theme.subtext
-                text: !Config.weather.city ? "Set your city in Settings > Extras to see the weather." : Weather.error || "Getting the weather…"
+                text: !Config.weather.city ? "Set your city in Settings > System to see the weather." : Weather.error || "Getting the weather…"
             }
         }
     }

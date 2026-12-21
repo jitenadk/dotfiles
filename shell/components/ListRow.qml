@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // One entry in a menu list: icon, title, subtitle, and buttons on the right
-Rectangle {
+Shaped {
     id: root
     property string icon
     property string title

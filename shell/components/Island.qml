@@ -1,5 +1,6 @@
 import QtQuick
 import qs.config
+import qs.services
 
 // One floating island of the bar. It holds widgets, and can stretch into a
 // panel (open) or into a wider strip for a moment (peek, used for volume).
@@ -61,7 +62,10 @@ Item {
     }
     readonly property real a0: place(restLength)
     readonly property real a1: place(openAlong)
-    readonly property real c0: farEdge ? across - gap - thick : gap
+    // Hidden (SUPER+SHIFT+B): the islands slide off the edge, unless a panel is open
+    property real tuck: Panels.barHidden && !want ? thick + gap + 24 : 0
+    Behavior on tuck { NumberAnimation { duration: Theme.dur(450); easing.type: Easing.BezierSpline; easing.bezierCurve: Panels.barHidden ? Theme.exit : Theme.spring } }
+    readonly property real c0: (farEdge ? across - gap - thick + tuck : gap - tuck)
     readonly property real c1: farEdge ? across - gap - openAcross : gap
     readonly property real curAlong: a0 + (a1 - a0) * p
     readonly property real curLen: restLength + (openAlong - restLength) * p
@@ -77,6 +81,7 @@ Item {
 
     Glass {
         anchors.fill: parent
+        flip: root.align === "end"
         radius: root.thick / 2 + (Theme.radius + 10 - root.thick / 2) * root.q
         shadow: 0.7 + 0.5 * root.q
     }
@@ -119,7 +124,7 @@ Item {
 
         // The panel. It stays put on screen while the island grows around it.
         Loader {
-            active: root.opened
+            active: root.opened || root.want !== ""    // load at once, so early keys reach it
             sourceComponent: root.spec.item ?? null
             width: root.openW
             height: root.openH

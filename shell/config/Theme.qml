@@ -34,9 +34,18 @@ Singleton {
 
     readonly property int fs: Config.appearance.fontSize
     readonly property int radius: Config.appearance.rounding
+    // The shape of every surface. leaf: top-left and bottom-right round, the other two tight.
+    // corner(r, i): the radius of corner i (0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left)
+    readonly property string shape: Config.appearance.shape
+    function corner(r: real, i: int): real {
+        if (shape === "round") return r;
+        if (shape === "square") return Math.min(r, 3);
+        return i % 2 === 0 ? r : Math.min(r, Math.max(3, r * 0.28));
+    }
     // Motion. spring: opens with a small overshoot. exit: leaves quickly. smooth: everything else
     readonly property var curve: [0.05, 0.7, 0.1, 1, 1, 1]
-    readonly property var spring: [0.2, 1.22, 0.32, 1, 1, 1]
+    readonly property bool calm: Config.appearance.motion === "calm"
+    readonly property var spring: calm ? [0.22, 0.9, 0.3, 1, 1, 1] : [0.2, 1.22, 0.32, 1, 1, 1]
     readonly property var exit: [0.4, 0, 0.85, 0.25, 1, 1]
     readonly property var smooth: [0.25, 0.1, 0.1, 1, 1, 1]
     function dur(ms: int): int {

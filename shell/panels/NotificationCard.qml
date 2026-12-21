@@ -4,7 +4,7 @@ import Quickshell.Widgets
 import qs.components
 import qs.config
 
-Rectangle {
+Shaped {
     id: root
     required property var notif
     readonly property string image: notif?.image || (notif?.appIcon ? Quickshell.iconPath(notif.appIcon, true) : "")

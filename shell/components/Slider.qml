@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // A rounded bar you drag or scroll. The filled part follows smoothly.
-Rectangle {
+Shaped {
     id: root
     property real value: 0   // 0..1
     property string icon: ""
@@ -11,7 +11,7 @@ Rectangle {
     implicitWidth: 200
     radius: height / 2
     color: Theme.tint
-    Rectangle {
+    Shaped {
         id: fill
         height: parent.height
         width: Math.max(height, parent.width * Math.min(1, root.value))
