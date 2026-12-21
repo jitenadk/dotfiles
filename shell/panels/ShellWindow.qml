@@ -27,6 +27,7 @@ PanelWindow {
         Region { item: centerIsland }
         Region { item: endIsland }
         Region { item: popups }
+        Region { item: hover.on ? hover : null }
     }
 
     // While on, the screen doesn't lock or turn off by itself
@@ -42,7 +43,8 @@ PanelWindow {
         Rectangle {
             anchors.fill: parent
             color: "black"
-            opacity: ["launcher", "settings"].includes(win.panel) ? 0.25 : 0
+            opacity: ["launcher", "settings", "keys"].includes(win.panel) ? Config.appearance.dim
+                : win.panel === "sidebar" ? Config.appearance.dim * 0.5 : 0
             Behavior on opacity { NumberAnimation { duration: Theme.dur(300) } }
         }
         MouseArea { anchors.fill: parent; enabled: win.panel !== ""; onClicked: Panels.close() }
@@ -56,11 +58,12 @@ PanelWindow {
             id: centerIsland
             align: "center"
             names: Config.bar.center
-            want: ["launcher", "dashboard", "settings"].includes(win.panel) ? win.panel : ""
+            want: ["launcher", "dashboard", "settings", "keys"].includes(win.panel) ? win.panel : ""
             peek: Osd.showing && !win.panel
             peekItem: Component { OsdPeek {} }
             panels: ({
-                launcher: { w: 660, h: Math.min(540, win.room), item: launcher },
+                launcher: { w: Math.min(Config.launcher.width, win.width - 40), h: Math.min(Config.launcher.height, win.room), item: launcher },
+                keys: { w: Math.min(900, win.width - 40), h: Math.min(620, win.room), item: keys },
                 dashboard: { w: Math.min(1040, win.width - 40), h: Math.min(350, win.room), item: dashboard },
                 settings: { w: Math.min(880, win.width - 40), h: Math.min(620, win.room), item: settings }
             })
@@ -80,15 +83,22 @@ PanelWindow {
         Component { id: settings; Settings {} }
         Component { id: control; ControlCenter {} }
         Component { id: session; SessionMenu {} }
+        Component { id: keys; KeysPanel {} }
+
+        SidePanel { open: win.panel === "sidebar" }
+
+        // Details about the bar widget under the mouse
+        HoverCard { id: hover; area: full; allowed: !win.panel }
 
         NotificationPopups {
             id: popups
-            anchors {
-                right: parent.right; top: parent.top
-                rightMargin: Config.inset("right") + 12
-                topMargin: Config.inset("top") + 12
-            }
-            hidden: win.panel === "control"
+            readonly property string at: Config.notifications.position
+            readonly property bool onLeft: at.endsWith("left")
+            readonly property bool onBottom: at.startsWith("bottom")
+            fromLeft: onLeft
+            x: onLeft ? Config.inset("left") + 12 : parent.width - width - Config.inset("right") - 12
+            y: onBottom ? parent.height - height - Config.inset("bottom") - 12 : Config.inset("top") + 12
+            hidden: win.panel === "control" || win.panel === "sidebar"
         }
     }
 }

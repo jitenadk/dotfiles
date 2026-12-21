@@ -20,7 +20,7 @@ Singleton {
             n.tracked = true;
             n.closed.connect(() => root.hide(n));
             if (!Config.notifications.doNotDisturb || n.urgency === NotificationUrgency.Critical)
-                root.popups = [n, ...root.popups].slice(0, 4);
+                root.popups = [n, ...root.popups].slice(0, Math.max(1, Config.notifications.max));
         }
     }
 }

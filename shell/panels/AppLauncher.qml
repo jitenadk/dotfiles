@@ -17,12 +17,6 @@ Item {
     readonly property string mode: [">", ";", "=", ":", "#", "?"].includes(query[0]) ? query[0] : ""
     readonly property string term: (mode ? query.slice(1) : query).trim().toLowerCase()
 
-    FolderListModel {
-        id: papers
-        folder: "file://" + Config.expand(Config.wallpaper.folder)
-        nameFilters: ["*.jpg", "*.jpeg", "*.png", "*.webp"]
-        showDirs: false
-    }
     FolderListModel { id: themes; folder: Qt.resolvedUrl("../themes"); nameFilters: ["*.json"]; showDirs: false }
     Process {
         running: true
@@ -68,11 +62,17 @@ Item {
                 { name: "Settings", hint: "Customize the shell", icon: "settings", run: () => Panels.toggle("settings"), keep: true },
                 { name: "Power menu", hint: "Lock, log out, shut down", icon: "power_settings_new", run: () => Panels.toggle("session"), keep: true },
                 { name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper" },
-                { name: "Wallpaper: random", hint: "From " + Config.wallpaper.folder, icon: "shuffle", run: () => {
-                    if (papers.count) Config.wallpaper.path = Config.shorten(papers.get(Math.floor(Math.random() * papers.count), "filePath"));
-                } },
+                { name: "Wallpaper: random", hint: "From " + Config.wallpaper.folder, icon: "shuffle", run: () => Wallpapers.random() },
                 { name: "Dashboard", hint: "Time, weather, calendar, music", icon: "dashboard", run: () => Panels.toggle("dashboard"), keep: true },
-                { name: "Record screen", hint: Toggles.recording ? "Stop recording" : "Start recording", icon: "screen_record", run: () => Toggles.toggleRecording() }
+                { name: "Record screen", hint: Toggles.recording ? "Stop recording" : "Start recording", icon: "screen_record", run: () => Toggles.toggleRecording() },
+                { name: "Side panel", hint: "Notifications, notes, focus timer, system", icon: "right_panel_open", run: () => Panels.open("sidebar"), keep: true },
+                { name: "Notes", hint: "Quick notes in the side panel", icon: "edit_note", run: () => Panels.open("sidebar", "notes"), keep: true },
+                { name: "Focus timer: start " + Config.timer.minutes + " minutes", hint: "Counts down, then notifies you", icon: "timer", run: () => Focus.start(Config.timer.minutes) },
+                { name: "Keys", hint: "Every keyboard shortcut", icon: "keyboard", run: () => Panels.open("keys"), keep: true },
+                { name: "Wallpaper: next", hint: "From " + Config.wallpaper.folder, icon: "skip_next", run: () => Wallpapers.next() },
+                { name: "Hide the bar", hint: "Super + Shift + B brings it back", icon: "vertical_align_top", run: () => Panels.barHidden = true },
+                { name: "Do not disturb", hint: Config.notifications.doNotDisturb ? "On: turn off" : "Off: turn on", icon: "notifications_off", run: () => Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb },
+                { name: "Lock", hint: "Lock the screen", icon: "lock", run: () => LockState.locked = true }
             ];
             for (let i = 0; i < themes.count; i++) {
                 const t = themes.get(i, "fileBaseName");
@@ -106,7 +106,7 @@ Item {
         id: box
         anchors { left: parent.left; right: parent.right; top: parent.top; margins: 16 }
         height: 52
-        Rectangle {
+        Shaped {
             id: chip
             anchors.verticalCenter: parent.verticalCenter
             width: chipText.implicitWidth + 22; height: 30; radius: 15
@@ -132,6 +132,8 @@ Item {
             clip: true
             focus: true
             text: Panels.query
+            // Another mode's key while open (SUPER+V in apps) switches mode
+            Connections { target: Panels; function onQueryChanged() { input.text = Panels.query; input.cursorPosition = input.text.length; } }
             Component.onCompleted: forceActiveFocus()
             Keys.onDownPressed: list.incrementCurrentIndex()
             Keys.onUpPressed: list.decrementCurrentIndex()
@@ -144,7 +146,7 @@ Item {
 
     ListView {
         id: list
-        anchors { left: parent.left; right: parent.right; top: line.bottom; bottom: footer.top; margins: 10; topMargin: 8 }
+        anchors { left: parent.left; right: parent.right; top: line.bottom; bottom: Config.launcher.hints ? footer.top : parent.bottom; margins: 10; topMargin: 8 }
         clip: true
         spacing: 2
         model: root.results
@@ -152,7 +154,7 @@ Item {
         highlightMoveDuration: Theme.dur(160)
         highlightMoveVelocity: -1
         highlightResizeDuration: 0
-        highlight: Rectangle {
+        highlight: Shaped {
             radius: Theme.radius - 2
             color: Qt.alpha(Theme.accent, 0.14)
             Rectangle { x: 6; anchors.verticalCenter: parent.verticalCenter; width: 3; height: parent.height * 0.45; radius: 2; color: Theme.accent }
@@ -196,11 +198,12 @@ Item {
     // The symbols that switch what the launcher searches
     Row {
         id: footer
+        visible: Config.launcher.hints
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 14 }
         spacing: 6
         Repeater {
             model: [[">", "commands"], [";", "clipboard"], ["=", "math"], [":", "emoji"], ["#", "windows"], ["?", "web"]]
-            Rectangle {
+            Shaped {
                 required property var modelData
                 readonly property bool on: root.mode === modelData[0]
                 width: hint.implicitWidth + 18; height: 24; radius: 12

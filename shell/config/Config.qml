@@ -17,6 +17,12 @@ Singleton {
     property alias weather: data.weather
     property alias nightLight: data.nightLight
     property alias battery: data.battery
+    property alias hover: data.hover
+    property alias sidebar: data.sidebar
+    property alias launcher: data.launcher
+    property alias desktop: data.desktop
+    property alias idle: data.idle
+    property alias timer: data.timer
 
     readonly property bool vertical: bar.position === "left" || bar.position === "right"
 
@@ -49,16 +55,23 @@ Singleton {
                 property real opacity: 1.0
                 property real animationSpeed: 1.0   // 0 = off, 2 = twice as fast
                 property bool clock24: true
+                property string shape: "leaf"       // leaf (two round corners, two tight), round, square
+                property string motion: "bouncy"    // bouncy (springs past and settles) or calm
+                property bool shadows: true
+                property real dim: 0.25             // how much big panels darken the screen, 0 to 0.6
             }
             property JsonObject bar: JsonObject {
                 property string position: "top"     // top, bottom, left, right
                 property int thickness: 40          // how tall the islands are
                 property int gap: 8                 // space between the islands and the screen edge
                 property int workspaces: 5
+                property string workspaceStyle: "dots"  // dots or numbers
+                property bool showDate: true        // the date next to the bar's clock
+                property bool seconds: false
                 // Each list is one island. Names are files in widgets/
                 property list<string> start: ["Launcher", "Workspaces", "ActiveWindow"]
                 property list<string> center: ["Clock", "Media"]
-                property list<string> end: ["Tray", "Recording", "SysMon", "Status", "Session"]
+                property list<string> end: ["Tray", "Recording", "Timer", "SysMon", "Status", "Sidebar", "Session"]
             }
             property JsonObject wallpaper: JsonObject {
                 property bool enabled: true
@@ -69,6 +82,8 @@ Singleton {
             property JsonObject notifications: JsonObject {
                 property bool doNotDisturb: false
                 property int timeout: 5000
+                property string position: "top-right"   // top-right, top-left, bottom-right, bottom-left
+                property int max: 4                 // popups shown at once
             }
             property JsonObject apps: JsonObject {
                 property string terminal: "foot"
@@ -84,6 +99,32 @@ Singleton {
             property JsonObject battery: JsonObject {
                 property bool warnings: true
                 property list<int> warnAt: [20, 10, 5]
+            }
+            property JsonObject hover: JsonObject {
+                property bool enabled: true         // details when you point at a bar widget
+                property int delay: 350             // ms before it shows
+            }
+            property JsonObject sidebar: JsonObject {
+                property string side: "right"       // left or right
+                property int width: 420
+            }
+            property JsonObject launcher: JsonObject {
+                property int width: 660
+                property int height: 540
+                property bool hints: true           // the symbol chips at the bottom
+            }
+            property JsonObject desktop: JsonObject {
+                property string clockPosition: "bottom-left"  // bottom-left, bottom-right, top-left, center
+                property int clockSize: 150
+                property real dim: 0                // darkens the wallpaper, 0 to 0.7
+                property bool details: true         // weather and music under the clock
+            }
+            property JsonObject idle: JsonObject {
+                property int lockAfter: 0           // minutes, 0 = never
+                property int screenOffAfter: 0      // minutes, 0 = never
+            }
+            property JsonObject timer: JsonObject {
+                property int minutes: 25            // focus timer length
             }
             property JsonObject session: JsonObject {
                 property string logout: "uwsm stop"

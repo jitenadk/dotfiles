@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Qt.labs.folderlistmodel
+import Quickshell
 import qs.components
 import qs.config
 import qs.services
@@ -8,20 +9,18 @@ import qs.services
 // Edits Config directly. Changes apply at once and are saved to settings.json.
 Item {
     id: root
-    property int page: 0
+    // Opens on a page by name: Panels.open("settings", "keys")
+    readonly property var pageNames: ["look", "bar", "widgets", "desktop", "panels", "system", "keys"]
+    property int page: Math.max(0, pageNames.indexOf(Panels.query))
     FolderListModel { id: themes; folder: Qt.resolvedUrl("../themes"); nameFilters: ["*.json"]; showDirs: false }
     FolderListModel { id: widgets; folder: Qt.resolvedUrl("../widgets"); nameFilters: ["*.qml"]; showDirs: false }
-    FolderListModel {
-        id: papers
-        folder: "file://" + Config.expand(Config.wallpaper.folder)
-        nameFilters: ["*.jpg", "*.jpeg", "*.png", "*.webp"]
-        showDirs: false
-    }
 
     component Title: Label { font.bold: true; font.pixelSize: Theme.fs + 2; color: Theme.accent; topPadding: 6 }
+    component Note: Label { width: parent?.width ?? 0; wrapMode: Text.Wrap; color: Theme.subtext; font.pixelSize: Theme.fs - 2 }
     component Choice: Row {
         id: choice
         property var options: []
+        property var labels: ({})          // nicer names to show, by value
         property string value
         signal picked(string v)
         spacing: 6
@@ -29,7 +28,7 @@ Item {
             model: choice.options
             Button {
                 required property string modelData
-                base: Theme.card; text: modelData; active: choice.value === modelData
+                base: Theme.card; text: choice.labels[modelData] ?? modelData; active: choice.value === modelData
                 onClicked: choice.picked(modelData)
             }
         }
@@ -43,7 +42,7 @@ Item {
         property real step: 1
         signal changed(real v)
         width: parent?.width ?? 0
-        Label { text: range.label; Layout.preferredWidth: 170 }
+        Label { text: range.label; Layout.preferredWidth: 220 }
         Slider {
             Layout.fillWidth: true
             implicitHeight: 14
@@ -59,8 +58,8 @@ Item {
         property string hint
         signal edited(string v)
         width: parent?.width ?? 0
-        Label { text: field.label; Layout.preferredWidth: 170 }
-        Rectangle {
+        Label { text: field.label; Layout.preferredWidth: 220 }
+        Shaped {
             Layout.fillWidth: true
             implicitHeight: 36
             radius: Math.min(height / 2, Theme.radius)
@@ -94,7 +93,8 @@ Item {
         spacing: 6
         Label { text: "Settings"; font.pixelSize: 22; font.bold: true; bottomPadding: 10 }
         Repeater {
-            model: [["palette", "Look"], ["dock_to_left", "Bar"], ["widgets", "Widgets"], ["wallpaper", "Wallpaper"], ["tune", "Extras"]]
+            model: [["palette", "Look"], ["dock_to_left", "Bar"], ["widgets", "Widgets"], ["wallpaper", "Desktop"],
+                ["web_asset", "Panels"], ["tune", "System"], ["keyboard", "Keys"]]
             Button {
                 required property var modelData
                 required property int index
@@ -106,11 +106,18 @@ Item {
         }
     }
     Flickable {
+        id: flick
         anchors { left: nav.right; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18; leftMargin: 24 }
         contentHeight: pages.item?.implicitHeight ?? 0
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        Loader { id: pages; width: parent.width; sourceComponent: [look, barPage, widgetPage, paperPage, extras][root.page] }
+        Loader {
+            id: pages
+            width: parent.width
+            sourceComponent: [look, barPage, widgetPage, desktopPage, panelsPage, systemPage, keysPage][root.page]
+            onLoaded: { flick.contentY = 0; fade.restart(); }
+            NumberAnimation { id: fade; target: pages; property: "opacity"; from: 0; to: 1; duration: Theme.dur(200) }
+        }
     }
 
     Component {
@@ -130,12 +137,46 @@ Item {
                     }
                 }
             }
-            Title { text: "Style" }
+            Title { text: "Shape" }
+            Row {
+                spacing: 10
+                Repeater {
+                    model: [["leaf", "Leaf"], ["round", "Round"], ["square", "Square"]]
+                    Shaped {
+                        id: tile
+                        required property var modelData
+                        readonly property bool on: Config.appearance.shape === modelData[0]
+                        width: 128; height: 86
+                        radius: Theme.radius
+                        color: on ? Qt.alpha(Theme.accent, 0.18) : Theme.card
+                        border { width: on ? 2 : 0; color: Theme.accent }
+                        // A small island drawn in this shape
+                        Rectangle {
+                            readonly property real r: 14
+                            x: 18; y: 16; width: parent.width - 36; height: 28
+                            color: Qt.alpha(Theme.accent, tile.on ? 0.75 : 0.35)
+                            topLeftRadius: tile.modelData[0] === "square" ? 3 : r
+                            bottomRightRadius: tile.modelData[0] === "square" ? 3 : r
+                            topRightRadius: tile.modelData[0] === "leaf" ? 4 : tile.modelData[0] === "square" ? 3 : r
+                            bottomLeftRadius: tile.modelData[0] === "leaf" ? 4 : tile.modelData[0] === "square" ? 3 : r
+                        }
+                        Label { anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 10 } text: tile.modelData[1]; font.weight: Font.DemiBold; color: tile.on ? Theme.accent : Theme.text }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Config.appearance.shape = tile.modelData[0] }
+                    }
+                }
+            }
+            Range { label: "Corner size"; from: 0; to: 28; value: Config.appearance.rounding; onChanged: v => Config.appearance.rounding = v }
+            Title { text: "Text" }
             Choice { options: ["Google Sans Flex", "Rubik", "JetBrainsMono NF"]; value: Config.appearance.font; onPicked: v => Config.appearance.font = v }
             Range { label: "Font size"; from: 10; to: 18; value: Config.appearance.fontSize; onChanged: v => Config.appearance.fontSize = v }
-            Range { label: "Corner rounding"; from: 0; to: 28; value: Config.appearance.rounding; onChanged: v => Config.appearance.rounding = v }
+            Title { text: "Glass" }
             Range { label: "Glass thickness"; from: 0.5; to: 1.3; step: 0.05; value: Config.appearance.opacity; onChanged: v => Config.appearance.opacity = v }
+            Switch { label: "Shadows under islands and panels"; on: Config.appearance.shadows; onToggled: Config.appearance.shadows = !Config.appearance.shadows }
+            Range { label: "Dim behind big panels"; from: 0; to: 0.6; step: 0.05; value: Config.appearance.dim; onChanged: v => Config.appearance.dim = v }
+            Title { text: "Motion" }
+            Choice { options: ["bouncy", "calm"]; labels: ({ bouncy: "Bouncy: springs past and settles", calm: "Calm: no overshoot" }); value: Config.appearance.motion; onPicked: v => Config.appearance.motion = v }
             Range { label: "Animation speed"; from: 0; to: 2; step: 0.1; value: Config.appearance.animationSpeed; onChanged: v => Config.appearance.animationSpeed = v }
+            Note { text: "Speed 0 turns animations off." }
         }
     }
     Component {
@@ -143,14 +184,20 @@ Item {
         Column {
             spacing: 12
             Title { text: "Position" }
-            Choice { options: ["top", "bottom", "left", "right"]; value: Config.bar.position; onPicked: v => Config.bar.position = v }
+            Choice { options: ["top", "bottom", "left", "right"]; labels: ({ top: "Top", bottom: "Bottom", left: "Left", right: "Right" }); value: Config.bar.position; onPicked: v => Config.bar.position = v }
             Title { text: "Size" }
             Range { label: "Island size"; from: 32; to: 56; value: Config.bar.thickness; onChanged: v => Config.bar.thickness = v }
             Range { label: "Space from the edge"; from: 0; to: 24; value: Config.bar.gap; onChanged: v => Config.bar.gap = v }
+            Title { text: "Workspaces" }
             Range { label: "Workspaces shown"; from: 3; to: 10; value: Config.bar.workspaces; onChanged: v => Config.bar.workspaces = v }
-            Title { text: "Notifications" }
-            Switch { label: "Do not disturb"; on: Config.notifications.doNotDisturb; onToggled: Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb }
-            Range { label: "Popup time (ms)"; from: 2000; to: 15000; step: 500; value: Config.notifications.timeout; onChanged: v => Config.notifications.timeout = v }
+            Choice { options: ["dots", "numbers"]; labels: ({ dots: "Dots", numbers: "Numbers" }); value: Config.bar.workspaceStyle; onPicked: v => Config.bar.workspaceStyle = v }
+            Title { text: "Clock" }
+            Switch { label: "24-hour clock"; on: Config.appearance.clock24; onToggled: Config.appearance.clock24 = !Config.appearance.clock24 }
+            Switch { label: "Show the date"; on: Config.bar.showDate; onToggled: Config.bar.showDate = !Config.bar.showDate }
+            Switch { label: "Show seconds"; on: Config.bar.seconds; onToggled: Config.bar.seconds = !Config.bar.seconds }
+            Title { text: "Hiding" }
+            Button { base: Theme.card; icon: "vertical_align_top"; text: "Hide the bar now"; onClicked: { Panels.close(); Panels.barHidden = true; } }
+            Note { text: "Super + Shift + B hides it and brings it back. Panels still open with their keys while it's hidden." }
         }
     }
     Component {
@@ -171,6 +218,7 @@ Item {
                 edit(l => l.splice(to, 0, l.splice(index, 1)[0]));
                 index = to;
             }
+            Note { text: "Click a widget to move or remove it. Pick “Add here” on an island, then a widget below." }
             Repeater {
                 model: ["start", "center", "end"]
                 Column {
@@ -202,7 +250,7 @@ Item {
                 Button { base: Theme.card; icon: "arrow_forward"; text: "Later"; onClicked: wp.move(1) }
                 Button { base: Theme.card; icon: "delete"; text: "Remove"; tint: Theme.error; onClicked: { const i = wp.index; wp.index = -1; wp.edit(l => l.splice(i, 1)); } }
             }
-            Title { text: "Add to " + wp.section }
+            Title { text: "Add to " + ({ start: "the first island", center: "the middle island", end: "the last island" })[wp.section] }
             Flow {
                 width: parent.width; spacing: 6
                 Repeater {
@@ -213,42 +261,119 @@ Item {
         }
     }
     Component {
-        id: extras
+        id: desktopPage
         Column {
             spacing: 12
-            Title { text: "Weather" }
-            Field { label: "City"; hint: "Type a city and press Enter"; value: Config.weather.city; onEdited: v => Config.weather.city = v }
-            Choice { options: ["celsius", "fahrenheit"]; value: Config.weather.units; onPicked: v => Config.weather.units = v }
-            Label { width: parent.width; visible: Weather.error; text: Weather.error; color: Theme.error }
-            Title { text: "Clock" }
-            Switch { label: "24-hour clock"; on: Config.appearance.clock24; onToggled: Config.appearance.clock24 = !Config.appearance.clock24 }
-            Title { text: "Night light" }
-            Switch { label: "On"; on: Config.nightLight.enabled; onToggled: Config.nightLight.enabled = !Config.nightLight.enabled }
-            Range { label: "Warmth (lower is warmer)"; from: 2500; to: 6000; step: 100; value: Config.nightLight.temperature; onChanged: v => Config.nightLight.temperature = v }
-            Title { text: "Battery" }
-            Switch { label: "Low battery warnings"; on: Config.battery.warnings; onToggled: Config.battery.warnings = !Config.battery.warnings }
-        }
-    }
-    Component {
-        id: paperPage
-        Column {
-            spacing: 12
-            Switch { label: "Draw wallpaper"; on: Config.wallpaper.enabled; onToggled: Config.wallpaper.enabled = !Config.wallpaper.enabled }
-            Switch { label: "Home clock on the desktop"; on: Config.wallpaper.clock; onToggled: Config.wallpaper.clock = !Config.wallpaper.clock }
-            Label { width: parent.width; text: "From " + Config.wallpaper.folder; color: Theme.subtext }
+            Title { text: "Home clock" }
+            Switch { label: "Show the clock on the desktop"; on: Config.wallpaper.clock; onToggled: Config.wallpaper.clock = !Config.wallpaper.clock }
+            Choice {
+                options: ["bottom-left", "bottom-right", "top-left", "center"]
+                labels: ({ "bottom-left": "Bottom left", "bottom-right": "Bottom right", "top-left": "Top left", center: "Middle" })
+                value: Config.desktop.clockPosition; onPicked: v => Config.desktop.clockPosition = v
+            }
+            Range { label: "Clock size"; from: 80; to: 240; step: 10; value: Config.desktop.clockSize; onChanged: v => Config.desktop.clockSize = v }
+            Switch { label: "Weather and music under it"; on: Config.desktop.details; onToggled: Config.desktop.details = !Config.desktop.details }
+            Title { text: "Wallpaper" }
+            Switch { label: "Draw the wallpaper"; on: Config.wallpaper.enabled; onToggled: Config.wallpaper.enabled = !Config.wallpaper.enabled }
+            Range { label: "Darken it"; from: 0; to: 0.7; step: 0.05; value: Config.desktop.dim; onChanged: v => Config.desktop.dim = v }
+            Field { label: "Folder"; hint: "~/Pictures/Wallpapers"; value: Config.wallpaper.folder; onEdited: v => Config.wallpaper.folder = v }
+            Note { text: Wallpapers.count + " pictures. Super + Shift + W for the next one." }
             Flow {
                 width: parent.width; spacing: 10
                 Repeater {
-                    model: papers
-                    Rectangle {
+                    model: Wallpapers.count
+                    Shaped {
                         id: thumb
-                        required property string filePath
+                        required property int index
+                        readonly property string file: Wallpapers.path(index)
                         width: 178; height: 108
-                        radius: 8
-                        color: Config.expand(Config.wallpaper.path) === filePath ? Theme.accent : Theme.surface
-                        Image { anchors { fill: parent; margins: 4 } source: "file://" + thumb.filePath; sourceSize: Qt.size(356, 0); fillMode: Image.PreserveAspectCrop; asynchronous: true }
-                        MouseArea { anchors.fill: parent; onClicked: Config.wallpaper.path = Config.shorten(thumb.filePath) }
+                        radius: 10
+                        color: Config.expand(Config.wallpaper.path) === file ? Theme.accent : Theme.card
+                        Image { anchors { fill: parent; margins: 4 } source: "file://" + thumb.file; sourceSize: Qt.size(356, 0); fillMode: Image.PreserveAspectCrop; asynchronous: true }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Wallpapers.set(thumb.file) }
                     }
+                }
+            }
+        }
+    }
+    Component {
+        id: panelsPage
+        Column {
+            spacing: 12
+            Title { text: "Launcher" }
+            Range { label: "Width"; from: 480; to: 960; step: 10; value: Config.launcher.width; onChanged: v => Config.launcher.width = v }
+            Range { label: "Height"; from: 360; to: 760; step: 10; value: Config.launcher.height; onChanged: v => Config.launcher.height = v }
+            Switch { label: "Symbol hints at the bottom"; on: Config.launcher.hints; onToggled: Config.launcher.hints = !Config.launcher.hints }
+            Title { text: "Side panel" }
+            Choice { options: ["left", "right"]; labels: ({ left: "Left side", right: "Right side" }); value: Config.sidebar.side; onPicked: v => Config.sidebar.side = v }
+            Range { label: "Width"; from: 340; to: 600; step: 10; value: Config.sidebar.width; onChanged: v => Config.sidebar.width = v }
+            Title { text: "Hover cards" }
+            Switch { label: "Details when you point at the bar"; on: Config.hover.enabled; onToggled: Config.hover.enabled = !Config.hover.enabled }
+            Range { label: "Wait before showing (ms)"; from: 0; to: 1200; step: 50; value: Config.hover.delay; onChanged: v => Config.hover.delay = v }
+            Title { text: "Notifications" }
+            Switch { label: "Do not disturb"; on: Config.notifications.doNotDisturb; onToggled: Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb }
+            Choice {
+                options: ["top-right", "top-left", "bottom-right", "bottom-left"]
+                labels: ({ "top-right": "Top right", "top-left": "Top left", "bottom-right": "Bottom right", "bottom-left": "Bottom left" })
+                value: Config.notifications.position; onPicked: v => Config.notifications.position = v
+            }
+            Range { label: "Popup time (ms)"; from: 2000; to: 15000; step: 500; value: Config.notifications.timeout; onChanged: v => Config.notifications.timeout = v }
+            Range { label: "Popups at once"; from: 1; to: 6; value: Config.notifications.max; onChanged: v => Config.notifications.max = v }
+            Button { base: Theme.card; icon: "send"; text: "Send a test notification"; onClicked: Quickshell.execDetached(["notify-send", "-a", "Settings", "Hello", "This is how notifications look."]) }
+        }
+    }
+    Component {
+        id: systemPage
+        Column {
+            spacing: 12
+            Title { text: "When you step away" }
+            Range { label: "Lock after (minutes)"; from: 0; to: 60; value: Config.idle.lockAfter; onChanged: v => Config.idle.lockAfter = v }
+            Range { label: "Screen off after (minutes)"; from: 0; to: 60; value: Config.idle.screenOffAfter; onChanged: v => Config.idle.screenOffAfter = v }
+            Note { text: "0 means never. Keep awake (in the control center) and playing video hold both off. If another program also does this (like hypridle), turn one of them off." }
+            Title { text: "Night light" }
+            Switch { label: "On"; on: Config.nightLight.enabled; onToggled: Config.nightLight.enabled = !Config.nightLight.enabled }
+            Range { label: "Warmth (lower is warmer)"; from: 2500; to: 6000; step: 100; value: Config.nightLight.temperature; onChanged: v => Config.nightLight.temperature = v }
+            Title { text: "Focus timer" }
+            Range { label: "Length (minutes)"; from: 5; to: 120; step: 5; value: Config.timer.minutes; onChanged: v => Config.timer.minutes = v }
+            Title { text: "Weather" }
+            Field { label: "City"; hint: "Type a city and press Enter"; value: Config.weather.city; onEdited: v => Config.weather.city = v }
+            Choice { options: ["celsius", "fahrenheit"]; labels: ({ celsius: "Celsius", fahrenheit: "Fahrenheit" }); value: Config.weather.units; onPicked: v => Config.weather.units = v }
+            Label { width: parent.width; visible: Weather.error; text: Weather.error; color: Theme.error }
+            Title { text: "Battery" }
+            Switch { label: "Low battery warnings"; on: Config.battery.warnings; onToggled: Config.battery.warnings = !Config.battery.warnings }
+            Title { text: "Programs" }
+            Field { label: "Terminal"; hint: "foot"; value: Config.apps.terminal; onEdited: v => Config.apps.terminal = v }
+            Field { label: "Log out"; value: Config.session.logout; onEdited: v => Config.session.logout = v }
+            Field { label: "Sleep"; value: Config.session.suspend; onEdited: v => Config.session.suspend = v }
+            Field { label: "Restart"; value: Config.session.reboot; onEdited: v => Config.session.reboot = v }
+            Field { label: "Shut down"; value: Config.session.shutdown; onEdited: v => Config.session.shutdown = v }
+        }
+    }
+    Component {
+        id: keysPage
+        Column {
+            spacing: 12
+            Title { text: "Keys" }
+            Note { text: "Keys are set in hypr/keybinds.lua and hypr/shellbinds.lua. The text after each key is what the key list shows." }
+            Row {
+                spacing: 8
+                Button { base: Theme.card; icon: "keyboard"; text: "Show every key"; onClicked: Panels.open("keys") }
+                Button {
+                    base: Theme.card; icon: "refresh"; text: "Load the shell's keys again"
+                    onClicked: Quickshell.execDetached(["hyprctl", "eval", `dofile("${Quickshell.shellPath("../hypr/shellbinds.lua")}")`])
+                }
+            }
+            Note { text: "The shell loads its keys again after every Hyprland reload by itself. The button is for when a key still does the wrong thing." }
+            Title { text: "The ones you'll use most" }
+            Repeater {
+                model: [["Launcher", "Super", "Space"], ["Clipboard", "Super", "V"], ["Find a window", "Super", "Tab"], ["Side panel", "Super", "B"],
+                    ["Control center", "Super", "N"], ["Dashboard", "Super", "A"], ["Settings", "Super", "K"], ["Every key", "Super", "/"],
+                    ["Hide the bar", "Super Shift", "B"], ["Power menu", "Super", "Esc"]]
+                RowLayout {
+                    required property var modelData
+                    width: parent.width
+                    Label { Layout.fillWidth: true; text: modelData[0] }
+                    Repeater { model: modelData[1].split(" ").concat([modelData[2]]); Keycap { required property string modelData; text: modelData } }
                 }
             }
         }

@@ -7,6 +7,7 @@ import qs.services
 Column {
     id: root
     property bool hidden: false
+    property bool fromLeft: false     // slide in from the left edge instead
     width: 360
     spacing: 10
     visible: !hidden
@@ -18,11 +19,11 @@ Column {
             required property var modelData
             width: root.width
             height: card.implicitHeight
-            Glass { id: glass; width: parent.width; height: parent.height; radius: Theme.radius + 4; x: slide.x; opacity: slide.opacity }
+            Glass { id: glass; width: parent.width; height: parent.height; radius: Theme.radius + 4; x: slide.x; opacity: slide.opacity; flip: !root.fromLeft }
             Item {
                 id: slide
                 width: parent.width; height: parent.height
-                x: root.width + 30
+                x: root.fromLeft ? -root.width - 30 : root.width + 30
                 opacity: 0
                 Component.onCompleted: { x = 0; opacity = 1; }
                 Behavior on x { NumberAnimation { duration: Theme.dur(520); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }

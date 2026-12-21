@@ -37,25 +37,34 @@ PanelWindow {
     }
     Paper { id: a; front: true; Component.onCompleted: source = root.source }
     Paper { id: b }
+    // Settings > Desktop: darken the wallpaper
+    Rectangle { anchors.fill: parent; color: "black"; opacity: Config.desktop.dim }
 
-    // Home: a large clock in the bottom left, over a soft shade for contrast
+    // Home: a large clock (bottom left by default), over a soft shade for contrast
+    readonly property string at: Config.desktop.clockPosition
+    readonly property bool atTop: at.startsWith("top")
+    readonly property bool atCenter: at === "center"
+    readonly property bool atRight: at.endsWith("right")
     Rectangle {
-        visible: Config.wallpaper.clock
-        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        visible: Config.wallpaper.clock && !root.atCenter
+        anchors { left: parent.left; right: parent.right }
+        y: root.atTop ? 0 : parent.height * 0.5
         height: parent.height * 0.5
         gradient: Gradient {
-            GradientStop { position: 0; color: "transparent" }
-            GradientStop { position: 1; color: Qt.alpha("black", 0.42) }
+            GradientStop { position: 0; color: root.atTop ? Qt.alpha("black", 0.42) : "transparent" }
+            GradientStop { position: 1; color: root.atTop ? "transparent" : Qt.alpha("black", 0.42) }
         }
     }
+    Rectangle { visible: Config.wallpaper.clock && root.atCenter; anchors.fill: parent; color: Qt.alpha("black", 0.18) }
     SystemClock { id: clock; precision: SystemClock.Minutes }
     Column {
+        id: home
         visible: Config.wallpaper.clock
-        anchors {
-            left: parent.left; bottom: parent.bottom
-            leftMargin: Config.inset("left") + 64
-            bottomMargin: Config.inset("bottom") + 56
-        }
+        readonly property real side: 64
+        x: root.atCenter ? (parent.width - width) / 2 : root.atRight ? parent.width - width - Config.inset("right") - side : Config.inset("left") + side
+        y: root.atCenter ? (parent.height - height) / 2 : root.atTop ? Config.inset("top") + 48 : parent.height - height - Config.inset("bottom") - 56
+        Behavior on x { NumberAnimation { duration: Theme.dur(600); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }
+        Behavior on y { NumberAnimation { duration: Theme.dur(600); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }
         spacing: 2
         layer.enabled: true
         layer.effect: MultiEffect { shadowEnabled: true; shadowBlur: 0.9; shadowOpacity: 0.45; shadowVerticalOffset: 3 }
@@ -72,7 +81,7 @@ PanelWindow {
             readonly property string m: Qt.formatTime(clock.date, "mm")
             spacing: 0
             component Digits: Text {
-                font { family: Config.appearance.font; pixelSize: 150; weight: Font.Light; letterSpacing: -4 }
+                font { family: Config.appearance.font; pixelSize: Config.desktop.clockSize; weight: Font.Light; letterSpacing: -Config.desktop.clockSize / 38 }
                 color: "white"
             }
             Digits { text: time.h }
@@ -102,6 +111,7 @@ PanelWindow {
         }
         // Weather and what's playing, when there is any
         Row {
+            visible: Config.desktop.details
             spacing: 18
             topPadding: 14
             leftPadding: 6
