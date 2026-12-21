@@ -1,25 +1,43 @@
 #!/usr/bin/env bash
-# ./install.sh          use this Hyprland config (the old one is kept)
-# ./install.sh --undo   go back to the old one
+# ./install.sh          use these dotfiles (anything they replace is kept)
+# ./install.sh --undo   put back what was there before
 set -e
 repo="$(dirname "$(realpath "$0")")"
-target="$HOME/.config/hypr"
-backup="$HOME/.config/hypr.before-dotfiles"
+c="${XDG_CONFIG_HOME:-$HOME/.config}"
+# what in the repo  ->  where it goes
+links=(
+    "hypr                          $c/hypr"
+    "foot                          $c/foot"
+    "fastfetch                     $c/fastfetch"
+    "fish/config.fish              $c/fish/config.fish"
+    "fish/functions/fish_greeting.fish $c/fish/functions/fish_greeting.fish"
+)
+undo=false; [ "$1" = --undo ] && undo=true
 
-if [ "$1" = --undo ]; then
-    [ -L "$target" ] && [ -d "$backup" ] || { echo "Nothing to undo."; exit 1; }
-    rm "$target"
-    mv "$backup" "$target"
-    echo "Old config is back. Log out and in again."
-    exit
-fi
-if [ "$(realpath -m "$target")" = "$repo/hypr" ]; then echo "Already installed."; exit; fi
-if [ -e "$target" ] || [ -L "$target" ]; then
-    if [ -e "$backup" ]; then echo "$backup already exists; move it away first."; exit 1; fi
-    mv "$target" "$backup"
-    echo "Old config kept in $backup"
-fi
-mkdir -p "$HOME/.config"
-ln -s "$repo/hypr" "$target"
-echo "Installed. Log out and in again to start it."
+for pair in "${links[@]}"; do
+    read -r from to <<< "$pair"
+    from="$repo/$from"; backup="$to.before-dotfiles"
+    if $undo; then
+        if [ -L "$to" ] && [ "$(realpath -m "$to")" = "$from" ]; then
+            rm "$to"
+            [ -e "$backup" ] || [ -L "$backup" ] && mv "$backup" "$to"
+            echo "restored $to"
+        fi
+        continue
+    fi
+    if [ "$(realpath -m "$to")" = "$from" ]; then echo "already linked: $to"; continue; fi
+    if [ -e "$to" ] || [ -L "$to" ]; then
+        if [ -e "$backup" ] || [ -L "$backup" ]; then echo "skipped $to: $backup already exists"; continue; fi
+        mv "$to" "$backup"
+    fi
+    mkdir -p "$(dirname "$to")"
+    ln -s "$from" "$to"
+    echo "linked $to"
+done
+
+if $undo; then echo "Done. Log out and in again."; exit; fi
+# foot reads this before the shell has first written it
+state="${XDG_STATE_HOME:-$HOME/.local/state}/myshell"
+mkdir -p "$state"; [ -e "$state/foot-colors.ini" ] || : > "$state/foot-colors.ini"
+echo "Done. Log out and in again to start it. Undo with: $0 --undo"
 echo "Don't run 'caelestia update' while this is installed: it would write into this repo."
