@@ -16,9 +16,9 @@ ColumnLayout {
     signal toggled()
     spacing: 12
     RowLayout {
-        Button { icon: "arrow_back"; implicitWidth: 38; implicitHeight: 38; base: Theme.surface; onClicked: root.back() }
+        Button { icon: "arrow_back"; implicitWidth: 38; implicitHeight: 38; base: Theme.card; onClicked: root.back() }
         Label { Layout.fillWidth: true; leftPadding: 6; text: root.title; font.pixelSize: Theme.fs + 5; font.bold: true }
-        Button { text: root.on ? "On" : "Off"; active: root.on; base: Theme.surface; implicitWidth: 60; onClicked: root.toggled() }
+        Button { text: root.on ? "On" : "Off"; active: root.on; base: Theme.card; implicitWidth: 60; onClicked: root.toggled() }
     }
     ListView {
         id: list

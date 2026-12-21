@@ -6,9 +6,8 @@ import qs.services
 // A bell with the number of notifications. Right click toggles do not disturb.
 Button {
     id: root
-    implicitWidth: Config.bar.thickness - 12
+    implicitWidth: Config.bar.thickness - 8
     implicitHeight: implicitWidth
-    base: Theme.surface
     icon: Config.notifications.doNotDisturb ? "notifications_off" : Notifs.all.length ? "notifications_unread" : "notifications"
     onClicked: Panels.toggle("control")
     onRightClicked: Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb

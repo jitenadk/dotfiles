@@ -55,7 +55,7 @@ MenuPage {
             width: parent.width
             height: visible ? 46 : 0
             radius: Math.min(height / 2, Theme.radius)
-            color: Theme.surface
+            color: Theme.card
             border { width: 1; color: Theme.accent }
             TextInput {
                 id: password

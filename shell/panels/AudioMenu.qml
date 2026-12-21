@@ -30,7 +30,7 @@ ColumnLayout {
     }
 
     RowLayout {
-        Button { icon: "arrow_back"; implicitWidth: 38; implicitHeight: 38; base: Theme.surface; onClicked: page.back() }
+        Button { icon: "arrow_back"; implicitWidth: 38; implicitHeight: 38; base: Theme.card; onClicked: page.back() }
         Label { Layout.fillWidth: true; leftPadding: 6; text: "Sound"; font.pixelSize: Theme.fs + 5; font.bold: true }
     }
     Flickable {

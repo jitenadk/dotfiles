@@ -10,7 +10,7 @@ Rectangle {
     readonly property string image: notif?.image || (notif?.appIcon ? Quickshell.iconPath(notif.appIcon, true) : "")
     implicitHeight: col.implicitHeight + 24
     radius: Theme.radius
-    color: Theme.surface
+    color: Theme.card
     MouseArea { anchors.fill: parent; onClicked: root.notif.dismiss() }
     Rectangle {
         id: badge

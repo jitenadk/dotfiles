@@ -14,7 +14,7 @@ Item {
         Layout.fillWidth: true
         Layout.preferredWidth: 1
         implicitHeight: 54
-        base: Theme.surface
+        base: Theme.card
     }
     // A toggle with an arrow that opens its list
     component MenuToggle: Toggle {
@@ -49,8 +49,8 @@ Item {
                     Label { text: Qt.formatDateTime(clock.date, "HH:mm"); font.pixelSize: 34; font.bold: true; color: Theme.accent }
                     Label { text: Qt.formatDateTime(clock.date, "dddd, d MMMM"); color: Theme.subtext }
                 }
-                Button { icon: "settings"; base: Theme.surface; implicitWidth: 42; implicitHeight: 42; onClicked: Panels.toggle("settings") }
-                Button { icon: "power_settings_new"; tint: Theme.error; base: Theme.surface; implicitWidth: 42; implicitHeight: 42; onClicked: Panels.toggle("session") }
+                Button { icon: "settings"; base: Theme.card; implicitWidth: 42; implicitHeight: 42; onClicked: Panels.toggle("settings") }
+                Button { icon: "power_settings_new"; tint: Theme.error; base: Theme.card; implicitWidth: 42; implicitHeight: 42; onClicked: Panels.toggle("session") }
             }
             GridLayout {
                 columns: 2; columnSpacing: 8; rowSpacing: 8
@@ -74,7 +74,7 @@ Item {
             RowLayout {
                 spacing: 6
                 Slider { Layout.fillWidth: true; icon: Audio.icon; value: Audio.muted ? 0 : Audio.volume; onMoved: v => Audio.setVolume(v) }
-                Button { icon: "tune"; implicitWidth: 34; base: Theme.surface; onClicked: root.page = "sound" }
+                Button { icon: "tune"; implicitWidth: 34; base: Theme.card; onClicked: root.page = "sound" }
             }
             Slider { Layout.fillWidth: true; visible: Brightness.available; icon: "brightness_medium"; value: Brightness.value; onMoved: v => Brightness.set(v) }
             Rectangle {
@@ -82,7 +82,7 @@ Item {
                 visible: Player.active !== null
                 implicitHeight: 84
                 radius: Theme.radius
-                color: Theme.surface
+                color: Theme.card
                 clip: true
                 Image { id: art; x: 12; y: 12; width: 60; height: 60; source: Player.active?.trackArtUrl ?? ""; sourceSize: Qt.size(120, 120); fillMode: Image.PreserveAspectCrop }
                 Icon { anchors.centerIn: art; visible: art.status !== Image.Ready; text: "music_note"; size: 30; color: Theme.accent }

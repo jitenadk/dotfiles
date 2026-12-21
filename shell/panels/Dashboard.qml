@@ -18,7 +18,7 @@ RowLayout {
     component Card: Rectangle {
         Layout.fillHeight: true
         radius: Theme.radius
-        color: Theme.surface
+        color: Theme.card
     }
 
     // Time and weather

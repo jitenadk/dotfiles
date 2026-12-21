@@ -6,9 +6,8 @@ import qs.services
 // Shows while recording. Click to stop.
 Button {
     readonly property bool shown: Toggles.recording
-    implicitWidth: Config.bar.thickness - 12
+    implicitWidth: Config.bar.thickness - 8
     implicitHeight: implicitWidth
-    base: Theme.surface
     icon: "stop_circle"
     tint: Theme.error
     onClicked: Toggles.toggleRecording()

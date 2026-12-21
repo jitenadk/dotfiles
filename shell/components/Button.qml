@@ -16,10 +16,10 @@ Rectangle {
     implicitWidth: row.implicitWidth + 20
     implicitHeight: 34
     radius: Math.min(height / 2, Theme.radius)
-    color: active ? Theme.accent : area.containsMouse ? Theme.surfaceHigh : base
+    color: active ? Theme.accent : area.containsMouse ? (base.a < 0.01 ? Qt.alpha(Theme.text, 0.09) : Qt.lighter(base, 1.3)) : base
     Behavior on color { ColorAnimation { duration: Theme.dur(150) } }
-    scale: area.pressed ? 0.95 : 1
-    Behavior on scale { NumberAnimation { duration: Theme.dur(120) } }
+    scale: area.pressed ? 0.92 : 1
+    Behavior on scale { NumberAnimation { duration: Theme.dur(area.pressed ? 90 : 380); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }
     Row {
         id: row
         anchors.centerIn: parent

@@ -9,9 +9,11 @@ Item {
     Label {
         id: label
         anchors.centerIn: parent
-        width: Math.min(implicitWidth, 320)
+        width: Math.min(implicitWidth, 260)
         rotation: Config.vertical ? 90 : 0
         text: ToplevelManager.activeToplevel?.title ?? "Desktop"
         color: Theme.subtext
+        leftPadding: Config.vertical ? 0 : 4
+        rightPadding: Config.vertical ? 0 : 8
     }
 }
