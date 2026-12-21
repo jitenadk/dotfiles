@@ -61,6 +61,7 @@ Every panel grows out of an island. Which island and how big is set in one place
 | Dashboard (calendar, weather, music, health) | `SUPER+A`, click the clock | `shell/panels/Dashboard.qml` | middle island |
 | Settings | `SUPER+K` | `shell/panels/Settings.qml` | middle island |
 | Key list | `SUPER+/` | `shell/panels/KeysPanel.qml` | middle island |
+| Wallpaper picker | `SUPER+SHIFT+W`, click the Wallpaper widget | `shell/panels/WallpaperPicker.qml` (the list of pictures: `shell/services/Wallpapers.qml`) | middle island |
 | Control center | `SUPER+N`, click the status icons | `shell/panels/ControlCenter.qml` | end island |
 | ... its Wi-Fi, Bluetooth and sound pages | the arrows in the control center | `shell/panels/WifiMenu.qml`, `BluetoothMenu.qml`, `AudioMenu.qml` | |
 | Power menu | `SUPER+Esc`, the power button | `shell/panels/SessionMenu.qml` | end island |
@@ -181,7 +182,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Timer.qml` | The focus timer, while it runs. Click to pause, right click for the side panel. |
 | `Tray.qml` | Icons of running apps (the system tray). Click to open the app, right click for its menu. |
 | `Volume.qml` | Scroll to change, click to mute, right click for the sound menu |
-| `Wallpaper.qml` | Next wallpaper from the folder. Right click: a random one. |
+| `Wallpaper.qml` | Wallpapers: click for the picker, right click for a random one, scroll for the next or last. |
 | `Weather.qml` | Current temperature. Click for the dashboard. |
 | `Workspaces.qml` | Dots (or numbers) for workspaces. Point at one to see its windows. The bright blob stretches as it moves to the one you're on: its front edge leads and the back edge catches up. |
 
@@ -203,7 +204,7 @@ The first comment in each file says what it is; this list is those comments.
 |---|---|
 | `AppLauncher.qml` | Type to find apps. ">" commands and themes ";" clipboard "=" calculator ":" emoji "#" open windows "?" web search |
 | `AudioMenu.qml` | Choose speakers and microphone, and set each app's volume |
-| `Background.qml` | The desktop: wallpaper (cross-fades when changed) and the home clock |
+| `Background.qml` | The desktop: wallpaper and the home clock. How a new wallpaper comes in (grow, fade, slide) is the `reveal` animation and `component Paper` |
 | `BluetoothMenu.qml` | The control center's Bluetooth page: turn it on or off, pair, connect and forget devices. |
 | `ControlCenter.qml` | The control center (SUPER+N, or click the status icons): toggles, sliders, quick actions, music and notifications. It also shows the Wi-Fi, Bluetooth and sound pages (Panels.query picks one). |
 | `Dashboard.qml` | Drops from the top: time and weather, calendar, music, and the computer's health |
@@ -220,6 +221,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Settings.qml` | Edits Config directly. Changes apply at once and are saved to settings.json. |
 | `ShellWindow.qml` | One transparent window per screen: the three islands, their panels and popups. Which island opens which panel, and how big, is set below. |
 | `SidePanel.qml` | Slides in from the side of the screen: notifications, notes, the focus timer and the computer. Tabs: inbox, notes, focus, system (Panels.open("sidebar", tab)). |
+| `WallpaperPicker.qml` | The wallpaper picker (SUPER+SHIFT+W): a strip of pictures from Config.wallpaper.folder. ← → (or scroll) to look, Enter or a click to set it, type to search by file name. |
 | `WifiMenu.qml` | The control center's Wi-Fi page: turn it on or off, the networks around, and joining one. |
 
 ### shell/components/

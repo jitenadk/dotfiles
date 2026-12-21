@@ -4,12 +4,13 @@ import qs.components
 import qs.config
 import qs.services
 
-// Next wallpaper from the folder. Right click: a random one.
+// Wallpapers: click for the picker, right click for a random one, scroll for the next or last.
 Button {
     implicitWidth: Config.bar.thickness - 8
     implicitHeight: implicitWidth
     icon: "wallpaper"
-    onClicked: Wallpapers.next()
+    onClicked: Panels.toggle("wallpapers")
     onRightClicked: Wallpapers.random()
-    tip: "Next wallpaper  ·  right click for a random one"
+    onScrolled: d => d > 0 ? Wallpapers.previous() : Wallpapers.next()
+    tip: "Pick a wallpaper  ·  right click for a random one  ·  scroll for the next"
 }

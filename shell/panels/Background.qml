@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Effects
+import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 import qs.components
@@ -16,27 +17,73 @@ PanelWindow {
     WlrLayershell.namespace: "myshell-background"
     color: Theme.bg
 
-    // Two pictures take turns, so a new wallpaper fades and settles in over the old one
+    // Two pictures take turns. The new one loads out of sight, then comes in over the old one
+    // (Config.wallpaper.transition): grow = a soft circle opens from the middle, fade, or slide.
     readonly property string source: Config.wallpaper.path ? "file://" + Config.expand(Config.wallpaper.path) : ""
-    property bool useB: false
-    onSourceChanged: (useB ? a : b).source = source
+    readonly property string transition: Config.wallpaper.transition
+    property Paper front: a
+    readonly property Paper back: front === a ? b : a
+    onSourceChanged: if (source != front.source) back.source = source
+    function arrive(paper: Paper) {
+        paper.z = 1; front.z = 0;
+        front = paper;
+        reveal.restart();
+    }
+    property real r: 1          // 0 to 1: how far the newest picture has come in
+    NumberAnimation {
+        id: reveal
+        target: root; property: "r"; from: 0; to: 1
+        duration: Theme.dur(root.transition === "fade" ? 900 : 1200)
+        easing.type: Easing.InOutCubic
+    }
     component Paper: Image {
         id: paper
-        anchors.fill: parent
+        readonly property bool newest: root.front === paper
+        width: root.width; height: root.height
         fillMode: Image.PreserveAspectCrop
         sourceSize: Qt.size(root.width, 0)
         asynchronous: true
-        property bool front: false
-        opacity: front && status === Image.Ready ? 1 : 0
-        scale: front ? 1 : 1.04
-        Behavior on opacity { NumberAnimation { duration: Theme.dur(900); easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: Theme.dur(1400); easing.type: Easing.OutCubic } }
-        onStatusChanged: if (status === Image.Ready && source == root.source && !front) {
-            root.useB = paper === b; a.front = paper === a; b.front = paper === b;
+        visible: status === Image.Ready
+        opacity: newest && root.transition === "fade" ? root.r : 1
+        scale: newest ? 1.06 - 0.06 * root.r : 1
+        x: newest && root.transition === "slide" ? root.width * (1 - root.r) : 0
+        onStatusChanged: if (status === Image.Ready && source == root.source && !newest) root.arrive(paper)
+        // grow: the picture shows through a circle that widens past the corners, with a soft edge
+        layer.enabled: newest && root.transition === "grow" && root.r < 1
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: circle
+            maskThresholdMin: 0.5
+            maskSpreadAtMin: 0.4
         }
     }
-    Paper { id: a; front: true; Component.onCompleted: source = root.source }
-    Paper { id: b }
+    // The circle for grow: solid in the middle, fading out over its last part, so the edge is soft
+    Shape {
+        id: circle
+        anchors.fill: parent
+        visible: false
+        layer.enabled: true
+        preferredRendererType: Shape.CurveRenderer
+        readonly property real rad: Math.max(1, (Math.hypot(width, height) / 2 + 260) * root.r)
+        ShapePath {
+            strokeWidth: -1
+            fillGradient: RadialGradient {
+                centerX: circle.width / 2; centerY: circle.height / 2; centerRadius: circle.rad
+                focalX: centerX; focalY: centerY
+                GradientStop { position: 0; color: "white" }
+                GradientStop { position: 0.72; color: "white" }
+                GradientStop { position: 1; color: "transparent" }
+            }
+            PathAngleArc { centerX: circle.width / 2; centerY: circle.height / 2; radiusX: circle.rad; radiusY: circle.rad; sweepAngle: 360 }
+        }
+    }
+    // Both pictures live in here, under the clock and the shade
+    Item {
+        id: papers
+        anchors.fill: parent
+        Paper { id: a; Component.onCompleted: source = root.source }
+        Paper { id: b }
+    }
     // Settings > Desktop: darken the wallpaper
     Rectangle { anchors.fill: parent; color: "black"; opacity: Config.desktop.dim }
 

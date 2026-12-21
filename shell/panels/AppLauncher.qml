@@ -62,6 +62,7 @@ Item {
                 { name: "Settings", hint: "Customize the shell", icon: "settings", run: () => Panels.toggle("settings"), keep: true },
                 { name: "Power menu", hint: "Lock, log out, shut down", icon: "power_settings_new", run: () => Panels.toggle("session"), keep: true },
                 { name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper" },
+                { name: "Wallpaper: pick", hint: "The picker, with every picture in " + Config.wallpaper.folder, icon: "photo_library", run: () => Panels.open("wallpapers"), keep: true },
                 { name: "Wallpaper: random", hint: "From " + Config.wallpaper.folder, icon: "shuffle", run: () => Wallpapers.random() },
                 { name: "Dashboard", hint: "Time, weather, calendar, music", icon: "dashboard", run: () => Panels.toggle("dashboard"), keep: true },
                 { name: "Record screen", hint: Toggles.recording ? "Stop recording" : "Start recording", icon: "screen_record", run: () => Toggles.toggleRecording() },

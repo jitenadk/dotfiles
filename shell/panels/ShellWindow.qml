@@ -58,14 +58,15 @@ PanelWindow {
             id: centerIsland
             align: "center"
             names: Config.bar.center
-            want: ["launcher", "dashboard", "settings", "keys"].includes(win.panel) ? win.panel : ""
+            want: ["launcher", "dashboard", "settings", "keys", "wallpapers"].includes(win.panel) ? win.panel : ""
             peek: Osd.showing && !win.panel
             peekItem: Component { OsdPeek {} }
             panels: ({
                 launcher: { w: Math.min(Config.launcher.width, win.width - 40), h: Math.min(Config.launcher.height, win.room), item: launcher },
                 keys: { w: Math.min(900, win.width - 40), h: Math.min(620, win.room), item: keys },
                 dashboard: { w: Math.min(1040, win.width - 40), h: Math.min(350, win.room), item: dashboard },
-                settings: { w: Math.min(880, win.width - 40), h: Math.min(620, win.room), item: settings }
+                settings: { w: Math.min(880, win.width - 40), h: Math.min(620, win.room), item: settings },
+                wallpapers: { w: Math.min(1180, win.width - 40), h: Math.min(320, win.room), item: wallpapers }
             })
         }
         Island {
@@ -84,6 +85,7 @@ PanelWindow {
         Component { id: control; ControlCenter {} }
         Component { id: session; SessionMenu {} }
         Component { id: keys; KeysPanel {} }
+        Component { id: wallpapers; WallpaperPicker {} }
 
         SidePanel { open: win.panel === "sidebar" }
 

@@ -103,7 +103,7 @@ Item {
                 Action { icon: "screenshot_region"; run: () => Quickshell.execDetached(["sh", "-c", "sleep 0.4; exec \"$0\" area", parent.scripts + "screenshot.sh"]) }
                 Action { icon: Toggles.recording ? "stop_circle" : "screen_record"; tint: Toggles.recording ? Theme.error : Theme.text; run: () => Toggles.toggleRecording() }
                 Action { icon: "colorize"; run: () => Quickshell.execDetached(["sh", "-c", "sleep 0.4; hyprpicker -a"]) }
-                Action { icon: "wallpaper"; keep: true; run: () => Wallpapers.next() }
+                Action { icon: "wallpaper"; keep: true; run: () => Panels.open("wallpapers") }
                 Action { icon: Config.sidebar.side === "left" ? "left_panel_open" : "right_panel_open"; keep: true; run: () => Panels.open("sidebar") }
                 Action { icon: "keyboard"; keep: true; run: () => Panels.open("keys") }
                 Action { icon: "lock"; run: () => LockState.locked = true }

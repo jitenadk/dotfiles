@@ -53,7 +53,7 @@ Pointing at any of them shows a hover card with more (see below).
 | Timer | the focus timer, while it runs | pause / go on | side panel, focus tab | |
 | Tray | icons of running apps | open the app | its menu | |
 | Volume | volume | mute | sound menu | volume |
-| Wallpaper | a picture icon | next wallpaper | a random one | |
+| Wallpaper | a picture icon | the wallpaper picker | a random one | next / last wallpaper |
 | Weather | the temperature | dashboard | | |
 | Workspaces | dots or numbers; the bright blob stretches to the one you're on | go there | | next / previous |
 
@@ -113,7 +113,7 @@ Opens from the last island:
 - **Toggles**: Wi-Fi and Bluetooth (the arrow opens their lists), microphone, quiet (do not
   disturb), night light, keep awake, power profile, game mode.
 - **Sliders**: volume, brightness, microphone, night-light warmth.
-- **Quick actions**: screenshot an area, record, pick a colour, next wallpaper, side panel, key list, lock.
+- **Quick actions**: screenshot an area, record, pick a colour, the wallpaper picker, side panel, key list, lock.
 - **Music**, and the latest **notifications** with Clear.
 - **Pages**: Wi-Fi (join a network, with a password box), Bluetooth (pair, connect, forget),
   sound (speakers, microphone, each app's volume).
@@ -149,9 +149,26 @@ idle lock, night light, focus timer, weather, battery, programs), **Keys** (the 
 whether all our keys load). Every setting is also in `settings.json`: [SETTINGS.md](SETTINGS.md).
 
 ## Desktop
-The wallpaper cross-fades when it changes. A large clock with the day and date sits in a
-corner (Settings > Desktop: where, how big, or off), with the weather and the song under it.
-`SUPER+SHIFT+W` is the next wallpaper from `~/Pictures/Wallpapers`, `CTRL+SUPER+SHIFT+W` a random one.
+A large clock with the day and date sits in a corner (Settings > Desktop: where, how big, or
+off), with the weather and the song under it.
+
+## Wallpapers (`SUPER+SHIFT+W`)
+The picker drops from the middle island with every picture in `~/Pictures/Wallpapers` (Settings >
+Desktop changes the folder) in a strip. The chosen one sits in the middle, bigger; a tick marks
+the one you have now.
+
+| Do | How |
+|---|---|
+| Look through them | `←` `→` (or Tab), scroll, or point at one |
+| Set one | `Enter`, or click it. The picker stays open, so you can try a few |
+| Find one | type part of its file name |
+| A random one | the shuffle button |
+| Change how it comes in | the button next to shuffle: **grow** (a soft circle opens from the middle), **fade**, **slide** |
+| Close | `Esc`, or click outside |
+
+Without the picker: `SUPER+ALT+W` is the next wallpaper, `CTRL+SUPER+SHIFT+W` a random one,
+scrolling on the Wallpaper widget steps through them, and `>` in the launcher has "Wallpaper:
+pick", "next" and "random". With the **wallpaper** theme, the colours follow the new picture.
 
 ## Themes
 Settings > Look, or `>` in the launcher. **wallpaper** makes the colours from the current
@@ -208,11 +225,12 @@ The shell answers commands, for scripts or your own keys:
 
 | Target | Commands |
 |---|---|
-| `panel` | `toggle <name>`, `open <name> <page>`, `close`. Names: launcher, dashboard, control, session, sidebar, keys, settings. Pages: launcher `;` `:` `#`..., control `wifi` `bluetooth` `sound`, sidebar `inbox` `notes` `focus` `system`, settings `look` `bar` `widgets` `desktop` `panels` `system` `keys` |
+| `panel` | `toggle <name>`, `open <name> <page>`, `close`. Names: launcher, dashboard, control, session, sidebar, keys, settings, wallpapers. Pages: launcher `;` `:` `#`..., control `wifi` `bluetooth` `sound`, sidebar `inbox` `notes` `focus` `system`, settings `look` `bar` `widgets` `desktop` `panels` `system` `keys` |
 | `volume` | `up`, `down`, `set <percent>`, `mute`, `mic` |
 | `brightness` | `up`, `down`, `set <percent>` |
 | `toggle` | `nightLight`, `keepAwake`, `gameMode`, `quiet` |
 | `nightLight` | `toggle`, `warmth <kelvin>` (also turns it on) |
+| `wallpaper` | `pick` (the picker), `next`, `previous`, `random`, `set <path>`, `get` |
 | `theme` | `set <name>` |
 | `bar` | `position top|bottom|left|right`, `hide` (hides or shows it) |
 | `lock` | `lock`, `isLocked` |
@@ -221,6 +239,6 @@ The shell answers commands, for scripts or your own keys:
 Hyprland keys can also call the shell directly, which is faster:
 `hl.dsp.global("myshell:<name>")`, written `shell("<name>")` in `hypr/shellbinds.lua`.
 The names are in `shell/services/Shortcuts.qml`: launcher, clipboard, emoji, windows, dashboard,
-control, sidebar, keys, settings, session, bar, quiet, wallpaperNext, wallpaperRandom, focusTimer,
+control, sidebar, keys, settings, session, bar, quiet, wallpapers, wallpaperNext, wallpaperRandom, focusTimer,
 clearNotifications, volumeUp, volumeDown, brightnessUp, brightnessDown, mediaToggle, mediaNext,
 mediaPrevious, mediaStop.

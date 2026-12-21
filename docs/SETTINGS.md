@@ -76,6 +76,7 @@ In the panel: Settings > Desktop
 | `path` | `""` | The picture now |
 | `folder` | `"~/Pictures/Wallpapers"` | Where next/random wallpaper picks from |
 | `clock` | `true` | A clock on the desktop |
+| `transition` | `"grow"` | How a new one comes in: grow (a circle from the middle), fade, slide |
 
 ## `notifications`
 In the panel: Settings > Panels

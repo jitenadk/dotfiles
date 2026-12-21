@@ -19,6 +19,7 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + /` | Every key, with search |
 | `SUPER + K` | Settings |
 | `SUPER + Esc` or `CTRL + ALT + Del` | Power menu |
+| `SUPER + SHIFT + W` | Wallpapers: pick one |
 | `Volume up key` or `SUPER + ]` | Louder |
 | `Volume down key` or `SUPER + [` | Quieter |
 | `Mute key` or `SUPER + SHIFT + M` | Mute |
@@ -50,6 +51,7 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + /` | Every key, with search |
 | `SUPER + K` | Settings |
 | `SUPER + Esc` or `CTRL + ALT + Del` | Power menu |
+| `SUPER + SHIFT + W` | Wallpapers: pick one |
 
 ## Shell
 
@@ -58,7 +60,7 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + SHIFT + B` | Hide or show the bar |
 | `SUPER + SHIFT + N` | Do not disturb |
 | `CTRL + ALT + C` | Clear notifications |
-| `SUPER + SHIFT + W` | Next wallpaper |
+| `SUPER + ALT + W` | Next wallpaper |
 | `SUPER + CTRL + SHIFT + W` | Random wallpaper |
 | `SUPER + SHIFT + T` | Start or pause the focus timer |
 | `SUPER + CTRL + SHIFT + R` | Quit the shell |

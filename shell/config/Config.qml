@@ -81,6 +81,7 @@ Singleton {
                 property string path: ""            // the picture now
                 property string folder: "~/Pictures/Wallpapers" // where next/random wallpaper picks from
                 property bool clock: true           // a clock on the desktop
+                property string transition: "grow"  // how a new one comes in: grow (a circle from the middle), fade, slide
             }
             property JsonObject notifications: JsonObject {
                 property bool doNotDisturb: false   // no popups (they still go to the inbox)

@@ -34,6 +34,15 @@ Scope {
         function quiet(): void { Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb; }
     }
     IpcHandler {
+        target: "wallpaper"
+        function pick(): void { Panels.toggle("wallpapers"); }
+        function next(): void { Wallpapers.next(); }
+        function previous(): void { Wallpapers.previous(); }
+        function random(): void { Wallpapers.random(); }
+        function set(path: string): void { Wallpapers.set(path); }
+        function get(): string { return Config.wallpaper.path; }
+    }
+    IpcHandler {
         target: "nightLight"
         function toggle(): void { Config.nightLight.enabled = !Config.nightLight.enabled; }
         function warmth(kelvin: int): void { Config.nightLight.temperature = Math.max(2500, Math.min(6000, kelvin)); Config.nightLight.enabled = true; }

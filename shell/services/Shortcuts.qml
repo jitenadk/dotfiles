@@ -22,6 +22,7 @@ Scope {
     Key { name: "session"; onPressed: Panels.toggle("session") }
     Key { name: "bar"; onPressed: Panels.barHidden = !Panels.barHidden }
     Key { name: "quiet"; onPressed: Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb }
+    Key { name: "wallpapers"; onPressed: Panels.toggle("wallpapers") }
     Key { name: "wallpaperNext"; onPressed: Wallpapers.next() }
     Key { name: "wallpaperRandom"; onPressed: Wallpapers.random() }
     Key { name: "focusTimer"; onPressed: Focus.toggle() }

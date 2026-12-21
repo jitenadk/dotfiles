@@ -278,7 +278,9 @@ Item {
             Switch { label: "Draw the wallpaper"; on: Config.wallpaper.enabled; onToggled: Config.wallpaper.enabled = !Config.wallpaper.enabled }
             Range { label: "Darken it"; from: 0; to: 0.7; step: 0.05; value: Config.desktop.dim; onChanged: v => Config.desktop.dim = v }
             Field { label: "Folder"; hint: "~/Pictures/Wallpapers"; value: Config.wallpaper.folder; onEdited: v => Config.wallpaper.folder = v }
-            Note { text: Wallpapers.count + " pictures. Super + Shift + W for the next one." }
+            Note { text: Wallpapers.count + " pictures. SUPER+SHIFT+W opens the picker, SUPER+ALT+W is the next one." }
+            Label { text: "How a new one comes in"; color: Theme.subtext }
+            Choice { options: ["grow", "fade", "slide"]; labels: ({ grow: "Grow from the middle", fade: "Fade", slide: "Slide in" }); value: Config.wallpaper.transition; onPicked: v => Config.wallpaper.transition = v }
             Flow {
                 width: parent.width; spacing: 10
                 Repeater {
@@ -394,7 +396,7 @@ Item {
             Repeater {
                 model: [["Launcher", "Super", "Space"], ["Clipboard", "Super", "V"], ["Find a window", "Super", "Tab"], ["Side panel", "Super", "B"],
                     ["Control center", "Super", "N"], ["Dashboard", "Super", "A"], ["Settings", "Super", "K"], ["Every key", "Super", "/"],
-                    ["Louder / quieter", "Super", "] ["], ["Brighter / dimmer", "Super Shift", "] ["], ["Mute", "Super Shift", "M"],
+                    ["Louder / quieter", "Super", "] ["], ["Brighter / dimmer", "Super Shift", "] ["], ["Mute", "Super Shift", "M"], ["Wallpapers", "Super Shift", "W"],
                     ["Hide the bar", "Super Shift", "B"], ["Power menu", "Super", "Esc"]]
                 RowLayout {
                     required property var modelData

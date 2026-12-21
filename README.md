@@ -37,6 +37,7 @@ The desktop has a large clock with the date, weather and what's playing.
 | `SUPER + N` / `SUPER + B` / `SUPER + A` / `SUPER + K` | control center / side panel / dashboard / settings |
 | `SUPER + ]` / `SUPER + [` / `SUPER + SHIFT + M` | louder / quieter / mute (the media keys work too) |
 | `SUPER + SHIFT + ]` / `SUPER + SHIFT + [` | brighter / dimmer |
+| `SUPER + SHIFT + W` | wallpaper picker (`←` `→`, `Enter`, or type a name) |
 | `SUPER + Return` `W` `E` | terminal, browser, files |
 | `SUPER + Q` / `SUPER + F` / `SUPER + ALT + Space` | close / fullscreen / float |
 | `SUPER + 1..0`, with `ALT` | go to workspace, move the window there |
