@@ -99,47 +99,36 @@ Item {
         r.run();
     }
 
-    ListView {
-        id: list
-        anchors { left: parent.left; right: parent.right; top: parent.top; bottom: box.top; margins: 14 }
-        clip: true
-        spacing: 4
-        model: root.results
-        highlightMoveDuration: Theme.dur(120)
-        highlight: Rectangle { radius: Theme.radius; color: Theme.surface }
-        delegate: Item {
-            id: entry
-            required property var modelData
-            required property int index
-            width: ListView.view.width
-            height: 52
-            IconImage { visible: entry.modelData.image !== undefined; x: 12; anchors.verticalCenter: parent.verticalCenter; implicitSize: 32; source: entry.modelData.image ? Quickshell.iconPath(entry.modelData.image, "application-x-executable") : "" }
-            Label { visible: entry.modelData.glyph !== undefined; x: 12; width: 32; anchors.verticalCenter: parent.verticalCenter; horizontalAlignment: Text.AlignHCenter; text: entry.modelData.glyph ?? ""; font.family: "Noto Color Emoji"; font.pixelSize: 24 }
-            Icon { visible: entry.modelData.icon !== undefined; x: 12; width: 32; anchors.verticalCenter: parent.verticalCenter; text: entry.modelData.icon ?? ""; color: Theme.accent }
-            Column {
-                anchors { left: parent.left; leftMargin: 58; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                Label { width: parent.width; text: entry.modelData.name; maximumLineCount: 1 }
-                Label { width: parent.width; visible: text; text: entry.modelData.hint ?? ""; color: Theme.subtext; font.pixelSize: Theme.fs - 2; maximumLineCount: 1 }
-            }
-            MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: list.currentIndex = entry.index; onClicked: root.activate(entry.index) }
-        }
-        Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : root.mode === ":" && !root.term ? "Type to search emoji" : root.mode === "?" ? "Type what to search for" : "No results"; color: Theme.subtext }
-    }
-    Rectangle {
+    readonly property var modeNames: ({ "": "Apps", ">": "Commands", ";": "Clipboard", "=": "Calculator", ":": "Emoji", "#": "Windows", "?": "Web" })
+
+    // Search, at the top where the island was
+    Item {
         id: box
-        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 14 }
-        height: 46
-        radius: Math.min(height / 2, Theme.radius)
-        color: Theme.surface
-        Icon { id: glass; x: 14; anchors.verticalCenter: parent.verticalCenter; text: "search"; color: Theme.subtext }
-        Label { anchors.fill: input; visible: !input.text; text: "Apps   > commands   ; clipboard   = calculate   : emoji   # windows   ? web"; color: Theme.subtext }
+        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 16 }
+        height: 52
+        Rectangle {
+            id: chip
+            anchors.verticalCenter: parent.verticalCenter
+            width: chipText.implicitWidth + 22; height: 30; radius: 15
+            color: Qt.alpha(Theme.accent, 0.16)
+            Behavior on width { NumberAnimation { duration: Theme.dur(300); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }
+            Label { id: chipText; anchors.centerIn: parent; text: root.modeNames[root.mode]; color: Theme.accent; font.weight: Font.DemiBold; font.pixelSize: Theme.fs - 1 }
+        }
+        Label {
+            anchors.fill: input
+            visible: !input.text
+            text: "Search apps, or type a symbol below"
+            color: Theme.subtext
+            font.pixelSize: Theme.fs + 5
+        }
         TextInput {
             id: input
-            anchors { left: glass.right; right: parent.right; margins: 12; top: parent.top; bottom: parent.bottom }
+            anchors { left: chip.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom }
             verticalAlignment: TextInput.AlignVCenter
-            font { family: Config.appearance.font; pixelSize: Theme.fs + 1 }
+            font { family: Config.appearance.font; pixelSize: Theme.fs + 5 }
             color: Theme.text
             selectionColor: Theme.accent
+            selectedTextColor: Theme.onAccent
             clip: true
             focus: true
             text: Panels.query
@@ -149,6 +138,83 @@ Item {
             Keys.onTabPressed: list.incrementCurrentIndex()
             Keys.onEscapePressed: Panels.close()
             onAccepted: root.activate(list.currentIndex)
+        }
+    }
+    Rectangle { id: line; anchors { left: parent.left; right: parent.right; top: box.bottom; margins: 16; topMargin: 4 } height: 1; color: Theme.stroke }
+
+    ListView {
+        id: list
+        anchors { left: parent.left; right: parent.right; top: line.bottom; bottom: footer.top; margins: 10; topMargin: 8 }
+        clip: true
+        spacing: 2
+        model: root.results
+        boundsBehavior: Flickable.StopAtBounds
+        highlightMoveDuration: Theme.dur(160)
+        highlightMoveVelocity: -1
+        highlightResizeDuration: 0
+        highlight: Rectangle {
+            radius: Theme.radius - 2
+            color: Qt.alpha(Theme.accent, 0.14)
+            Rectangle { x: 6; anchors.verticalCenter: parent.verticalCenter; width: 3; height: parent.height * 0.45; radius: 2; color: Theme.accent }
+        }
+        delegate: Item {
+            id: entry
+            required property var modelData
+            required property int index
+            readonly property bool current: ListView.isCurrentItem
+            width: ListView.view.width
+            height: 54
+            Item {
+                id: art
+                x: 20; width: 34; height: 34
+                anchors.verticalCenter: parent.verticalCenter
+                scale: entry.current ? 1.1 : 1
+                Behavior on scale { NumberAnimation { duration: Theme.dur(300); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }
+                IconImage { visible: entry.modelData.image !== undefined; anchors.fill: parent; source: entry.modelData.image ? Quickshell.iconPath(entry.modelData.image, "application-x-executable") : "" }
+                Label { visible: entry.modelData.glyph !== undefined; anchors.fill: parent; horizontalAlignment: Text.AlignHCenter; text: entry.modelData.glyph ?? ""; font.family: "Noto Color Emoji"; font.pixelSize: 24 }
+                Icon { visible: entry.modelData.icon !== undefined; anchors.fill: parent; text: entry.modelData.icon ?? ""; color: Theme.accent }
+            }
+            Column {
+                anchors { left: art.right; leftMargin: 14; right: enter.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                Label { width: parent.width; text: entry.modelData.name; maximumLineCount: 1; font.pixelSize: Theme.fs + 1; font.weight: entry.current ? Font.DemiBold : Font.Normal }
+                Label { width: parent.width; visible: text; text: entry.modelData.hint ?? ""; color: Theme.subtext; font.pixelSize: Theme.fs - 2; maximumLineCount: 1 }
+            }
+            Label {
+                id: enter
+                anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                text: "↵"
+                font.family: Theme.mono
+                color: Theme.accent
+                opacity: entry.current ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: Theme.dur(150) } }
+            }
+            MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onPositionChanged: list.currentIndex = entry.index; onClicked: root.activate(entry.index) }
+        }
+        Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : root.mode === ":" && !root.term ? "Type to search emoji" : root.mode === "?" ? "Type what to search for" : "Nothing found"; color: Theme.subtext }
+    }
+
+    // The symbols that switch what the launcher searches
+    Row {
+        id: footer
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 14 }
+        spacing: 6
+        Repeater {
+            model: [[">", "commands"], [";", "clipboard"], ["=", "math"], [":", "emoji"], ["#", "windows"], ["?", "web"]]
+            Rectangle {
+                required property var modelData
+                readonly property bool on: root.mode === modelData[0]
+                width: hint.implicitWidth + 18; height: 24; radius: 12
+                color: on ? Theme.accent : Theme.tint
+                Behavior on color { ColorAnimation { duration: Theme.dur(200) } }
+                Label {
+                    id: hint
+                    anchors.centerIn: parent
+                    text: parent.modelData[0] + " " + parent.modelData[1]
+                    font { family: Theme.mono; pixelSize: Theme.fs - 3 }
+                    color: parent.on ? Theme.onAccent : Theme.subtext
+                }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { input.text = parent.modelData[0]; input.forceActiveFocus(); } }
+            }
         }
     }
 }
