@@ -16,6 +16,7 @@ local both   = { locked = true, repeating = true }
 -------------------- Shell --------------------
 bind("SUPER + Space", shell("launcher"))
 bind("SUPER + V", shell("clipboard"))
+bind("SUPER + Period", shell("emoji"))
 bind("SUPER + N", shell("control"))
 bind("SUPER + K", shell("settings"))
 bind("CTRL + ALT + Delete", shell("session"))

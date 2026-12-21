@@ -9,6 +9,7 @@ Scope {
 
     Key { name: "launcher"; onPressed: Panels.toggle("launcher") }
     Key { name: "clipboard"; onPressed: Panels.toggle("launcher", ";") }
+    Key { name: "emoji"; onPressed: Panels.toggle("launcher", ":") }
     Key { name: "control"; onPressed: Panels.toggle("control") }
     Key { name: "settings"; onPressed: Panels.toggle("settings") }
     Key { name: "session"; onPressed: Panels.toggle("session") }

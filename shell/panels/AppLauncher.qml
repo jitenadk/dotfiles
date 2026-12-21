@@ -7,13 +7,13 @@ import qs.components
 import qs.config
 import qs.services
 
-// Type to find apps.  ">" commands and themes   ";" clipboard   "=" calculator
+// Type to find apps.  ">" commands and themes   ";" clipboard   "=" calculator   ":" emoji
 Item {
     id: root
     property var clips: []
     property string answer: ""
     readonly property string query: input.text
-    readonly property string mode: [">", ";", "="].includes(query[0]) ? query[0] : ""
+    readonly property string mode: [">", ";", "=", ":"].includes(query[0]) ? query[0] : ""
     readonly property string term: (mode ? query.slice(1) : query).trim().toLowerCase()
 
     FolderListModel { id: themes; folder: Qt.resolvedUrl("../themes"); nameFilters: ["*.json"]; showDirs: false }
@@ -22,6 +22,9 @@ Item {
         command: ["cliphist", "list"]
         stdout: StdioCollector { onStreamFinished: root.clips = text.split("\n").filter(l => l).slice(0, 200) }
     }
+    // Loaded the first time emoji mode is used
+    FileView { id: emojiFile; path: Qt.resolvedUrl("../data/emoji.tsv"); blockLoading: true; preload: false }
+    readonly property var emojis: mode === ":" ? emojiFile.text().split("\n").filter(l => l && l[0] !== "#").map(l => l.split("\t")) : []
     Process { id: calc; stdout: StdioCollector { onStreamFinished: root.answer = text.trim() } }
     Timer {
         id: calcDelay
@@ -38,6 +41,11 @@ Item {
     }
     readonly property var results: {
         if (mode === "=") return term && answer ? [{ name: answer, hint: "Enter to copy", icon: "calculate", run: () => Quickshell.execDetached(["wl-copy", "--", answer]) }] : [];
+        if (mode === ":") return emojis.filter(e => !term || e[1].includes(term) || e[2].includes(term)).slice(0, 60).map(e => ({
+            name: e[1], hint: e[2], glyph: e[0],
+            // Copy it, then type it into the window that had focus
+            run: () => Quickshell.execDetached(["sh", "-c", 'wl-copy -- "$1"; sleep 0.25; wtype -- "$1"', "sh", e[0]])
+        }));
         if (mode === ";") return clips.filter(c => c.toLowerCase().includes(term)).slice(0, 50).map(c => ({
             name: c.replace(/^\d+\t/, ""), hint: "", icon: "content_paste",
             run: () => Quickshell.execDetached(["sh", "-c", 'printf "%s" "$1" | cliphist decode | wl-copy', "sh", c])
@@ -85,6 +93,7 @@ Item {
             width: ListView.view.width
             height: 52
             IconImage { visible: entry.modelData.image !== undefined; x: 12; anchors.verticalCenter: parent.verticalCenter; implicitSize: 32; source: entry.modelData.image ? Quickshell.iconPath(entry.modelData.image, "application-x-executable") : "" }
+            Label { visible: entry.modelData.glyph !== undefined; x: 12; width: 32; anchors.verticalCenter: parent.verticalCenter; horizontalAlignment: Text.AlignHCenter; text: entry.modelData.glyph ?? ""; font.family: "Noto Color Emoji"; font.pixelSize: 24 }
             Icon { visible: entry.modelData.icon !== undefined; x: 12; width: 32; anchors.verticalCenter: parent.verticalCenter; text: entry.modelData.icon ?? ""; color: Theme.accent }
             Column {
                 anchors { left: parent.left; leftMargin: 58; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
@@ -93,7 +102,7 @@ Item {
             }
             MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: list.currentIndex = entry.index; onClicked: root.activate(entry.index) }
         }
-        Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : "No results"; color: Theme.subtext }
+        Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : root.mode === ":" && !root.term ? "Type to search emoji" : "No results"; color: Theme.subtext }
     }
     Rectangle {
         id: box
@@ -102,7 +111,7 @@ Item {
         radius: Math.min(height / 2, Theme.radius)
         color: Theme.surface
         Icon { id: glass; x: 14; anchors.verticalCenter: parent.verticalCenter; text: "search"; color: Theme.subtext }
-        Label { anchors.fill: input; visible: !input.text; text: "Search apps    > commands    ; clipboard    = calculate"; color: Theme.subtext }
+        Label { anchors.fill: input; visible: !input.text; text: "Search apps    > commands    ; clipboard    = calculate    : emoji"; color: Theme.subtext }
         TextInput {
             id: input
             anchors { left: glass.right; right: parent.right; margins: 12; top: parent.top; bottom: parent.bottom }

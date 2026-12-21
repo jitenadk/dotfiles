@@ -29,12 +29,12 @@ Button { icon: "favorite"; tint: Theme.accent; onClicked: console.log("hi") }
 Icon names: https://fonts.google.com/icons
 
 ## Launcher
-Type to find apps. `>` commands and themes, `;` clipboard, `=` calculator.
+Type to find apps. `>` commands and themes, `;` clipboard, `=` calculator, `:` emoji.
 
 ## Keybinds
 | Keys | Does |
 |---|---|
-| `SUPER+Space` / `SUPER+V` | launcher / clipboard |
+| `SUPER+Space` / `SUPER+V` / `SUPER+.` | launcher / clipboard / emoji |
 | `SUPER+N` / `SUPER+K` | control center / settings |
 | `SUPER+Return` `W` `C` `E` | terminal, browser, editor, files |
 | `SUPER+Q` / `SUPER+F` | close / fullscreen |
