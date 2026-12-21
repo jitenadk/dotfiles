@@ -372,20 +372,26 @@ Item {
         Column {
             spacing: 12
             Title { text: "Keys" }
-            Note { text: "Keys are set in hypr/keybinds.lua and hypr/shellbinds.lua. The text after each key is what the key list shows." }
+            Note { text: "Keys are set in hypr/keybinds.lua (apps, windows, workspaces) and hypr/shellbinds.lua (everything that uses the shell). The text after each key is what the key list shows; a * in front also puts it under Most used. docs/KEYS.md lists them all." }
+            Switch {
+                label: "Load every key from these dotfiles, not only the shell's"
+                on: Config.keys.all
+                onToggled: Config.keys.all = !Config.keys.all
+            }
+            Note { text: "While Hyprland runs another setup's config (like Caelestia's), its window and workspace keys have no text in the key list. On, the shell loads ours over them after every reload, so every key has its text. Turning it off takes effect after the next Hyprland reload (hyprctl reload)." }
             Row {
                 spacing: 8
                 Button { base: Theme.card; icon: "keyboard"; text: "Show every key"; onClicked: Panels.open("keys") }
                 Button {
-                    base: Theme.card; icon: "refresh"; text: "Load the shell's keys again"
-                    onClicked: Quickshell.execDetached(["hyprctl", "eval", `dofile("${Quickshell.shellPath("../hypr/shellbinds.lua")}")`])
+                    base: Theme.card; icon: "refresh"; text: "Load the keys again"
+                    onClicked: Quickshell.execDetached(["hyprctl", "eval", `dofile("${Quickshell.shellPath(Config.keys.all ? "../hypr/keybinds.lua" : "../hypr/shellbinds.lua")}")`])
                 }
             }
-            Note { text: "The shell loads its keys again after every Hyprland reload by itself. The button is for when a key still does the wrong thing." }
             Title { text: "The ones you'll use most" }
             Repeater {
                 model: [["Launcher", "Super", "Space"], ["Clipboard", "Super", "V"], ["Find a window", "Super", "Tab"], ["Side panel", "Super", "B"],
                     ["Control center", "Super", "N"], ["Dashboard", "Super", "A"], ["Settings", "Super", "K"], ["Every key", "Super", "/"],
+                    ["Louder / quieter", "Super", "] ["], ["Brighter / dimmer", "Super Shift", "] ["], ["Mute", "Super Shift", "M"],
                     ["Hide the bar", "Super Shift", "B"], ["Power menu", "Super", "Esc"]]
                 RowLayout {
                     required property var modelData

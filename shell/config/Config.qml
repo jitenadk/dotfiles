@@ -24,6 +24,7 @@ Singleton {
     property alias idle: data.idle
     property alias timer: data.timer
     property alias controls: data.controls
+    property alias keys: data.keys
 
     readonly property bool vertical: bar.position === "left" || bar.position === "right"
 
@@ -131,6 +132,11 @@ Singleton {
                 property int volumeStep: 5          // percent per key press or scroll
                 property int brightnessStep: 5      // percent per key press or scroll
                 property bool osd: true             // show the level in the middle island when it changes
+            }
+            property JsonObject keys: JsonObject {
+                // Load every key in hypr/keybinds.lua, not only the shell's (hypr/shellbinds.lua).
+                // Matters while Hyprland runs another setup's config, like Caelestia's.
+                property bool all: true
             }
             property JsonObject session: JsonObject {
                 property string logout: "uwsm stop"

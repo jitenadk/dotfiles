@@ -6,7 +6,7 @@ import qs.config
 import qs.services
 
 // What Hyprland keybinds can trigger: hl.dsp.global("myshell:<name>").
-// The keys themselves are in hypr/shellbinds.lua.
+// The keys themselves are in hypr/shellbinds.lua (and hypr/keybinds.lua for the rest).
 Scope {
     component Key: GlobalShortcut { appid: "myshell" }
 
@@ -38,7 +38,9 @@ Scope {
     // Make sure the keys are there. Inside another setup's Hyprland (trying the shell
     // beside Caelestia), every config reload brings that setup's keys back, so load
     // ours again after each one. In our own config this changes nothing.
-    readonly property string binds: Quickshell.shellPath("../hypr/shellbinds.lua")
+    // Settings > Keys picks every key (keybinds.lua) or only the shell's (shellbinds.lua).
+    readonly property string binds: Quickshell.shellPath(Config.keys.all ? "../hypr/keybinds.lua" : "../hypr/shellbinds.lua")
+    onBindsChanged: again.restart()
     Process {
         id: load
         command: ["hyprctl", "eval", `dofile("${binds}")`]

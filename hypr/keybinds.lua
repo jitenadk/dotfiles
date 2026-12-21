@@ -1,36 +1,30 @@
--- bind("KEYS", action, "what it does", flags). Keys are joined with +, and a list binds
--- several at once. The text shows in the shell's key cheat sheet (SUPER + /).
-local s = require("settings")
+-- Every key that isn't about the shell. The shell's own keys (panels, screenshots, sound,
+-- brightness, lock) are in shellbinds.lua, loaded first.
+--   bind("KEYS", action, "what it does", flags)
+-- Keys are joined with +; a list binds several at once. The text is what the key list
+-- (SUPER + /) shows, under the last section(); a * in front also puts it under "Most used".
+-- More about bind() in bindtools.lua.
+local here = debug.getinfo(1, "S").source:match("^@(.*/)")
+local s = dofile(here .. "settings.lua")
+local K = dofile(here .. "bindtools.lua")
+local bind, section, locked, held, both = K.bind, K.section, K.locked, K.held, K.both
 local w = hl.dsp.window
 
-local function bind(keys, action, description, flags)
-    if type(description) == "table" then description, flags = nil, description end
-    if type(action) == "string" then action = hl.dsp.exec_cmd(action) end
-    local f = { description = description }
-    for k, v in pairs(flags or {}) do f[k] = v end
-    for _, key in ipairs(type(keys) == "table" and keys or { keys }) do hl.bind(key, action, f) end
-end
-
-local locked = { locked = true }                       -- also works on the lock screen
-local held   = { repeating = true }                    -- repeats while held
-local both   = { locked = true, repeating = true }
-
--- Keys for the shell, screenshots, recording, media, brightness and locking
-dofile(debug.getinfo(1, "S").source:match("^@(.*/)") .. "shellbinds.lua")
+dofile(here .. "shellbinds.lua")
 
 
--------------------- Apps --------------------
-bind("SUPER + Return", s.terminal, "Terminal")
-bind("SUPER + W", s.browser, "Browser")
+section("Apps")
+bind("SUPER + Return", s.terminal, "*Terminal")
+bind("SUPER + W", s.browser, "*Browser")
 bind("SUPER + C", s.editor, "Editor")
-bind("SUPER + E", s.files, "Files")
+bind("SUPER + E", s.files, "*Files")
 bind("CTRL + ALT + V", s.audio, "Sound mixer")
 
--------------------- Windows --------------------
-bind("SUPER + Q", w.close(), "Close the window")
-bind("SUPER + F", w.fullscreen({ mode = "fullscreen" }), "Fullscreen")
+section("Windows")
+bind("SUPER + Q", w.close(), "*Close the window")
+bind("SUPER + F", w.fullscreen({ mode = "fullscreen" }), "*Fullscreen")
 bind("SUPER + ALT + F", w.fullscreen({ mode = "maximized" }), "Maximise")
-bind("SUPER + ALT + Space", w.float(), "Float or tile the window")
+bind("SUPER + ALT + Space", w.float(), "*Float or tile the window")
 bind("SUPER + P", w.pin(), "Pin on every workspace")
 bind("CTRL + SUPER + Backslash", w.center(), "Center a floating window")
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
@@ -68,7 +62,7 @@ end
 bind("CTRL + SUPER + ALT + Backslash", float_at(0.55, 0.7), "Float big in the middle")
 bind("SUPER + ALT + Backslash", float_at(0.25, 0.25, true), "Picture in picture")
 
--- Tabbed groups
+section("Tab groups")
 bind("ALT + TAB", w.cycle_next(), "Next window", held)
 bind("SHIFT + ALT + TAB", w.cycle_next({ next = false }), "Previous window", held)
 bind("SUPER + Comma", hl.dsp.group.toggle(), "Make or break a tab group")
@@ -77,7 +71,7 @@ bind("SUPER + U", w.move({ out_of_group = true }), "Take the window out of its g
 bind("CTRL + ALT + TAB", hl.dsp.group.next(), "Next tab", held)
 bind("CTRL + SHIFT + ALT + TAB", hl.dsp.group.prev(), "Previous tab", held)
 
--------------------- Workspaces --------------------
+section("Workspaces")
 -- 1-10 are group one, 11-20 group two, and so on. SUPER+3 stays inside the current group.
 local function current() return math.max(1, (hl.get_active_workspace() or { id = 1 }).id) end
 local function in_group(n) return (current() - 1) // 10 * 10 + n end
@@ -89,8 +83,8 @@ end
 for n = 1, 10 do
     local key = " + " .. n % 10
     local here, group = function() return in_group(n) end, function() return to_group(n) end
-    bind("SUPER" .. key, go(here), "Go to workspace " .. n)
-    bind("SUPER + ALT" .. key, send(here, true), "Move the window to workspace " .. n)
+    bind("SUPER" .. key, go(here), (n == 1 and "*" or "") .. "Go to workspace " .. n)
+    bind("SUPER + ALT" .. key, send(here, true), (n == 1 and "*" or "") .. "Move the window to workspace " .. n)
     bind("SUPER + SHIFT" .. key, send(here, false), "Send the window to workspace " .. n .. ", stay here")
     bind("CTRL + SUPER" .. key, go(group), "Go to workspace group " .. n)
     bind("CTRL + SUPER + ALT" .. key, send(group, true), "Move the window to group " .. n)
@@ -106,6 +100,7 @@ bind({ "CTRL + SUPER + SHIFT + Left", "SUPER + ALT + Page_Up" }, w.move({ worksp
 bind("SUPER + ALT + mouse_down", w.move({ workspace = "+1" }), "Move the window to the next workspace")
 bind("SUPER + ALT + mouse_up", w.move({ workspace = "-1" }), "Move the window to the previous workspace")
 
+section("Hidden workspaces")
 -- Scratchpad: a hidden workspace that drops over the current one
 bind("SUPER + S", function()
     local open = hl.get_active_special_workspace()
@@ -129,15 +124,6 @@ bind("SUPER + D", app_space("chat", "discord", "discord"), "Chat")
 bind("SUPER + R", app_space("todo", "todoist", "todoist"), "To-do list")
 bind("SUPER + M", app_space("music"), "Music")
 
--------------------- Sound, media, brightness --------------------
-local volume = "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ " .. s.volume_step
-bind("XF86AudioRaiseVolume", volume .. "%+", "Louder", both)
-bind("XF86AudioLowerVolume", volume .. "%-", "Quieter", both)
-bind({ "XF86AudioMute", "SUPER + SHIFT + M" }, "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "Mute", locked)
-bind("XF86AudioMicMute", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", "Mute the microphone", locked)
-
--------------------- Lock and sleep --------------------
-bind("SUPER + SHIFT + L", "systemctl suspend", "Sleep", locked)  -- hypridle locks first
-
+section("Apps")
 -- Types the newest clipboard entry, for places that block pasting
 bind("CTRL + SHIFT + ALT + V", [[sleep 0.5; ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"]], "Type the clipboard")
