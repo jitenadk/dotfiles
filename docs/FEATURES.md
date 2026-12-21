@@ -1,0 +1,206 @@
+# Features
+
+Everything the shell does, and how to use it. The file behind each part is in
+[CODEMAP.md](CODEMAP.md), every key in [KEYS.md](KEYS.md), every setting in [SETTINGS.md](SETTINGS.md).
+
+## The bar
+Three glass **islands** float along one edge of the screen (top by default; Settings > Bar
+moves them to any edge). Each has the same **leaf** shape: two round corners and two tight
+ones, mirrored on the right-hand island. Settings > Look changes the shape to Round or Square.
+
+- **The first island**: the launcher button, workspaces, the window title.
+- **The middle island**: the clock and what's playing. The launcher, dashboard, settings and
+  key list grow out of it. When volume or brightness changes, it widens into a level strip for a moment.
+- **The last island**: tray, recording, timer, system rings, status icons, side panel, power.
+  The control center and power menu grow out of it.
+
+`SUPER+SHIFT+B` slides the bar off the screen and back. Panels still open with their keys.
+
+### Widgets
+Add, remove and reorder them in Settings > Widgets, or in `settings.json` (`bar.start`, `bar.center`, `bar.end`).
+Pointing at any of them shows a hover card with more (see below).
+
+| Widget | Shows | Click | Right click | Scroll |
+|---|---|---|---|---|
+| ActiveWindow | the focused window's title | | | |
+| Battery | battery level, red when low (hidden without a battery) | | | |
+| Bluetooth | Bluetooth state | device list | on / off | |
+| Brightness | screen brightness (hidden without a backlight) | control center | | brightness |
+| Clipboard | a clipboard icon | clipboard history | | |
+| Clock | time and date | dashboard | | |
+| ColorPicker | a dropper | pick a colour; its code is copied | | |
+| Dnd | do not disturb | on / off | | |
+| HideBar | an arrow | hide the bar | | |
+| KeepAwake | a cup | keep the screen on | | |
+| Keyboard | the layout, like US | next layout | | |
+| KeysHelp | a keyboard | the key list | | |
+| Launcher | a dot that becomes a ring while open | launcher | | |
+| Media | the song (hidden when nothing plays) | play / pause | next | |
+| NetSpeed | download and upload speed | | | |
+| Network | Wi-Fi or wired | network list | | |
+| NightLight | a moon | on / off | | warmth |
+| Notifications | a bell with the count | side panel | do not disturb | |
+| PowerProfile | saver, balanced or performance | next profile | | |
+| Recording | shows while recording | stop | | |
+| Screenshot | a camera | screenshot an area | the whole screen | |
+| Separator | a short line | | | |
+| Session | the power button | power menu | | |
+| Sidebar | a panel icon, with a dot for notifications | side panel | | |
+| Spacer | empty space | | | |
+| Status | network, Bluetooth, sound, battery together | that icon's menu; the speaker mutes | | on the speaker: volume; on the battery: brightness |
+| SysMon | CPU and memory rings | side panel, system tab | | |
+| Temperature | CPU temperature, red when hot | | | |
+| Timer | the focus timer, while it runs | pause / go on | side panel, focus tab | |
+| Tray | icons of running apps | open the app | its menu | |
+| Volume | volume | mute | sound menu | volume |
+| Wallpaper | a picture icon | next wallpaper | a random one | |
+| Weather | the temperature | dashboard | | |
+| Workspaces | dots or numbers; the bright blob stretches to the one you're on | go there | | next / previous |
+
+### Hover cards
+Point at a widget and, after a moment (Settings > Panels > hover delay), a glass card shows under it.
+Moving along the bar, the same card glides to the next widget and changes what it shows.
+
+| Point at | The card shows |
+|---|---|
+| Clock | seconds, the full date, the week number and the month |
+| Workspaces | the windows on that workspace |
+| Window title | the whole title and the app |
+| Media | the cover, where it is in the song, and the buttons |
+| Weather | now and the next days |
+| System rings | CPU and memory graphs, temperature, disk, network speed |
+| Status | Wi-Fi, Bluetooth, sound and battery in words, with time left on battery |
+| Notifications | the newest few |
+| Other widgets | a short tip, often with the key that does the same |
+
+Turn them off in Settings > Panels.
+
+## Volume and brightness
+Every way of changing them moves by one **step** (5% by default; Settings > System).
+
+| Do this | Volume | Brightness |
+|---|---|---|
+| Keys | `SUPER+]` / `SUPER+[`, or the volume keys | `SUPER+SHIFT+]` / `SUPER+SHIFT+[`, or the brightness keys |
+| Mute | `SUPER+SHIFT+M`, the mute key, or click the speaker | |
+| Scroll | on the speaker in Status, or the Volume widget | on the battery in Status, or the Brightness widget |
+| Sliders | control center, Settings > System | control center, Settings > System |
+| Terminal | `qs -p ~/dotfiles/shell ipc call volume set 40` | `... ipc call brightness set 70` |
+
+When either changes, the middle island shows the **level strip**. Point at it and it stays:
+scroll on it, click or drag along it to set the level, click the icon to mute. Settings > System
+turns the strip off. Each app's volume, and which speakers or microphone, is in the control
+center's sound page (the tune button next to the volume slider).
+
+## Launcher (`SUPER+Space`)
+Type to find apps; `↑` `↓` or `Tab` to move, `Enter` to open, `Esc` to close.
+A symbol at the start switches what it searches:
+
+| Type | Searches | Its own key |
+|---|---|---|
+| (nothing) | apps, by name, description and keywords | `SUPER+Space` |
+| `>` | commands: settings, power menu, themes, wallpaper, recording, notes, focus timer, keys, hide the bar, do not disturb, lock | |
+| `;` | clipboard history; Enter copies it again | `SUPER+V` |
+| `=` | calculator, like `=12*7` or `=5 km to mi`; Enter copies the answer | |
+| `:` | emoji; Enter types it where you were, and copies it | `SUPER+.` |
+| `#` | open windows; Enter goes to it | `SUPER+Tab` |
+| `?` | the web (DuckDuckGo) in your browser | |
+
+While it's open, another mode's key switches to it, and the same key again closes it.
+Add your own `>` command in `shell/panels/AppLauncher.qml` (`const cmds = [`).
+
+## Control center (`SUPER+N`)
+Opens from the last island:
+- **Toggles**: Wi-Fi and Bluetooth (the arrow opens their lists), microphone, quiet (do not
+  disturb), night light, keep awake, power profile, game mode.
+- **Sliders**: volume, brightness, microphone, night-light warmth.
+- **Quick actions**: screenshot an area, record, pick a colour, next wallpaper, side panel, key list, lock.
+- **Music**, and the latest **notifications** with Clear.
+- **Pages**: Wi-Fi (join a network, with a password box), Bluetooth (pair, connect, forget),
+  sound (speakers, microphone, each app's volume).
+
+## Dashboard (`SUPER+A`, or click the clock)
+Time and weather, the month's calendar (arrows change the month), music, and the computer's health.
+
+## Side panel (`SUPER+B`)
+Slides in from the side (Settings > Panels: left or right, and its width). Four tabs:
+- **Inbox**: notifications grouped by app. The × clears one app's, Clear all clears every one.
+- **Notes**: type, and it saves by itself to `~/.local/state/myshell/notes.md`.
+- **Focus**: a countdown timer (5 to 90 minutes). It notifies you when done, and shows on the bar while running.
+  `SUPER+SHIFT+T` starts or pauses it.
+- **System**: CPU and memory graphs, temperature, disk, network, uptime, and the busiest programs.
+
+## Notifications
+New ones slide in at a corner (Settings > Panels: which corner, how long, how many at once).
+Pointing at one holds it. Click to dismiss. All of them stay in the inbox until cleared.
+**Do not disturb** (`SUPER+SHIFT+N`) stops the popups; they still go to the inbox.
+`CTRL+ALT+C` clears them all.
+
+## Key list (`SUPER+/`)
+Every key Hyprland has, with what it does, under headings. **Most used** comes first.
+Type to search by what it does (`screenshot`), by key (`super shift`), or by heading (`music`).
+It reads Hyprland live, so it is always right. To mark a key as Most used, put a `*` in front of
+its text in the Lua file.
+
+## Settings (`SUPER+K`)
+Seven pages: **Look** (theme, shape, font, glass, motion, shadows, dim), **Bar** (edge, size,
+workspaces, clock), **Widgets** (what's on each island), **Desktop** (home clock, wallpaper),
+**Panels** (launcher, side panel, hover cards, notifications), **System** (volume and brightness,
+idle lock, night light, focus timer, weather, battery, programs), **Keys** (the key list, and
+whether all our keys load). Every setting is also in `settings.json`: [SETTINGS.md](SETTINGS.md).
+
+## Desktop
+The wallpaper cross-fades when it changes. A large clock with the day and date sits in a
+corner (Settings > Desktop: where, how big, or off), with the weather and the song under it.
+`SUPER+SHIFT+W` is the next wallpaper from `~/Pictures/Wallpapers`, `CTRL+SUPER+SHIFT+W` a random one.
+
+## Themes
+Settings > Look, or `>` in the launcher. **wallpaper** makes the colours from the current
+wallpaper (with matugen); the others are files in `shell/themes/`. Copy one to make your own.
+New terminal windows use the same colours.
+
+## Lock screen (`SUPER+L`)
+The wallpaper, softly blurred, with the time, the date, the battery and a password box. A wrong
+password shakes the box. It checks your password the same way your login does (`/etc/pam.d/login`).
+If the shell isn't running, `SUPER+L` opens hyprlock instead; `SUPER+ALT+L` always does.
+Settings > System can lock and turn the screen off after some idle minutes (off by default).
+Keep awake, and apps playing video, hold both off.
+
+## Screenshots and recording
+| Keys | Does | Saved to |
+|---|---|---|
+| `Print` | the whole screen | `~/Pictures/Screenshots`, and copied |
+| `SUPER+SHIFT+S` | an area (the screen freezes while you choose) | same |
+| `CTRL+SUPER+SHIFT+S` | an area, without freezing | same |
+| `SUPER+SHIFT+ALT+S` | an area, then edit it in swappy | same |
+| `CTRL+ALT+R` | record the screen; again to stop | `~/Videos/Recordings` |
+| `SUPER+ALT+R` | record with sound | same |
+| `SUPER+SHIFT+ALT+R` | record an area | same |
+| `SUPER+SHIFT+C` | pick a colour; its code is copied | |
+
+While recording, a stop button shows on the bar.
+
+## Hidden workspaces
+`SUPER+S` drops a scratchpad over the current workspace. `SUPER+D` (chat), `SUPER+R` (to-do),
+`SUPER+M` (music) and `CTRL+SHIFT+Esc` (btop) open their own, starting the app if it isn't running.
+
+## Terminal commands
+The shell answers commands, for scripts or your own keys:
+`qs -p ~/dotfiles/shell ipc call <target> <command> [value]`. `qs -p ~/dotfiles/shell ipc show` lists them.
+
+| Target | Commands |
+|---|---|
+| `panel` | `toggle <name>`, `open <name> <page>`, `close`. Names: launcher, dashboard, control, session, sidebar, keys, settings. Pages: launcher `;` `:` `#`..., control `wifi` `bluetooth` `sound`, sidebar `inbox` `notes` `focus` `system`, settings `look` `bar` `widgets` `desktop` `panels` `system` `keys` |
+| `volume` | `up`, `down`, `set <percent>`, `mute`, `mic` |
+| `brightness` | `up`, `down`, `set <percent>` |
+| `toggle` | `nightLight`, `keepAwake`, `gameMode`, `quiet` |
+| `theme` | `set <name>` |
+| `bar` | `position top|bottom|left|right`, `hide` (hides or shows it) |
+| `lock` | `lock`, `isLocked` |
+| `recording` | `started`, `stopped` (record.sh tells the shell) |
+
+Hyprland keys can also call the shell directly, which is faster:
+`hl.dsp.global("myshell:<name>")`, written `shell("<name>")` in `hypr/shellbinds.lua`.
+The names are in `shell/services/Shortcuts.qml`: launcher, clipboard, emoji, windows, dashboard,
+control, sidebar, keys, settings, session, bar, quiet, wallpaperNext, wallpaperRandom, focusTimer,
+clearNotifications, volumeUp, volumeDown, brightnessUp, brightnessDown, mediaToggle, mediaNext,
+mediaPrevious, mediaStop.

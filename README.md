@@ -1,8 +1,16 @@
 # My dotfiles
 
-A desktop shell written from scratch for Quickshell and Hyprland.
+A desktop shell written from scratch for Quickshell and Hyprland, with the Hyprland,
+terminal and fish config around it.
 
-New here? Read [docs/GUIDE.md](docs/GUIDE.md): how the files fit together and how to add things.
+## Docs
+| Doc | For |
+|---|---|
+| [docs/CODEMAP.md](docs/CODEMAP.md) | **Where is the code**: the file behind the bar, each panel and widget, and a list of every file |
+| [docs/GUIDE.md](docs/GUIDE.md) | **Making changes yourself**: QML in five minutes, recipes, keys, fixing errors, git |
+| [docs/FEATURES.md](docs/FEATURES.md) | Everything the shell does and how to use it |
+| [docs/KEYS.md](docs/KEYS.md) | Every key (also on screen: `SUPER + /`) |
+| [docs/SETTINGS.md](docs/SETTINGS.md) | Every setting and its default |
 
 ## Try it
 `./try.sh` swaps it in for Caelestia, keys included. Press Ctrl+C in that terminal to swap back.
@@ -13,71 +21,35 @@ Three glass islands float along the top: workspaces on the left, the clock and m
 the middle, status on the right. Every surface has the same **leaf** shape: two corners
 round, two tight (Round and Square are in Settings > Look). Each island stretches into its
 panel: the middle one becomes the launcher, dashboard, settings or key list, the right one
-the control center or power menu. Volume and brightness show inside the middle island.
+the control center or power menu. Volume and brightness show inside the middle island;
+point at that strip to scroll or drag the level.
 
-Point at a bar widget and a glass **hover card** shows its details: the month under the
-clock, graphs under the system rings, the windows on a workspace, the song with its buttons.
-The card glides from widget to widget as you move along the bar.
-
-The **side panel** (`SUPER+B`) slides in from the edge: notifications by app, notes that
-save as you type, a focus timer, and the computer's health with the busiest programs.
-
+Point at a bar widget and a glass **hover card** shows its details. The **side panel**
+(`SUPER+B`) slides in with notifications, notes, a focus timer and the computer's health.
 The desktop has a large clock with the date, weather and what's playing.
-Move the islands to any edge in Settings > Bar, or hide them with `SUPER+SHIFT+B`.
 
-## Customize
-| What | Where |
-|---|---|
-| Anything in the Settings panel | the gear in the control center, or `shell/settings.json` (applies on save) |
-| Colours | copy a file in `shell/themes/`; it appears in Settings |
-| A new bar widget | add `shell/widgets/Name.qml`, then add `Name` in Settings > Widgets |
-| A hover card for it | set `tip: "text"` on a Button or Pill, or `tipCard: MyCard {}` (cards are in `shell/cards/`) |
-| A new setting | add a property in `shell/config/Config.qml` |
-| Panels | `shell/panels/`; `ShellWindow.qml` decides which island each one grows from |
-
-Smallest widget:
-
-```qml
-import qs.components
-import qs.config
-
-Button { icon: "favorite"; tint: Theme.accent; tip: "Says hi"; onClicked: console.log("hi") }
-```
-
-Icon names: https://fonts.google.com/icons
-
-## Bar widgets
-Add, remove and order them in Settings > Widgets:
-ActiveWindow, Battery, Bluetooth, Clipboard, Clock, ColorPicker, Dnd (do not disturb), HideBar, KeepAwake,
-Keyboard, KeysHelp, Launcher, Media, NetSpeed, Network, NightLight (scroll for warmth), Notifications,
-PowerProfile, Recording, Screenshot, Separator, Session, Sidebar, Spacer, Status (network, Bluetooth,
-volume and battery together), SysMon, Temperature, Timer (shows while the focus timer runs), Tray,
-Volume, Wallpaper (next; right click for random), Weather, Workspaces (dots or numbers).
-
-## Launcher
-Type to find apps. `>` commands (themes, wallpaper, timer, notes, lock...), `;` clipboard, `=` calculator,
-`:` emoji, `#` open windows, `?` web search. While it's open, another mode's key switches to it:
-`SUPER+V` in the launcher shows the clipboard, and the same key again closes it.
-
-## Keybinds
+## Keys you'll use most
 | Keys | Does |
 |---|---|
-| `SUPER+/` | **every key, with what it does** (read live from Hyprland) |
-| `SUPER+Space` / `SUPER+V` / `SUPER+.` / `SUPER+Tab` | launcher / clipboard / emoji / find an open window |
-| `SUPER+A` / `SUPER+N` / `SUPER+B` / `SUPER+K` | dashboard / control center / side panel / settings |
-| `SUPER+SHIFT+B` / `SUPER+SHIFT+N` | hide or show the bar / do not disturb |
-| `SUPER+SHIFT+W` / `SUPER+SHIFT+T` | next wallpaper / start or pause the focus timer |
-| `SUPER+Return` `W` `C` `E` | terminal, browser, editor, files |
-| `SUPER+Q` / `SUPER+F` | close / fullscreen |
-| `SUPER+1..0`, with `SHIFT` | go to workspace, send window there |
-| `SUPER+S` / `SUPER+D` / `SUPER+R` | scratchpad / chat / to-do |
-| `Print` / `SUPER+SHIFT+S` | screenshot of the screen / an area (the screen freezes while you choose) |
-| `CTRL+ALT+R` | start or stop recording |
-| `SUPER+L` / `SUPER+SHIFT+L` | lock / sleep (`SUPER+ALT+L` opens hyprlock if the lock screen ever fails) |
-| `CTRL+ALT+Delete` or `SUPER+Escape` | power menu |
+| `SUPER + /` | **every key, with search** |
+| `SUPER + Space` | launcher (`>` commands, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) |
+| `SUPER + V` / `SUPER + Tab` | clipboard / find an open window |
+| `SUPER + N` / `SUPER + B` / `SUPER + A` / `SUPER + K` | control center / side panel / dashboard / settings |
+| `SUPER + ]` / `SUPER + [` / `SUPER + SHIFT + M` | louder / quieter / mute (the media keys work too) |
+| `SUPER + SHIFT + ]` / `SUPER + SHIFT + [` | brighter / dimmer |
+| `SUPER + Return` `W` `E` | terminal, browser, files |
+| `SUPER + Q` / `SUPER + F` / `SUPER + ALT + Space` | close / fullscreen / float |
+| `SUPER + 1..0`, with `ALT` | go to workspace, move the window there |
+| `Print` / `SUPER + SHIFT + S` | screenshot of the screen / an area |
+| `SUPER + L` / `SUPER + Esc` | lock / power menu |
 
-They are in `hypr/keybinds.lua`, and the ones that use the shell in `hypr/shellbinds.lua`.
-The text after each key is what `SUPER+/` shows.
+All of them: [docs/KEYS.md](docs/KEYS.md).
+
+## Customize
+Most things are in the Settings panel (`SUPER+K`) or `shell/settings.json` (applies on save).
+Hyprland's gaps, apps, keyboard and cursor are in `hypr/settings.lua`.
+For anything else, find the file in [docs/CODEMAP.md](docs/CODEMAP.md) and follow a recipe in
+[docs/GUIDE.md](docs/GUIDE.md).
 
 ## Use it full-time
 `./install.sh` links these into `~/.config`, keeping whatever was there as `*.before-dotfiles`:
@@ -88,6 +60,6 @@ Don't run `caelestia update` while it's installed: it would write into this repo
 
 ## Needs
 Hyprland, Quickshell, matugen, cliphist, wl-clipboard, libqalculate, brightnessctl, hyprlock, hypridle, uwsm,
-grim, slurp, swappy, jq, gpu-screen-recorder, hyprpicker, polkit-gnome, gnome-keyring, trash-cli,
+grim, slurp, swappy, jq, gpu-screen-recorder, hyprpicker, wtype, polkit-gnome, gnome-keyring, trash-cli,
 and the fonts Google Sans Flex, JetBrainsMono Nerd Font and Material Symbols Rounded
 (any font works in Settings > Look). `try.sh` also expects Caelestia to be installed.

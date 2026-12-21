@@ -1,169 +1,231 @@
-# How this shell works
+# Making changes yourself
 
-## The idea
-Every file has one job, and they connect like this:
+The other docs say *what* is where. This one says *how* to change it, step by step.
 
-```
-settings.json <-> Config  --+
-themes/*.json  -> Theme   --+--> components --> widgets (on the bar)
-system         -> services -+               --> panels  (open from the edges)
-```
-
-- **Config** holds your choices, **Theme** your colours, **services** what the computer is doing.
-- Widgets and panels only *display* those and call their functions.
-- QML updates itself. If a label says `text: Audio.volume`, it changes whenever the volume does.
-
-## The folders
-| Folder | Job | Edit it when you want to... |
-|---|---|---|
-| `shell/shell.qml` | Starting point; creates the windows for each screen | add a whole new window |
-| `shell/config/` | `Config.qml` (settings) and `Theme.qml` (colours) | add a setting or a colour |
-| `shell/themes/` | One JSON file of 9 colours per theme | add a theme |
-| `shell/data/` | Lists the shell reads, like the emoji | add searchable things |
-| `shell/services/` | Talk to the system: audio, network, media, notifications | show new information |
-| `shell/components/` | Reusable parts: Shaped, Glass, Island, Button, Label, Icon, Slider, Pill, Ring, Graph, Keycap | restyle everything at once |
-| `shell/widgets/` | Things on the bar, one file each | change or add a bar item |
-| `shell/cards/` | What the hover cards show, one file each | change what pointing at a widget shows |
-| `shell/panels/` | Launcher, control center, side panel, settings, and so on | change or add a panel |
-
-## The other dotfiles
-| Folder | What |
+| Doc | Read it for |
 |---|---|
-| `foot/` | Terminal. Colours follow the shell theme in new windows |
-| `fish/` | Shell commands: abbreviations like `gs` for `git status`, and `update` |
-| `fastfetch/` | The system summary shown when a terminal opens |
+| [CODEMAP.md](CODEMAP.md) | **Where is the code** for the bar, each panel, each widget; every file in one list |
+| [FEATURES.md](FEATURES.md) | What everything does and how to use it |
+| [KEYS.md](KEYS.md) | Every key |
+| [SETTINGS.md](SETTINGS.md) | Every setting, its default, and where it is in the Settings panel |
+| this file | How to change things, how QML works, what to do when something breaks |
 
-## The Hyprland files
-Hyprland manages windows and keys; the shell draws the bar and panels.
+## The loop: change, save, look
+1. Run `./try.sh` in a terminal and leave it open. Errors and `console.log` show there.
+2. Open the file in your editor (`codium ~/dotfiles`).
+3. Change something and **save**. The shell reloads by itself within a second.
+   For Hyprland files (`hypr/*.lua`), see [Keys](#keys) below.
+4. Broken? The terminal names the file and line, like `@widgets/Clock.qml[24:13]: ...`.
+   Fix it and save again, or undo with `git restore <file>`.
 
-| File in `hypr/` | Job |
-|---|---|
-| `hyprland.lua` | Starting point; loads the others |
-| `settings.lua` | **Start here:** apps, gaps, rounding, touchpad, colours |
-| `keybinds.lua` | Every shortcut, except... |
-| `shellbinds.lua` | ...the ones that use the shell (panels, screenshots, media, brightness, lock). The shell loads these itself after every Hyprland reload, so they also work inside Caelestia's session |
-| `rules.lua` | Which windows float, are see-through, or open on a hidden workspace |
-| `look.lua` / `input.lua` / `env.lua` | Animations and blur / keyboard and touchpad / environment |
-| `autostart.lua` | What starts when you log in |
-| `hyprlock.conf` / `hypridle.conf` | Lock screen / when to lock, turn the screen off and sleep |
-| `scripts/` | Screenshots and recording |
+Make one small change at a time, and commit when it works (see the end of this file).
 
-Add a shortcut in `keybinds.lua` (the text is what the key list, `SUPER+/`, shows):
-```lua
-bind("SUPER + G", "steam", "Steam")                            -- run a program
-```
-and one that opens something in our shell in `shellbinds.lua`:
-```lua
-bind("SUPER + Y", shell("control"), "Control center")
-```
-The names `shell(...)` accepts are listed in `shell/services/Shortcuts.qml`.
+## QML in five minutes
+Every `.qml` file is one thing on screen, made of nested objects:
 
-Check your changes before logging out:
-`Hyprland --verify-config --config ~/dotfiles/hypr/hyprland.lua`
-
-## "I want to change..."
-| What | File |
-|---|---|
-| The shape of everything (leaf, round, square) | `Theme.corner()` in `config/Theme.qml`; `components/Shaped.qml` uses it |
-| How all buttons look | `components/Button.qml` |
-| Hover cards: when they show and how they move | `services/Hover.qml` (timing), `panels/HoverCard.qml` (the card); what each shows is in `cards/` |
-| The side panel and its tabs | `panels/SidePanel.qml`; notes are kept by `services/Notes.qml`, the timer is `services/Focus.qml` |
-| The key list (`SUPER+/`) | `panels/KeysPanel.qml`; it reads `hyprctl binds` |
-| Locking and screen off when idle | `services/Idle.qml`; the minutes are in Settings > System |
-| Stepping through wallpapers | `services/Wallpapers.qml` |
-| How islands stretch into panels, and the timing | `components/Island.qml`; the curves are in `config/Theme.qml` (`spring`, `exit`) |
-| The see-through surface and its edge | `components/Glass.qml`; blur is a layer rule in `hypr/rules.lua` |
-| Which island opens a panel, and its size | `panels/ShellWindow.qml` (`panels:` on each `Island`) |
-| What shows when volume or brightness changes | `panels/OsdPeek.qml`; when, `services/Osd.qml` |
-| The workspace dots and stretching blob | `widgets/Workspaces.qml` |
-| What the launcher can do | `panels/AppLauncher.qml` (`results`) |
-| The quick toggles | `panels/ControlCenter.qml` (`Toggle`, or `MenuToggle` for one with a list) |
-| The dashboard (`SUPER+A`) | `panels/Dashboard.qml`; weather is `services/Weather.qml`, the calendar `components/Calendar.qml` |
-| What quick toggles do | `services/Toggles.qml` (night light, keep awake, power profile, game mode, recording) |
-| The sound menu | `panels/AudioMenu.qml` |
-| Low battery warnings | `services/Battery.qml`; the levels are in `settings.json` |
-| The lock screen | `panels/LockSurface.qml` (looks), `panels/Lock.qml` (password check, using the system's `/etc/pam.d/login`) |
-| The home screen: wallpaper fade and big clock | `panels/Background.qml` |
-| Terminal colours | `config/Theme.qml` writes them; `foot/foot.ini` reads them |
-| The Wi-Fi or Bluetooth list | `panels/WifiMenu.qml`, `panels/BluetoothMenu.qml`; the data comes from `services/Net.qml` |
-| How list entries look | `components/ListRow.qml` |
-| The power menu | `panels/SessionMenu.qml`; its commands are in `settings.json` |
-| The clock format | `widgets/Clock.qml` |
-| What a keybind can call | `services/Shortcuts.qml` (or `services/Ipc.qml` for terminal commands) |
-
-## QML in one minute
 ```qml
-import qs.components              // use files from shell/components
-import qs.config
+import QtQuick
+import qs.components              // use the files in shell/components (Button, Label...)
+import qs.config                  // Config (settings) and Theme (colours)
+import qs.services                // Audio, Net, Panels... (what the computer is doing)
 
-Button {                          // an object
-    property int count: 0         // your own variable
+Button {                          // an object; a file called Foo.qml is used as Foo { }
+    id: root                      // a name, so other lines in this file can use it
+    property int count: 0         // a variable of your own
     icon: "add"                   // set a property
-    text: "Clicked " + count      // updates whenever count changes
-    tint: Theme.accent
-    onClicked: count++            // runs when clicked
+    text: "Clicked " + count      // a *binding*: it updates whenever count changes
+    tint: Theme.accent            // colours always come from Theme
+    onClicked: count++            // on<Something>: runs when that happens
 }
 ```
-`id: name` lets other lines in the same file refer to an object. A file called
-`Foo.qml` can be used as `Foo {}`. Files starting with `pragma Singleton`
-(Config, Theme and most services) exist once and are used by name from anywhere.
 
-## Walkthrough: a widget with its own setting
-**1. Add the setting** in `config/Config.qml`, inside the `bar` block:
-```qml
-property string greeting: "Hi"
+The parts you'll meet everywhere:
+
+| You see | It means |
+|---|---|
+| `text: Audio.volume` | a binding: always shows the current volume, no code needed to update it |
+| `onClicked: ...`, `onScrolled: d => ...` | runs when clicked; `d` is how far it scrolled (positive is up) |
+| `anchors.fill: parent`, `anchors.centerIn: parent` | place it relative to the object it's in |
+| `Row { }`, `Column { }`, `RowLayout { }` | put the things inside next to or under each other |
+| `visible: Battery.present` | only show it when that is true |
+| `a ? b : c` | if a then b, else c |
+| `Config.bar.thickness` | a setting (from `settings.json`) |
+| `Theme.accent`, `Theme.fs`, `Theme.radius` | the accent colour, the font size, the corner radius |
+| `Panels.toggle("control")` | open or close a panel |
+| `Quickshell.execDetached(["notify-send", "Hi"])` | run a program |
+| `Behavior on x { NumberAnimation { } }` | animate whenever x changes |
+| `pragma Singleton` at the top | there is one of it, used by name from anywhere (Config, Theme, the services) |
+
+Icon names come from https://fonts.google.com/icons (use the name in lowercase with `_`, like `volume_up`).
+
+## Recipes
+
+### Make the bar taller, move it, change the gap
+Settings > Bar, or in `shell/settings.json`:
+```json
+"bar": { "thickness": 44, "gap": 10, "position": "bottom" }
 ```
-**2. Create** `widgets/Greeting.qml`:
+
+### Change the colours
+Settings > Look picks a theme. To make your own, copy `shell/themes/nord.json` to
+`shell/themes/mine.json` and change the colours; it appears in the list. `wallpaper` makes
+colours from the wallpaper. The colour names (`accent`, `surface`, `text`...) are used through
+`Theme` in `shell/config/Theme.qml`, which also has the see-through levels (`glass`, `card`, `tint`).
+
+### Change the shape or the roundness
+Settings > Look: Leaf, Round or Square, and Rounding. The shape rule itself is
+`function corner()` in `shell/config/Theme.qml`.
+
+### Change the clock format
+`shell/widgets/Clock.qml`, the `Qt.formatDateTime(clock.date, ...)` lines. `"HH:mm"` is 17:03,
+`"h:mm AP"` is 5:03 PM, `"ddd d"` is Mon 21, `"dddd d MMMM"` is Monday 21 December.
+
+### Move, add or remove a widget
+Settings > Widgets: click a widget to move or remove it; "Add here" on an island, then pick one.
+Or edit the lists in `settings.json`: `"end": ["Tray", "Volume", "Status", "Session"]`.
+
+### Change what clicking a widget does
+Open `shell/widgets/<Name>.qml` and find `onClicked` (left click), `onRightClicked`, or
+`onScrolled`. For example, to make the Clock open the side panel instead of the dashboard:
 ```qml
-import qs.components
-import qs.config
-import qs.services
-
-Button {
-    text: Config.bar.greeting
-    tint: Theme.accent
-    onClicked: Panels.toggle("control")
-}
+MouseArea { anchors.fill: parent; onClicked: Panels.toggle("sidebar") }
 ```
-**3. Show it:** Settings > Widgets > pick a section > Greeting.
 
-**4. Change it:** edit `"greeting"` in `settings.json` and save.
+### Make a new widget
+1. Create `shell/widgets/Greeting.qml`:
+   ```qml
+   import qs.components
+   import qs.config
+   import qs.services
 
-To put it in the Settings panel too, copy a similar `Choice`, `Range` or `Switch`
-line in `panels/Settings.qml`. If you put the bar on the left or right, keep widgets narrow or use an icon.
+   // Says hi. Click for the control center.
+   Button {
+       text: "Hi"
+       tint: Theme.accent
+       tip: "A tip shown when you point at it"
+       onClicked: Panels.toggle("control")
+   }
+   ```
+2. Settings > Widgets > Add here > Greeting.
 
-## Add a panel
-1. Create `panels/MyPanel.qml` with an `Item { }` as its root.
-2. In `panels/ShellWindow.qml`, pick the island it should grow from. Add your name to its
-   `want:` list, a line to its `panels:` like `mypanel: { w: 400, h: 300, item: mine }`,
-   and `Component { id: mine; MyPanel {} }` next to the others.
-3. Open it with `Panels.toggle("mypanel")`, or from a terminal:
-   `qs -p ~/dotfiles/shell ipc call panel toggle mypanel`
+A widget is any object. `Button` (clickable), `Pill` (a group of icons and text) and `Icon`
+are the usual starting points; copy the closest existing widget and change it.
+To hide it sometimes, give it `readonly property bool shown: <condition>`.
 
-## Add a theme
-Copy `themes/nord.json` to a new name and change the colours. It appears in Settings.
+### Give a widget a hover card
+A short tip: `tip: "text"` on a `Button` or `Pill`. A whole card: make
+`shell/cards/GreetingCard.qml` (copy `ClockCard.qml`), then `tipCard: GreetingCard {}` on the
+widget. Other objects use `HoverTip { card: GreetingCard {} }` inside them.
+
+### Add a setting, and show it in Settings
+1. `shell/config/Config.qml`, in a group, with a comment saying what it is:
+   ```qml
+   property string greeting: "Hi"      // what the Greeting widget says
+   ```
+2. Use it: `text: Config.bar.greeting`.
+3. In `shell/panels/Settings.qml`, on the page you want, copy a similar line:
+   ```qml
+   Field { label: "Greeting"; value: Config.bar.greeting; onEdited: v => Config.bar.greeting = v }
+   ```
+   `Switch` is on/off, `Range` a slider, `Choice` a row of buttons, `Field` text.
+4. Add it to [SETTINGS.md](SETTINGS.md) (the tables there are made from the comments in `Config.qml`).
+
+### Add a command to the launcher
+In `shell/panels/AppLauncher.qml`, inside `const cmds = [`, add a line:
+```js
+{ name: "Open my notes", hint: "In the side panel", icon: "edit_note", run: () => Panels.open("sidebar", "notes"), keep: true },
+```
+`keep: true` means the launcher stays open while the command opens a panel. Type `>` to see it.
+
+### Add a toggle to the control center
+In `shell/panels/ControlCenter.qml`, next to the other `Toggle { }` lines:
+```qml
+Toggle { icon: "dark_mode"; text: "Dark"; active: Config.appearance.theme === "mocha"; onClicked: Config.appearance.theme = "mocha" }
+```
+
+### Change a panel's size, or which island it grows from
+`shell/panels/ShellWindow.qml`. Each `Island` has a `panels:` list, like
+`launcher: { w: 660, h: 540, item: launcher }`, and a `want:` list of the panels it opens.
+
+### Make a new panel
+1. Create `shell/panels/MyPanel.qml` with an `Item { }` as its root.
+2. In `shell/panels/ShellWindow.qml`, choose an island: add `"mypanel"` to its `want:` list,
+   `mypanel: { w: 400, h: 300, item: mine }` to its `panels:`, and
+   `Component { id: mine; MyPanel {} }` next to the other `Component`s.
+3. Open it with `Panels.toggle("mypanel")`, a key (below), or
+   `qs -p ~/dotfiles/shell ipc call panel toggle mypanel`.
+
+### Change the animations
+Settings > Look: speed (0 turns them off) and motion (bouncy or calm). The curves are
+`spring`, `exit` and `smooth` in `shell/config/Theme.qml`; how islands grow is in
+`shell/components/Island.qml`. Hyprland's window animations are in `hypr/look.lua`.
+
+### Change how much volume and brightness move
+Settings > System > Volume step and Brightness step (`controls` in `settings.json`).
+
+## Keys
+Keys live in two Lua files:
+- `hypr/shellbinds.lua`: anything that uses the shell (panels, sound, brightness, music, screenshots, lock).
+- `hypr/keybinds.lua`: apps, windows, workspaces, hidden workspaces.
+
+Each key is one line, under a `section("Heading")`, which is the heading it gets in `SUPER+/`:
+```lua
+section("Apps")
+bind("SUPER + G", "steam", "Steam")                       -- run a program
+bind("SUPER + SHIFT + G", "steam", "*Steam")              -- * also puts it under Most used
+bind("SUPER + Y", shell("control"), "Control center")     -- open something in the shell
+bind({ "SUPER + I", "XF86Tools" }, shell("settings"), "Settings")   -- two keys, one action
+bind("SUPER + U", "brightnessctl s 100%", "Full brightness", { locked = true })
+```
+- Keys are joined with `+`: `SUPER`, `CTRL`, `ALT`, `SHIFT`, then the key: a letter, `Return`,
+  `Space`, `Tab`, `Escape`, `Slash`, `bracketleft`, `F1`, `Print`, `mouse:272` (left button)...
+  To learn a key's name, install `wev` (`sudo pacman -S wev`), run it and press the key.
+- Flags: `locked = true` works on the lock screen too, `repeating = true` repeats while held.
+- `shell("name")` calls the shell; the names are in `shell/services/Shortcuts.qml`. For a new one,
+  add a line there: `Key { name: "greet"; onPressed: Panels.toggle("control") }`.
+- Changing what a key does: change its line. A key bound twice keeps the last one.
+
+Save. With `install.sh`, Hyprland reloads by itself. With `./try.sh`, Hyprland runs Caelestia's
+config and doesn't watch these files, so run `hyprctl reload` (or press "Load the keys again" in
+Settings > Keys); the shell then loads ours again. Check the file before logging out:
+`Hyprland --verify-config --config ~/dotfiles/hypr/hyprland.lua`.
+Then update [KEYS.md](KEYS.md): `python3 ~/dotfiles/docs/make-keys.py`.
+
+**Inside Caelestia's session** (with `./try.sh`), Hyprland runs Caelestia's config. The shell
+loads all of our keys over it after every reload, so `SUPER+/` shows them all. Settings > Keys
+can limit that to the shell's own keys.
 
 ## When something breaks
-- Run `./try.sh` and read that terminal: errors name the file and line, like `@panels/ShellWindow.qml[12:5]`.
-- Saving a QML file reloads the shell. If it doesn't, save again.
-- If a saved file has an error, the message is in the terminal. Fix it and save again.
-- `console.log("here", value)` prints to the same terminal.
-- `git diff` shows what you changed. `git restore <file>` throws away that file's changes for good.
+- Read the `./try.sh` terminal. The first error is usually the real one.
+- `console.log("here", value)` prints to that terminal.
+- Saving a file with an error leaves the old shell running; fix it and save again.
+- A widget that fails shows nothing and prints `Bar widget failed to load: Name`.
+- Keys not working: open `SUPER+/`; if the key isn't there, press "Load the keys again" in
+  Settings > Keys, and look for errors with `hyprctl eval 'dofile("'$HOME'/dotfiles/hypr/keybinds.lua")'`.
+- Everything stuck: `CTRL+SUPER+ALT+R` restarts the shell, or run `./try.sh` again.
+- `git diff` shows what you changed; `git restore <file>` throws that file's changes away.
 
 ## Save your work to GitHub
 ```sh
 cd ~/dotfiles
 git status                  # what changed
 git add -A
-git commit -m "Add greeting widget"
+git commit -m "Add a greeting widget"
 git push
 ```
 Commit after each small change that works, so there's always a good version to go back to.
-For a big experiment, use a branch: `git switch -c lockscreen`.
+For a big experiment, use a branch: `git switch -c my-idea` (and `git switch main` to go back).
 
-Never put passwords or API keys in these files.
+Never put passwords or API keys in these files: the repo is public.
+
+## Keep the docs right
+When you add something, add a line to the doc it belongs in:
+a feature to [FEATURES.md](FEATURES.md), a file to the list in [CODEMAP.md](CODEMAP.md) (and a
+first-line comment in the file saying what it is), a setting as a comment in `Config.qml` and in
+[SETTINGS.md](SETTINGS.md), a key by running `docs/make-keys.py`.
 
 ## Learn more
 - Quickshell: https://quickshell.org/docs/
 - QML: https://doc.qt.io/qt-6/qmlapplications.html
+- Hyprland's Lua config: https://wiki.hypr.land
 - Icon names: https://fonts.google.com/icons
