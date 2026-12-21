@@ -3,7 +3,8 @@ import Quickshell.Io
 import qs.config
 import qs.services
 
-// Commands for keybinds: qs -p ~/dotfiles/shell ipc call <target> <function>
+// Commands for the terminal, scripts and keybinds: qs -p ~/dotfiles/shell ipc call <target> <function>
+// List them all: qs -p ~/dotfiles/shell ipc show
 Scope {
     IpcHandler {
         target: "panel"
@@ -41,5 +42,6 @@ Scope {
         function position(edge: string): void {
             if (["left", "right", "top", "bottom"].includes(edge)) Config.bar.position = edge;
         }
+        function hide(): void { Panels.barHidden = !Panels.barHidden; }
     }
 }

@@ -5,7 +5,8 @@ import qs.components
 import qs.config
 import qs.services
 
-// The main page, or the Wi-Fi or Bluetooth list
+// The control center (SUPER+N, or click the status icons): toggles, sliders, quick actions,
+// music and notifications. It also shows the Wi-Fi, Bluetooth and sound pages (Panels.query picks one).
 Item {
     id: root
     property string page: Panels.query || "main"

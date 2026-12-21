@@ -3,6 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
+// CPU, memory, disk, temperature, network speed, uptime and the busiest programs.
+// Reads /proc only while something on screen shows it (users > 0).
 Singleton {
     id: root
     property int users: 0   // only polls while something shows it

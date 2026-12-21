@@ -18,7 +18,7 @@ bind("SUPER + Tab", shell("windows"), "*Find an open window")
 bind("SUPER + A", shell("dashboard"), "Dashboard: calendar, weather, music")
 bind("SUPER + N", shell("control"), "*Control center: Wi-Fi, sound, toggles")
 bind("SUPER + B", shell("sidebar"), "*Side panel: notifications, notes, timer")
-bind("SUPER + Slash", shell("keys"), "*Every key (this list)")
+bind("SUPER + Slash", shell("keys"), "*Every key, with search")
 bind("SUPER + K", shell("settings"), "*Settings")
 bind({ "SUPER + Escape", "CTRL + ALT + Delete" }, shell("session"), "*Power menu")
 

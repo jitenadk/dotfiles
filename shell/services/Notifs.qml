@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Services.Notifications
 import qs.config
 
+// Receives notifications from apps. popups: the ones on screen now. all: every one kept.
 Singleton {
     id: root
     property var popups: []

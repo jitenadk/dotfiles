@@ -5,6 +5,7 @@ import Quickshell.Widgets
 import qs.components
 import qs.config
 
+// Icons of running apps (the system tray). Click to open the app, right click for its menu.
 Pill {
     id: root
     readonly property bool shown: SystemTray.items.values.length > 0

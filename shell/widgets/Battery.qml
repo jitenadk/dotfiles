@@ -4,6 +4,7 @@ import qs.components
 import qs.config
 import qs.services
 
+// Battery level, red when low. Hidden on computers without a battery.
 Pill {
     readonly property bool shown: Battery.present
     padding: 8

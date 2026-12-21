@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import qs.config
 
+// Screen brightness through brightnessctl, and the steps the keys and scrolling use.
 Singleton {
     id: root
     property real value: 1

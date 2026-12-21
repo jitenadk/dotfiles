@@ -4,6 +4,8 @@ import Quickshell.Widgets
 import qs.components
 import qs.config
 
+// One notification: icon or picture, app, title, text and its buttons. Click to dismiss.
+// Used by the popups and the side panel.
 Shaped {
     id: root
     required property var notif

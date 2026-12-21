@@ -4,6 +4,7 @@ import qs.components
 import qs.config
 import qs.services
 
+// The control center's Wi-Fi page: turn it on or off, the networks around, and joining one.
 MenuPage {
     id: page
     title: "Wi-Fi"

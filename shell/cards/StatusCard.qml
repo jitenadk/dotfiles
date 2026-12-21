@@ -4,7 +4,7 @@ import qs.components
 import qs.config
 import qs.services
 
-// Pointing at the status icons
+// Pointing at the status icons: network, Bluetooth, sound and battery in words
 Column {
     spacing: 2
     width: 280

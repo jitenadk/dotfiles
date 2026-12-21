@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run this shell in place of Caelestia, without installing anything.
-# Its keys (hypr/shellbinds.lua) replace Caelestia's while it runs.
+# Its keys replace Caelestia's while it runs: the shell's own (hypr/shellbinds.lua) at once,
+# then the shell loads the rest (hypr/keybinds.lua) itself, and again after every reload.
 # Ctrl+C puts Caelestia and its keys back.
 repo="$(dirname "$(realpath "$0")")"
 restore() {

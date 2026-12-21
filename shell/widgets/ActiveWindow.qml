@@ -4,6 +4,7 @@ import qs.cards
 import qs.components
 import qs.config
 
+// The title of the focused window. Point at it for the whole title and the app.
 Item {
     implicitWidth: Config.vertical ? label.height : label.width
     implicitHeight: Config.vertical ? label.width : label.height

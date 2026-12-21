@@ -51,56 +51,56 @@ Singleton {
             id: data
             property JsonObject appearance: JsonObject {
                 property string theme: "mocha"      // a file in themes/, or "wallpaper"
-                property string font: "Google Sans Flex"
-                property int fontSize: 13
-                property int rounding: 16
-                property real opacity: 1.0
+                property string font: "Google Sans Flex"  // any installed font
+                property int fontSize: 13           // pixels; everything else scales from it
+                property int rounding: 16           // corner radius of islands, panels and buttons
+                property real opacity: 1.0          // glass thickness, 0.5 (clear) to 1.3 (solid)
                 property real animationSpeed: 1.0   // 0 = off, 2 = twice as fast
-                property bool clock24: true
+                property bool clock24: true         // false = 3:04 PM
                 property string shape: "leaf"       // leaf (two round corners, two tight), round, square
                 property string motion: "bouncy"    // bouncy (springs past and settles) or calm
-                property bool shadows: true
+                property bool shadows: true         // soft shadows under islands and panels
                 property real dim: 0.25             // how much big panels darken the screen, 0 to 0.6
             }
             property JsonObject bar: JsonObject {
                 property string position: "top"     // top, bottom, left, right
                 property int thickness: 40          // how tall the islands are
                 property int gap: 8                 // space between the islands and the screen edge
-                property int workspaces: 5
+                property int workspaces: 5          // dots shown at once (1-5, then 6-10...)
                 property string workspaceStyle: "dots"  // dots or numbers
                 property bool showDate: true        // the date next to the bar's clock
-                property bool seconds: false
+                property bool seconds: false        // seconds on the bar's clock
                 // Each list is one island. Names are files in widgets/
-                property list<string> start: ["Launcher", "Workspaces", "ActiveWindow"]
-                property list<string> center: ["Clock", "Media"]
-                property list<string> end: ["Tray", "Recording", "Timer", "SysMon", "Status", "Sidebar", "Session"]
+                property list<string> start: ["Launcher", "Workspaces", "ActiveWindow"]   // first island
+                property list<string> center: ["Clock", "Media"]   // middle island
+                property list<string> end: ["Tray", "Recording", "Timer", "SysMon", "Status", "Sidebar", "Session"]   // last island
             }
             property JsonObject wallpaper: JsonObject {
-                property bool enabled: true
-                property string path: ""
-                property string folder: "~/Pictures/Wallpapers"
+                property bool enabled: true         // draw the wallpaper (off: another program draws it)
+                property string path: ""            // the picture now
+                property string folder: "~/Pictures/Wallpapers" // where next/random wallpaper picks from
                 property bool clock: true           // a clock on the desktop
             }
             property JsonObject notifications: JsonObject {
-                property bool doNotDisturb: false
-                property int timeout: 5000
-                property string position: "top-right"   // top-right, top-left, bottom-right, bottom-left
+                property bool doNotDisturb: false   // no popups (they still go to the inbox)
+                property int timeout: 5000          // ms a popup stays
+                property string position: "top-right"  // top-right, top-left, bottom-right, bottom-left
                 property int max: 4                 // popups shown at once
             }
             property JsonObject apps: JsonObject {
-                property string terminal: "foot"
+                property string terminal: "foot"    // for apps that run in a terminal
             }
             property JsonObject weather: JsonObject {
                 property string city: ""            // empty = no weather
                 property string units: "celsius"    // or fahrenheit
             }
             property JsonObject nightLight: JsonObject {
-                property bool enabled: false
-                property int temperature: 4000      // lower is warmer
+                property bool enabled: false        // warm screen colours
+                property int temperature: 4000      // kelvin, 2500 to 6000; lower is warmer
             }
             property JsonObject battery: JsonObject {
-                property bool warnings: true
-                property list<int> warnAt: [20, 10, 5]
+                property bool warnings: true        // a notification when the battery runs low
+                property list<int> warnAt: [20, 10, 5]  // percent levels that warn
             }
             property JsonObject hover: JsonObject {
                 property bool enabled: true         // details when you point at a bar widget
@@ -108,16 +108,16 @@ Singleton {
             }
             property JsonObject sidebar: JsonObject {
                 property string side: "right"       // left or right
-                property int width: 420
+                property int width: 420             // pixels
             }
             property JsonObject launcher: JsonObject {
-                property int width: 660
-                property int height: 540
+                property int width: 660             // pixels
+                property int height: 540            // pixels
                 property bool hints: true           // the symbol chips at the bottom
             }
             property JsonObject desktop: JsonObject {
                 property string clockPosition: "bottom-left"  // bottom-left, bottom-right, top-left, center
-                property int clockSize: 150
+                property int clockSize: 150         // pixels, the size of the digits
                 property real dim: 0                // darkens the wallpaper, 0 to 0.7
                 property bool details: true         // weather and music under the clock
             }
@@ -139,10 +139,11 @@ Singleton {
                 property bool all: true
             }
             property JsonObject session: JsonObject {
-                property string logout: "uwsm stop"
-                property string suspend: "systemctl suspend"
-                property string reboot: "systemctl reboot"
-                property string shutdown: "systemctl poweroff"
+                // Commands the power menu runs
+                property string logout: "uwsm stop"            // log out
+                property string suspend: "systemctl suspend"   // sleep
+                property string reboot: "systemctl reboot"     // restart
+                property string shutdown: "systemctl poweroff"  // shut down
             }
         }
     }

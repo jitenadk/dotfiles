@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Services.Pipewire
 import qs.config
 
+// Speakers and microphone: volume, mute, and the steps the keys and scrolling use.
 Singleton {
     id: root
     readonly property PwNode sink: Pipewire.defaultAudioSink

@@ -3,7 +3,7 @@ import qs.components
 import qs.config
 import qs.services
 
-// Pointing at the system rings
+// Pointing at the system rings: CPU and memory graphs, temperature, disk, network speed
 Column {
     spacing: 8
     width: 290

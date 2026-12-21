@@ -4,6 +4,7 @@ import qs.components
 import qs.config
 import qs.services
 
+// The control center's Bluetooth page: turn it on or off, pair, connect and forget devices.
 MenuPage {
     id: page
     title: "Bluetooth"

@@ -2,6 +2,7 @@ import qs.components
 import qs.config
 import qs.services
 
+// Bluetooth. Click for the device list, right click to turn it on or off.
 Button {
     implicitWidth: Config.bar.thickness - 8
     implicitHeight: implicitWidth
