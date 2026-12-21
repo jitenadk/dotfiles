@@ -21,7 +21,7 @@ system         -> services -+               --> panels  (open from the edges)
 | `shell/themes/` | One JSON file of 9 colours per theme | add a theme |
 | `shell/data/` | Lists the shell reads, like the emoji | add searchable things |
 | `shell/services/` | Talk to the system: audio, network, media, notifications | show new information |
-| `shell/components/` | Reusable parts: Button, Label, Icon, Slider, Pill, Drawer | restyle everything at once |
+| `shell/components/` | Reusable parts: Island, Glass, Button, Label, Icon, Slider, Pill | restyle everything at once |
 | `shell/widgets/` | Things on the bar, one file each | change or add a bar item |
 | `shell/panels/` | Launcher, control center, settings, and so on | change or add a panel |
 
@@ -61,8 +61,11 @@ Check your changes before logging out:
 | What | File |
 |---|---|
 | How all buttons look | `components/Button.qml` |
-| The curved shape and opening animation of panels | `components/Drawer.qml` |
-| Which edge a panel opens from, and its size | `panels/ShellWindow.qml` |
+| How islands stretch into panels, and the timing | `components/Island.qml`; the curves are in `config/Theme.qml` (`spring`, `exit`) |
+| The see-through surface and its edge | `components/Glass.qml`; blur is a layer rule in `hypr/rules.lua` |
+| Which island opens a panel, and its size | `panels/ShellWindow.qml` (`panels:` on each `Island`) |
+| What shows when volume or brightness changes | `panels/OsdPeek.qml`; when, `services/Osd.qml` |
+| The workspace dots and stretching blob | `widgets/Workspaces.qml` |
 | What the launcher can do | `panels/AppLauncher.qml` (`results`) |
 | The quick toggles | `panels/ControlCenter.qml` (`Toggle`, or `MenuToggle` for one with a list) |
 | The dashboard (`SUPER+A`) | `panels/Dashboard.qml`; weather is `services/Weather.qml`, the calendar `components/Calendar.qml` |
@@ -70,7 +73,7 @@ Check your changes before logging out:
 | The sound menu | `panels/AudioMenu.qml` |
 | Low battery warnings | `services/Battery.qml`; the levels are in `settings.json` |
 | The lock screen | `panels/LockSurface.qml` (looks), `panels/Lock.qml` (password check, using the system's `/etc/pam.d/login`) |
-| The desktop clock | `panels/Background.qml` |
+| The home screen: wallpaper fade and big clock | `panels/Background.qml` |
 | Terminal colours | `config/Theme.qml` writes them; `foot/foot.ini` reads them |
 | The Wi-Fi or Bluetooth list | `panels/WifiMenu.qml`, `panels/BluetoothMenu.qml`; the data comes from `services/Net.qml` |
 | How list entries look | `components/ListRow.qml` |
@@ -117,12 +120,13 @@ Button {
 **4. Change it:** edit `"greeting"` in `settings.json` and save.
 
 To put it in the Settings panel too, copy a similar `Choice`, `Range` or `Switch`
-line in `panels/Settings.qml`. The left bar is narrow, so keep text short or use an icon.
+line in `panels/Settings.qml`. If you put the bar on the left or right, keep widgets narrow or use an icon.
 
 ## Add a panel
 1. Create `panels/MyPanel.qml` with an `Item { }` as its root.
-2. In `panels/ShellWindow.qml`, copy a `Drawer { }` block. Change `edge`, the anchors,
-   the size, the name in `open: win.panel === "mypanel"`, and the content.
+2. In `panels/ShellWindow.qml`, pick the island it should grow from. Add your name to its
+   `want:` list, a line to its `panels:` like `mypanel: { w: 400, h: 300, item: mine }`,
+   and `Component { id: mine; MyPanel {} }` next to the others.
 3. Open it with `Panels.toggle("mypanel")`, or from a terminal:
    `qs -p ~/dotfiles/shell ipc call panel toggle mypanel`
 
@@ -130,7 +134,7 @@ line in `panels/Settings.qml`. The left bar is narrow, so keep text short or use
 Copy `themes/nord.json` to a new name and change the colours. It appears in Settings.
 
 ## When something breaks
-- Run `./try.sh` and read that terminal: errors name the file and line, like `@panels/Bar.qml[12:5]`.
+- Run `./try.sh` and read that terminal: errors name the file and line, like `@panels/ShellWindow.qml[12:5]`.
 - Saving a QML file reloads the shell. If it doesn't, save again.
 - If a saved file has an error, the message is in the terminal. Fix it and save again.
 - `console.log("here", value)` prints to the same terminal.

@@ -6,7 +6,13 @@ New here? Read [docs/GUIDE.md](docs/GUIDE.md): how the files fit together and ho
 
 ## Try it
 `./try.sh` swaps it in for Caelestia, keys included. Press Ctrl+C in that terminal to swap back.
-While trying it, open panels from the bar: Caelestia's own keybinds won't work.
+
+## The look
+Three glass islands float along the top: workspaces on the left, the clock and music in
+the middle, status on the right. Each island stretches into its panel: the middle one
+becomes the launcher, dashboard or settings, the right one the control center or power
+menu. Volume and brightness show inside the middle island. The desktop has a large clock
+with the date, weather and what's playing. Move the islands to any edge in Settings > Bar.
 
 ## Customize
 | What | Where |
@@ -15,7 +21,7 @@ While trying it, open panels from the bar: Caelestia's own keybinds won't work.
 | Colours | copy a file in `shell/themes/`; it appears in Settings |
 | A new bar widget | add `shell/widgets/Name.qml`, then add `Name` in Settings > Widgets |
 | A new setting | add a property in `shell/config/Config.qml` |
-| Panels | `shell/panels/`; `ShellWindow.qml` decides which edge each one opens from |
+| Panels | `shell/panels/`; `ShellWindow.qml` decides which island each one grows from |
 
 Smallest widget:
 
@@ -64,4 +70,5 @@ Don't run `caelestia update` while it's installed: it would write into this repo
 ## Needs
 Hyprland, Quickshell, matugen, cliphist, wl-clipboard, libqalculate, brightnessctl, hyprlock, hypridle, uwsm,
 grim, slurp, swappy, jq, gpu-screen-recorder, hyprpicker, polkit-gnome, gnome-keyring, trash-cli,
-and the fonts Rubik and Material Symbols Rounded. `try.sh` also expects Caelestia to be installed.
+and the fonts Google Sans Flex, JetBrainsMono Nerd Font and Material Symbols Rounded
+(any font works in Settings > Look). `try.sh` also expects Caelestia to be installed.
