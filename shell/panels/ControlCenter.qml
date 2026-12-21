@@ -32,10 +32,11 @@ Item {
 
     Loader {
         anchors { fill: parent; margins: 18 }
-        sourceComponent: root.page === "wifi" ? wifi : root.page === "bluetooth" ? bluetooth : main
+        sourceComponent: root.page === "wifi" ? wifi : root.page === "bluetooth" ? bluetooth : root.page === "sound" ? sound : main
     }
     Component { id: wifi; WifiMenu { onBack: root.page = "main" } }
     Component { id: bluetooth; BluetoothMenu { onBack: root.page = "main" } }
+    Component { id: sound; AudioMenu { onBack: root.page = "main" } }
 
     Component {
         id: main
@@ -61,8 +62,20 @@ Item {
                     active: Config.notifications.doNotDisturb
                     onClicked: Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb
                 }
+                Toggle {
+                    icon: "nightlight"; text: "Night light"
+                    active: Config.nightLight.enabled
+                    onClicked: Config.nightLight.enabled = !Config.nightLight.enabled
+                }
+                Toggle { icon: "coffee"; text: "Keep awake"; active: Toggles.keepAwake; onClicked: Toggles.keepAwake = !Toggles.keepAwake }
+                Toggle { icon: Toggles.profileIcon; text: Toggles.profileName; active: Toggles.profileName !== "Balanced"; onClicked: Toggles.nextProfile() }
+                Toggle { icon: "sports_esports"; text: "Game mode"; active: Toggles.gameMode; onClicked: Toggles.gameMode = !Toggles.gameMode }
             }
-            Slider { Layout.fillWidth: true; icon: Audio.icon; value: Audio.muted ? 0 : Audio.volume; onMoved: v => Audio.setVolume(v) }
+            RowLayout {
+                spacing: 6
+                Slider { Layout.fillWidth: true; icon: Audio.icon; value: Audio.muted ? 0 : Audio.volume; onMoved: v => Audio.setVolume(v) }
+                Button { icon: "tune"; implicitWidth: 34; base: Theme.surface; onClicked: root.page = "sound" }
+            }
             Slider { Layout.fillWidth: true; visible: Brightness.available; icon: "brightness_medium"; value: Brightness.value; onMoved: v => Brightness.set(v) }
             Rectangle {
                 Layout.fillWidth: true

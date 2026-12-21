@@ -52,6 +52,31 @@ Item {
         }
         Label { text: Number(range.value.toFixed(2)); Layout.preferredWidth: 44; horizontalAlignment: Text.AlignRight; color: Theme.subtext }
     }
+    component Field: RowLayout {
+        id: field
+        property string label
+        property string value
+        property string hint
+        signal edited(string v)
+        width: parent?.width ?? 0
+        Label { text: field.label; Layout.preferredWidth: 170 }
+        Rectangle {
+            Layout.fillWidth: true
+            implicitHeight: 36
+            radius: Math.min(height / 2, Theme.radius)
+            color: Theme.surface
+            TextInput {
+                anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
+                verticalAlignment: TextInput.AlignVCenter
+                text: field.value
+                color: Theme.text
+                font { family: Config.appearance.font; pixelSize: Theme.fs }
+                clip: true
+                onEditingFinished: if (text.trim() !== field.value) field.edited(text.trim())
+                Label { anchors.fill: parent; visible: !parent.text; text: field.hint; color: Theme.subtext }
+            }
+        }
+    }
     component Switch: RowLayout {
         id: sw
         property string label
@@ -69,7 +94,7 @@ Item {
         spacing: 6
         Label { text: "Settings"; font.pixelSize: 22; font.bold: true; bottomPadding: 10 }
         Repeater {
-            model: [["palette", "Look"], ["dock_to_left", "Bar"], ["widgets", "Widgets"], ["wallpaper", "Wallpaper"]]
+            model: [["palette", "Look"], ["dock_to_left", "Bar"], ["widgets", "Widgets"], ["wallpaper", "Wallpaper"], ["tune", "Extras"]]
             Button {
                 required property var modelData
                 required property int index
@@ -85,7 +110,7 @@ Item {
         contentHeight: pages.item?.implicitHeight ?? 0
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        Loader { id: pages; width: parent.width; sourceComponent: [look, barPage, widgetPage, paperPage][root.page] }
+        Loader { id: pages; width: parent.width; sourceComponent: [look, barPage, widgetPage, paperPage, extras][root.page] }
     }
 
     Component {
@@ -188,6 +213,23 @@ Item {
                     Button { required property string fileBaseName; base: Theme.surface; icon: "add"; text: fileBaseName; onClicked: wp.edit(l => l.push(fileBaseName)) }
                 }
             }
+        }
+    }
+    Component {
+        id: extras
+        Column {
+            spacing: 12
+            Title { text: "Weather" }
+            Field { label: "City"; hint: "Type a city and press Enter"; value: Config.weather.city; onEdited: v => Config.weather.city = v }
+            Choice { options: ["celsius", "fahrenheit"]; value: Config.weather.units; onPicked: v => Config.weather.units = v }
+            Label { width: parent.width; visible: Weather.error; text: Weather.error; color: Theme.error }
+            Title { text: "Clock" }
+            Switch { label: "24-hour clock"; on: Config.appearance.clock24; onToggled: Config.appearance.clock24 = !Config.appearance.clock24 }
+            Title { text: "Night light" }
+            Switch { label: "On"; on: Config.nightLight.enabled; onToggled: Config.nightLight.enabled = !Config.nightLight.enabled }
+            Range { label: "Warmth (lower is warmer)"; from: 2500; to: 6000; step: 100; value: Config.nightLight.temperature; onChanged: v => Config.nightLight.temperature = v }
+            Title { text: "Battery" }
+            Switch { label: "Low battery warnings"; on: Config.battery.warnings; onToggled: Config.battery.warnings = !Config.battery.warnings }
         }
     }
     Component {

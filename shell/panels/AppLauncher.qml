@@ -1,21 +1,28 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 import Quickshell.Widgets
 import Qt.labs.folderlistmodel
 import qs.components
 import qs.config
 import qs.services
 
-// Type to find apps.  ">" commands and themes   ";" clipboard   "=" calculator   ":" emoji
+// Type to find apps.  ">" commands and themes   ";" clipboard   "=" calculator   ":" emoji   "#" open windows   "?" web search
 Item {
     id: root
     property var clips: []
     property string answer: ""
     readonly property string query: input.text
-    readonly property string mode: [">", ";", "=", ":"].includes(query[0]) ? query[0] : ""
+    readonly property string mode: [">", ";", "=", ":", "#", "?"].includes(query[0]) ? query[0] : ""
     readonly property string term: (mode ? query.slice(1) : query).trim().toLowerCase()
 
+    FolderListModel {
+        id: papers
+        folder: "file://" + Config.expand(Config.wallpaper.folder)
+        nameFilters: ["*.jpg", "*.jpeg", "*.png", "*.webp"]
+        showDirs: false
+    }
     FolderListModel { id: themes; folder: Qt.resolvedUrl("../themes"); nameFilters: ["*.json"]; showDirs: false }
     Process {
         running: true
@@ -41,6 +48,12 @@ Item {
     }
     readonly property var results: {
         if (mode === "=") return term && answer ? [{ name: answer, hint: "Enter to copy", icon: "calculate", run: () => Quickshell.execDetached(["wl-copy", "--", answer]) }] : [];
+        if (mode === "#") return Hyprland.toplevels.values.map(w => ({ w, app: w.wayland?.appId ?? w.lastIpcObject?.class ?? "" }))
+            .filter(x => !term || (x.w.title + " " + x.app).toLowerCase().includes(term))
+            .map(x => ({ name: x.w.title || x.app, hint: x.app + (x.w.workspace ? "  ·  workspace " + x.w.workspace.name : ""),
+                image: DesktopEntries.heuristicLookup(x.app)?.icon ?? x.app, run: () => focusWindow(x.w.address) }));
+        if (mode === "?") return term ? [{ name: "Search the web for “" + query.slice(1).trim() + "”", hint: "Opens in your browser", icon: "travel_explore",
+            run: () => Quickshell.execDetached(["xdg-open", "https://duckduckgo.com/?q=" + encodeURIComponent(query.slice(1).trim())]) }] : [];
         if (mode === ":") return emojis.filter(e => !term || e[1].includes(term) || e[2].includes(term)).slice(0, 60).map(e => ({
             name: e[1], hint: e[2], glyph: e[0],
             // Copy it, then type it into the window that had focus
@@ -54,7 +67,12 @@ Item {
             const cmds = [
                 { name: "Settings", hint: "Customize the shell", icon: "settings", run: () => Panels.toggle("settings"), keep: true },
                 { name: "Power menu", hint: "Lock, log out, shut down", icon: "power_settings_new", run: () => Panels.toggle("session"), keep: true },
-                { name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper" }
+                { name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper" },
+                { name: "Wallpaper: random", hint: "From " + Config.wallpaper.folder, icon: "shuffle", run: () => {
+                    if (papers.count) Config.wallpaper.path = Config.shorten(papers.get(Math.floor(Math.random() * papers.count), "filePath"));
+                } },
+                { name: "Dashboard", hint: "Time, weather, calendar, music", icon: "dashboard", run: () => Panels.toggle("dashboard"), keep: true },
+                { name: "Record screen", hint: Toggles.recording ? "Stop recording" : "Start recording", icon: "screen_record", run: () => Toggles.toggleRecording() }
             ];
             for (let i = 0; i < themes.count; i++) {
                 const t = themes.get(i, "fileBaseName");
@@ -66,6 +84,9 @@ Item {
             .map(a => ({ s: term ? score(a.name, a.genericName + " " + a.keywords.join(" ")) : 1, a }))
             .filter(x => x.s > 0).sort((x, y) => y.s - x.s || x.a.name.localeCompare(y.a.name))
             .map(x => ({ name: x.a.name, hint: x.a.comment || x.a.genericName, image: x.a.icon, run: () => launch(x.a) }));
+    }
+    function focusWindow(address) {
+        Hyprland.dispatch(Hyprland.usingLua ? `hl.dsp.focus({ window = "address:0x${address}" })` : `focuswindow address:0x${address}`);
     }
     function launch(app) {
         if (app.runInTerminal) Quickshell.execDetached({ command: [Config.apps.terminal, ...app.command], workingDirectory: app.workingDirectory });
@@ -102,7 +123,7 @@ Item {
             }
             MouseArea { anchors.fill: parent; hoverEnabled: true; onPositionChanged: list.currentIndex = entry.index; onClicked: root.activate(entry.index) }
         }
-        Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : root.mode === ":" && !root.term ? "Type to search emoji" : "No results"; color: Theme.subtext }
+        Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : root.mode === ":" && !root.term ? "Type to search emoji" : root.mode === "?" ? "Type what to search for" : "No results"; color: Theme.subtext }
     }
     Rectangle {
         id: box
@@ -111,7 +132,7 @@ Item {
         radius: Math.min(height / 2, Theme.radius)
         color: Theme.surface
         Icon { id: glass; x: 14; anchors.verticalCenter: parent.verticalCenter; text: "search"; color: Theme.subtext }
-        Label { anchors.fill: input; visible: !input.text; text: "Search apps    > commands    ; clipboard    = calculate    : emoji"; color: Theme.subtext }
+        Label { anchors.fill: input; visible: !input.text; text: "Apps   > commands   ; clipboard   = calculate   : emoji   # windows   ? web"; color: Theme.subtext }
         TextInput {
             id: input
             anchors { left: glass.right; right: parent.right; margins: 12; top: parent.top; bottom: parent.bottom }

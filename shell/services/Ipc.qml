@@ -17,6 +17,13 @@ Scope {
         function down(): void { Brightness.set(Brightness.value - 0.05); }
     }
     IpcHandler {
+        target: "toggle"
+        function nightLight(): void { Config.nightLight.enabled = !Config.nightLight.enabled; }
+        function keepAwake(): void { Toggles.keepAwake = !Toggles.keepAwake; }
+        function gameMode(): void { Toggles.gameMode = !Toggles.gameMode; }
+        function quiet(): void { Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb; }
+    }
+    IpcHandler {
         target: "theme"
         function set(name: string): void { Config.appearance.theme = name; }
     }

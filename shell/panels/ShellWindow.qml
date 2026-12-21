@@ -28,6 +28,9 @@ PanelWindow {
         Region { item: popups }
     }
 
+    // While on, the screen doesn't lock or turn off by itself
+    IdleInhibitor { window: win; enabled: Toggles.keepAwake }
+
     Item {
         id: full
         anchors.fill: parent
@@ -82,6 +85,13 @@ PanelWindow {
                 open: win.panel === "session"
                 contentWidth: 96; contentHeight: 420
                 content: Component { SessionMenu {} }
+            }
+            Drawer {
+                anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
+                edge: "top"
+                open: win.panel === "dashboard"
+                contentWidth: Math.min(1120, inner.width - 80); contentHeight: 330
+                content: Component { Dashboard {} }
             }
             Drawer {
                 anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }

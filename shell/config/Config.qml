@@ -15,6 +15,9 @@ Singleton {
     property alias notifications: data.notifications
     property alias apps: data.apps
     property alias session: data.session
+    property alias weather: data.weather
+    property alias nightLight: data.nightLight
+    property alias battery: data.battery
 
     readonly property bool vertical: bar.position === "left" || bar.position === "right"
 
@@ -47,6 +50,7 @@ Singleton {
                 property int rounding: 16
                 property real opacity: 1.0
                 property real animationSpeed: 1.0   // 0 = off, 2 = twice as fast
+                property bool clock24: true
             }
             property JsonObject frame: JsonObject {
                 property bool enabled: true
@@ -72,6 +76,18 @@ Singleton {
             }
             property JsonObject apps: JsonObject {
                 property string terminal: "foot"
+            }
+            property JsonObject weather: JsonObject {
+                property string city: ""            // empty = no weather
+                property string units: "celsius"    // or fahrenheit
+            }
+            property JsonObject nightLight: JsonObject {
+                property bool enabled: false
+                property int temperature: 4000      // lower is warmer
+            }
+            property JsonObject battery: JsonObject {
+                property bool warnings: true
+                property list<int> warnAt: [20, 10, 5]
             }
             property JsonObject session: JsonObject {
                 property string lock: "hyprlock"
