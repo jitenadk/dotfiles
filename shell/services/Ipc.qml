@@ -8,6 +8,7 @@ Scope {
     IpcHandler {
         target: "panel"
         function toggle(name: string): void { Panels.toggle(name); }
+        function open(name: string, text: string): void { Panels.toggle(name, text); }
         function close(): void { Panels.close(); }
     }
     IpcHandler {

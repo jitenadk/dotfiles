@@ -23,8 +23,8 @@ Pill {
             onWheel: e => parent.scrolled(e.angleDelta.y)
         }
     }
-    Entry { text: Net.icon; onClicked: Panels.toggle("control") }
-    Entry { text: Net.btIcon; onClicked: Panels.toggle("control") }
+    Entry { text: Net.icon; onClicked: Panels.toggle("control", "wifi") }
+    Entry { text: Net.btIcon; onClicked: Panels.toggle("control", "bluetooth") }
     Entry {
         text: Audio.icon
         onClicked: Audio.toggleMute()

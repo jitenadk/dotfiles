@@ -19,6 +19,7 @@ system         -> services -+               --> panels  (open from the edges)
 | `shell/shell.qml` | Starting point; creates the windows for each screen | add a whole new window |
 | `shell/config/` | `Config.qml` (settings) and `Theme.qml` (colours) | add a setting or a colour |
 | `shell/themes/` | One JSON file of 9 colours per theme | add a theme |
+| `shell/data/` | Lists the shell reads, like the emoji | add searchable things |
 | `shell/services/` | Talk to the system: audio, network, media, notifications | show new information |
 | `shell/components/` | Reusable parts: Button, Label, Icon, Slider, Pill, Drawer | restyle everything at once |
 | `shell/widgets/` | Things on the bar, one file each | change or add a bar item |
@@ -55,7 +56,9 @@ Check your changes before logging out:
 | The curved shape and opening animation of panels | `components/Drawer.qml` |
 | Which edge a panel opens from, and its size | `panels/ShellWindow.qml` |
 | What the launcher can do | `panels/AppLauncher.qml` (`results`) |
-| The quick toggles | `panels/ControlCenter.qml` (`Toggle`) |
+| The quick toggles | `panels/ControlCenter.qml` (`Toggle`, or `MenuToggle` for one with a list) |
+| The Wi-Fi or Bluetooth list | `panels/WifiMenu.qml`, `panels/BluetoothMenu.qml`; the data comes from `services/Net.qml` |
+| How list entries look | `components/ListRow.qml` |
 | The power menu | `panels/SessionMenu.qml`; its commands are in `settings.json` |
 | The clock format | `widgets/Clock.qml` |
 | What a keybind can call | `services/Shortcuts.qml` (or `services/Ipc.qml` for terminal commands) |
