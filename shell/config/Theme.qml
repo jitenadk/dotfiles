@@ -19,7 +19,13 @@ Singleton {
     property color onAccent: c.onAccent
     property color secondary: c.secondary
     property color error: c.error
-    readonly property color panel: Qt.alpha(bg, Config.appearance.opacity)
+    // Islands and panels: see-through, so Hyprland's blur shows (rules.lua blurs above 40% alpha)
+    readonly property color glass: Qt.alpha(bg, Math.max(0.45, 0.76 * Config.appearance.opacity))
+    readonly property color panel: glass
+    readonly property color stroke: Qt.alpha(text, 0.09)     // the thin edge on glass
+    readonly property color tint: Qt.alpha(text, 0.06)       // hover and quiet backgrounds
+    readonly property color card: Qt.alpha(surface, 0.62)    // boxes inside panels
+    readonly property string mono: "JetBrainsMono NF"
 
     Behavior on bg { ColorAnimation { duration: 300 } }
     Behavior on surface { ColorAnimation { duration: 300 } }
@@ -28,7 +34,11 @@ Singleton {
 
     readonly property int fs: Config.appearance.fontSize
     readonly property int radius: Config.appearance.rounding
+    // Motion. spring: opens with a small overshoot. exit: leaves quickly. smooth: everything else
     readonly property var curve: [0.05, 0.7, 0.1, 1, 1, 1]
+    readonly property var spring: [0.2, 1.22, 0.32, 1, 1, 1]
+    readonly property var exit: [0.4, 0, 0.85, 0.25, 1, 1]
+    readonly property var smooth: [0.25, 0.1, 0.1, 1, 1, 1]
     function dur(ms: int): int {
         const s = Config.appearance.animationSpeed;
         return s <= 0 ? 0 : ms / s;

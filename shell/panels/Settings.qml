@@ -29,7 +29,7 @@ Item {
             model: choice.options
             Button {
                 required property string modelData
-                base: Theme.surface; text: modelData; active: choice.value === modelData
+                base: Theme.card; text: modelData; active: choice.value === modelData
                 onClicked: choice.picked(modelData)
             }
         }
@@ -46,7 +46,7 @@ Item {
         Label { text: range.label; Layout.preferredWidth: 170 }
         Slider {
             Layout.fillWidth: true
-            implicitHeight: 22
+            implicitHeight: 14
             value: (range.value - range.from) / (range.to - range.from)
             onMoved: v => range.changed(Math.round((range.from + v * (range.to - range.from)) / range.step) * range.step)
         }
@@ -64,7 +64,7 @@ Item {
             Layout.fillWidth: true
             implicitHeight: 36
             radius: Math.min(height / 2, Theme.radius)
-            color: Theme.surface
+            color: Theme.card
             TextInput {
                 anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
                 verticalAlignment: TextInput.AlignVCenter
@@ -84,7 +84,7 @@ Item {
         signal toggled()
         width: parent?.width ?? 0
         Label { text: sw.label; Layout.fillWidth: true }
-        Button { text: sw.on ? "On" : "Off"; active: sw.on; base: Theme.surface; implicitWidth: 60; onClicked: sw.toggled() }
+        Button { text: sw.on ? "On" : "Off"; active: sw.on; base: Theme.card; implicitWidth: 60; onClicked: sw.toggled() }
     }
 
     Column {
@@ -120,26 +120,22 @@ Item {
             Title { text: "Theme" }
             Flow {
                 width: parent.width; spacing: 6
-                Button { base: Theme.surface; icon: "wallpaper"; text: "wallpaper"; active: Config.appearance.theme === "wallpaper"; onClicked: Config.appearance.theme = "wallpaper" }
+                Button { base: Theme.card; icon: "wallpaper"; text: "wallpaper"; active: Config.appearance.theme === "wallpaper"; onClicked: Config.appearance.theme = "wallpaper" }
                 Repeater {
                     model: themes
                     Button {
                         required property string fileBaseName
-                        base: Theme.surface; text: fileBaseName; active: Config.appearance.theme === fileBaseName
+                        base: Theme.card; text: fileBaseName; active: Config.appearance.theme === fileBaseName
                         onClicked: Config.appearance.theme = fileBaseName
                     }
                 }
             }
             Title { text: "Style" }
-            Choice { options: ["Rubik", "Space Grotesk", "Readex Pro", "JetBrainsMono NF"]; value: Config.appearance.font; onPicked: v => Config.appearance.font = v }
+            Choice { options: ["Google Sans Flex", "Rubik", "JetBrainsMono NF"]; value: Config.appearance.font; onPicked: v => Config.appearance.font = v }
             Range { label: "Font size"; from: 10; to: 18; value: Config.appearance.fontSize; onChanged: v => Config.appearance.fontSize = v }
             Range { label: "Corner rounding"; from: 0; to: 28; value: Config.appearance.rounding; onChanged: v => Config.appearance.rounding = v }
-            Range { label: "Panel opacity"; from: 0.5; to: 1; step: 0.05; value: Config.appearance.opacity; onChanged: v => Config.appearance.opacity = v }
+            Range { label: "Glass thickness"; from: 0.5; to: 1.3; step: 0.05; value: Config.appearance.opacity; onChanged: v => Config.appearance.opacity = v }
             Range { label: "Animation speed"; from: 0; to: 2; step: 0.1; value: Config.appearance.animationSpeed; onChanged: v => Config.appearance.animationSpeed = v }
-            Title { text: "Screen frame" }
-            Switch { label: "Show frame"; on: Config.frame.enabled; onToggled: Config.frame.enabled = !Config.frame.enabled }
-            Range { label: "Thickness"; from: 2; to: 30; value: Config.frame.thickness; onChanged: v => Config.frame.thickness = v }
-            Range { label: "Inner corners"; from: 0; to: 40; value: Config.frame.rounding; onChanged: v => Config.frame.rounding = v }
         }
     }
     Component {
@@ -147,9 +143,10 @@ Item {
         Column {
             spacing: 12
             Title { text: "Position" }
-            Choice { options: ["left", "right", "top", "bottom"]; value: Config.bar.position; onPicked: v => Config.bar.position = v }
+            Choice { options: ["top", "bottom", "left", "right"]; value: Config.bar.position; onPicked: v => Config.bar.position = v }
             Title { text: "Size" }
-            Range { label: "Thickness"; from: 36; to: 64; value: Config.bar.thickness; onChanged: v => Config.bar.thickness = v }
+            Range { label: "Island size"; from: 32; to: 56; value: Config.bar.thickness; onChanged: v => Config.bar.thickness = v }
+            Range { label: "Space from the edge"; from: 0; to: 24; value: Config.bar.gap; onChanged: v => Config.bar.gap = v }
             Range { label: "Workspaces shown"; from: 3; to: 10; value: Config.bar.workspaces; onChanged: v => Config.bar.workspaces = v }
             Title { text: "Notifications" }
             Switch { label: "Do not disturb"; on: Config.notifications.doNotDisturb; onToggled: Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb }
@@ -181,7 +178,7 @@ Item {
                     required property string modelData
                     width: wp.width
                     spacing: 6
-                    Title { text: sec.modelData }
+                    Title { text: ({ start: "First island", center: "Middle island", end: "Last island" })[sec.modelData] }
                     Flow {
                         width: parent.width; spacing: 6
                         Repeater {
@@ -189,7 +186,7 @@ Item {
                             Button {
                                 required property string modelData
                                 required property int index
-                                base: Theme.surface; text: modelData
+                                base: Theme.card; text: modelData
                                 active: wp.section === sec.modelData && wp.index === index
                                 onClicked: { wp.section = sec.modelData; wp.index = index; }
                             }
@@ -201,16 +198,16 @@ Item {
             Row {
                 spacing: 6
                 visible: wp.index >= 0
-                Button { base: Theme.surface; icon: "arrow_back"; text: "Earlier"; onClicked: wp.move(-1) }
-                Button { base: Theme.surface; icon: "arrow_forward"; text: "Later"; onClicked: wp.move(1) }
-                Button { base: Theme.surface; icon: "delete"; text: "Remove"; tint: Theme.error; onClicked: { const i = wp.index; wp.index = -1; wp.edit(l => l.splice(i, 1)); } }
+                Button { base: Theme.card; icon: "arrow_back"; text: "Earlier"; onClicked: wp.move(-1) }
+                Button { base: Theme.card; icon: "arrow_forward"; text: "Later"; onClicked: wp.move(1) }
+                Button { base: Theme.card; icon: "delete"; text: "Remove"; tint: Theme.error; onClicked: { const i = wp.index; wp.index = -1; wp.edit(l => l.splice(i, 1)); } }
             }
             Title { text: "Add to " + wp.section }
             Flow {
                 width: parent.width; spacing: 6
                 Repeater {
                     model: widgets
-                    Button { required property string fileBaseName; base: Theme.surface; icon: "add"; text: fileBaseName; onClicked: wp.edit(l => l.push(fileBaseName)) }
+                    Button { required property string fileBaseName; base: Theme.card; icon: "add"; text: fileBaseName; onClicked: wp.edit(l => l.push(fileBaseName)) }
                 }
             }
         }
@@ -237,7 +234,7 @@ Item {
         Column {
             spacing: 12
             Switch { label: "Draw wallpaper"; on: Config.wallpaper.enabled; onToggled: Config.wallpaper.enabled = !Config.wallpaper.enabled }
-            Switch { label: "Clock on the desktop"; on: Config.wallpaper.clock; onToggled: Config.wallpaper.clock = !Config.wallpaper.clock }
+            Switch { label: "Home clock on the desktop"; on: Config.wallpaper.clock; onToggled: Config.wallpaper.clock = !Config.wallpaper.clock }
             Label { width: parent.width; text: "From " + Config.wallpaper.folder; color: Theme.subtext }
             Flow {
                 width: parent.width; spacing: 10

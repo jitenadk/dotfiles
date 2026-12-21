@@ -52,4 +52,6 @@ hl.workspace_rule({ workspace = "f[1]s[false]", gaps_out = s.gaps_single })
 
 -- The shell animates itself, so Hyprland shouldn't
 hl.layer_rule({ match = { namespace = "myshell.*" }, no_anim = true })
+-- Frosted glass behind the islands and panels (only where they are at least 40% solid)
+hl.layer_rule({ match = { namespace = "^myshell$" }, blur = true, ignore_alpha = 0.4 })
 hl.layer_rule({ match = { namespace = "selection|hyprpicker" }, no_anim = true })

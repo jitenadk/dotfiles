@@ -9,7 +9,6 @@ import Quickshell.Io
 Singleton {
     id: root
     property alias appearance: data.appearance
-    property alias frame: data.frame
     property alias bar: data.bar
     property alias wallpaper: data.wallpaper
     property alias notifications: data.notifications
@@ -26,10 +25,9 @@ Singleton {
     function expand(path: string): string { return path.startsWith("~/") ? home + path.slice(1) : path; }
     function shorten(path: string): string { return path.startsWith(home + "/") ? "~" + path.slice(home.length) : path; }
 
-    // Space taken on one screen edge by the bar or the frame
+    // Space the bar keeps free on one screen edge (only its own edge)
     function inset(edge: string): int {
-        if (edge === bar.position) return bar.thickness;
-        return frame.enabled ? frame.thickness : 0;
+        return edge === bar.position ? bar.gap + bar.thickness : 0;
     }
 
     FileView {
@@ -45,25 +43,22 @@ Singleton {
             id: data
             property JsonObject appearance: JsonObject {
                 property string theme: "mocha"      // a file in themes/, or "wallpaper"
-                property string font: "Rubik"
+                property string font: "Google Sans Flex"
                 property int fontSize: 13
                 property int rounding: 16
                 property real opacity: 1.0
                 property real animationSpeed: 1.0   // 0 = off, 2 = twice as fast
                 property bool clock24: true
             }
-            property JsonObject frame: JsonObject {
-                property bool enabled: true
-                property int thickness: 10
-                property int rounding: 22
-            }
             property JsonObject bar: JsonObject {
-                property string position: "left"    // left, right, top, bottom
-                property int thickness: 48
+                property string position: "top"     // top, bottom, left, right
+                property int thickness: 40          // how tall the islands are
+                property int gap: 8                 // space between the islands and the screen edge
                 property int workspaces: 5
-                property list<string> start: ["Launcher", "Workspaces", "SysMon"]
-                property list<string> center: ["ActiveWindow"]
-                property list<string> end: ["Media", "Tray", "Clock", "Status", "Session"]
+                // Each list is one island. Names are files in widgets/
+                property list<string> start: ["Launcher", "Workspaces", "ActiveWindow"]
+                property list<string> center: ["Clock", "Media"]
+                property list<string> end: ["Tray", "Recording", "SysMon", "Status", "Session"]
             }
             property JsonObject wallpaper: JsonObject {
                 property bool enabled: true

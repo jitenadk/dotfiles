@@ -1,7 +1,7 @@
 {
     "appearance": {
         "animationSpeed": 1,
-        "font": "Rubik",
+        "font": "Google Sans Flex",
         "fontSize": 13,
         "opacity": 1,
         "rounding": 16,
@@ -12,35 +12,31 @@
     },
     "bar": {
         "center": [
-            "ActiveWindow"
+            "Clock",
+            "Media"
         ],
         "end": [
-            "Media",
             "Tray",
-            "Clock",
+            "Recording",
+            "SysMon",
             "Status",
             "Session"
         ],
-        "position": "left",
+        "position": "top",
         "start": [
             "Launcher",
             "Workspaces",
-            "SysMon"
+            "ActiveWindow"
         ],
-        "thickness": 48,
-        "workspaces": 5
-    },
-    "frame": {
-        "enabled": true,
-        "rounding": 22,
-        "thickness": 10
+        "thickness": 40,
+        "workspaces": 5,
+        "gap": 8
     },
     "notifications": {
         "doNotDisturb": false,
         "timeout": 5000
     },
     "session": {
-        "lock": "hyprlock",
         "logout": "uwsm stop",
         "reboot": "systemctl reboot",
         "shutdown": "systemctl poweroff",
