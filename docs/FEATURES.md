@@ -38,7 +38,7 @@ Pointing at any of them shows a hover card with more (see below).
 | Media | the song (hidden when nothing plays) | play / pause | next | |
 | NetSpeed | download and upload speed | | | |
 | Network | Wi-Fi or wired | network list | | |
-| NightLight | a moon | on / off | | warmth |
+| NightLight | a moon | on / off (eases in and out) | | warmth, smoothly |
 | Notifications | a bell with the count | side panel | do not disturb | |
 | PowerProfile | saver, balanced or performance | next profile | | |
 | Recording | shows while recording | stop | | |
@@ -158,6 +158,16 @@ Settings > Look, or `>` in the launcher. **wallpaper** makes the colours from th
 wallpaper (with matugen); the others are files in `shell/themes/`. Copy one to make your own.
 New terminal windows use the same colours.
 
+## Night light
+A warmer screen for the evening: the moon in the control center or on the bar, or Settings >
+System. Scroll on the moon, or drag the slider under it in the control center, for how warm
+(2500 K is warmest, 6000 K barely warm). Turning it on and off and changing the warmth ease
+over 0.8 s (Settings > System, "Ease time").
+
+It runs `hyprsunset` once for the whole session and sends it each new warmth over `hyprctl`;
+off sends the plain colours back. If a hyprsunset is already running, the shell uses that one.
+Check it by hand: `hyprctl hyprsunset temperature`.
+
 ## Lock screen (`SUPER+L`)
 The wallpaper, softly blurred, with the time, the date, the battery and a password box. A wrong
 password shakes the box. It checks your password the same way your login does (`/etc/pam.d/login`).
@@ -193,6 +203,7 @@ The shell answers commands, for scripts or your own keys:
 | `volume` | `up`, `down`, `set <percent>`, `mute`, `mic` |
 | `brightness` | `up`, `down`, `set <percent>` |
 | `toggle` | `nightLight`, `keepAwake`, `gameMode`, `quiet` |
+| `nightLight` | `toggle`, `warmth <kelvin>` (also turns it on) |
 | `theme` | `set <name>` |
 | `bar` | `position top|bottom|left|right`, `hide` (hides or shows it) |
 | `lock` | `lock`, `isLocked` |

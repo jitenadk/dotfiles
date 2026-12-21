@@ -97,6 +97,7 @@ Singleton {
             property JsonObject nightLight: JsonObject {
                 property bool enabled: false        // warm screen colours
                 property int temperature: 4000      // kelvin, 2500 to 6000; lower is warmer
+                property int fade: 800              // ms to ease from one warmth to the next
             }
             property JsonObject battery: JsonObject {
                 property bool warnings: true        // a notification when the battery runs low

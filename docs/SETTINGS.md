@@ -108,6 +108,7 @@ In the panel: Settings > System
 |---|---|---|
 | `enabled` | `false` | Warm screen colours |
 | `temperature` | `4000` | Kelvin, 2500 to 6000; lower is warmer |
+| `fade` | `800` | Ms to ease from one warmth to the next |
 
 ## `battery`
 In the panel: Settings > System

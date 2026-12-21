@@ -351,6 +351,8 @@ Item {
             Title { text: "Night light" }
             Switch { label: "On"; on: Config.nightLight.enabled; onToggled: Config.nightLight.enabled = !Config.nightLight.enabled }
             Range { label: "Warmth (lower is warmer)"; from: 2500; to: 6000; step: 100; value: Config.nightLight.temperature; onChanged: v => Config.nightLight.temperature = v }
+            Range { label: "Ease time (ms)"; from: 0; to: 3000; step: 100; value: Config.nightLight.fade; onChanged: v => Config.nightLight.fade = v }
+            Note { text: "Uses hyprsunset. Turning it on, off or changing the warmth eases the colour over the ease time." }
             Title { text: "Focus timer" }
             Range { label: "Length (minutes)"; from: 5; to: 120; step: 5; value: Config.timer.minutes; onChanged: v => Config.timer.minutes = v }
             Title { text: "Weather" }

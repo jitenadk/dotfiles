@@ -34,6 +34,11 @@ Scope {
         function quiet(): void { Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb; }
     }
     IpcHandler {
+        target: "nightLight"
+        function toggle(): void { Config.nightLight.enabled = !Config.nightLight.enabled; }
+        function warmth(kelvin: int): void { Config.nightLight.temperature = Math.max(2500, Math.min(6000, kelvin)); Config.nightLight.enabled = true; }
+    }
+    IpcHandler {
         target: "theme"
         function set(name: string): void { Config.appearance.theme = name; }
     }

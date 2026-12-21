@@ -262,7 +262,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Player.qml` | The music or video app playing now (any app that supports MPRIS), with its title and artist. |
 | `Shortcuts.qml` | What Hyprland keybinds can trigger: hl.dsp.global("myshell:<name>"). The keys themselves are in hypr/shellbinds.lua (and hypr/keybinds.lua for the rest). |
 | `SysInfo.qml` | CPU, memory, disk, temperature, network speed, uptime and the busiest programs. Reads /proc only while something on screen shows it (users > 0). |
-| `Toggles.qml` | Quick settings that aren't saved: keep awake, game mode, power profile, recording |
+| `Toggles.qml` | Quick settings that aren't saved: keep awake, game mode, power profile, recording. And the night light: hyprsunset, eased over hyprctl |
 | `Wallpapers.qml` | The pictures in the wallpaper folder, and stepping through them |
 | `Weather.qml` | Weather from Open-Meteo (free, no account). Only the city name you set is sent. |
 
