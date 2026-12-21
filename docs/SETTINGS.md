@@ -49,6 +49,7 @@ In the panel: Settings > Look
 | `motion` | `"bouncy"` | Bouncy (springs past and settles) or calm |
 | `shadows` | `true` | Soft shadows under islands and panels |
 | `dim` | `0.25` | How much big panels darken the screen, 0 to 0.6 |
+| `borders` | `true` | Window borders take the theme's accent |
 
 ## `bar`
 In the panel: Settings > Bar (the lists: Widgets)

@@ -155,8 +155,17 @@ corner (Settings > Desktop: where, how big, or off), with the weather and the so
 
 ## Themes
 Settings > Look, or `>` in the launcher. **wallpaper** makes the colours from the current
-wallpaper (with matugen); the others are files in `shell/themes/`. Copy one to make your own.
-New terminal windows use the same colours.
+wallpaper (with matugen), again each time the wallpaper changes; the others are files in
+`shell/themes/`. Copy one to make your own. A new theme blends over in under a second.
+
+The colours also go to:
+- **Window borders**: Hyprland's active and inactive border, at once and after every reload
+  (Settings > Look, "Window borders take the theme's colour"). Hyprland draws them only if the
+  border size is above 0: `border` in `hypr/settings.lua`.
+- **New foot terminals**, through `~/.local/state/myshell/foot-colors.ini`. This needs our
+  `foot.ini` (`./install.sh`); under `./try.sh`, foot still uses your old config.
+
+GTK and Qt apps keep their own theme.
 
 ## Night light
 A warmer screen for the evening: the moon in the control center or on the bar, or Settings >

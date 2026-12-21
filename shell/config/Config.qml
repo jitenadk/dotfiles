@@ -61,6 +61,7 @@ Singleton {
                 property string motion: "bouncy"    // bouncy (springs past and settles) or calm
                 property bool shadows: true         // soft shadows under islands and panels
                 property real dim: 0.25             // how much big panels darken the screen, 0 to 0.6
+                property bool borders: true         // window borders take the theme's accent
             }
             property JsonObject bar: JsonObject {
                 property string position: "top"     // top, bottom, left, right

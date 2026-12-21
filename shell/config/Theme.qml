@@ -2,23 +2,39 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 
 // Colours from themes/<name>.json, or generated from the wallpaper by matugen.
+// They blend over when they change, and also go to new foot terminals and Hyprland's window borders.
 Singleton {
     id: root
     readonly property string generated: Quickshell.statePath("wallpaper-theme.json")
     property var c: ({ bg: "#1e1e2e", surface: "#313244", surfaceHigh: "#45475a", text: "#cdd6f4",
         subtext: "#a6adc8", accent: "#b4befe", onAccent: "#1e1e2e", secondary: "#94e2d5", error: "#f38ba8" })
 
-    property color bg: c.bg
-    property color surface: c.surface
-    property color surfaceHigh: c.surfaceHigh
-    property color text: c.text
-    property color subtext: c.subtext
-    property color accent: c.accent
-    property color onAccent: c.onAccent
-    property color secondary: c.secondary
-    property color error: c.error
+    // A new theme or wallpaper blends over from the old colours (was) to the new (c).
+    // One animation for all of them: Behaviors on many colours of a singleton crash Qt.
+    property var was: c
+    property real blend: 1
+    NumberAnimation { id: blending; target: root; property: "blend"; from: 0; to: 1; duration: 800; easing.type: Easing.InOutQuad }
+    function setColors(next) {
+        root.was = { bg, surface, surfaceHigh, text, subtext, accent, onAccent, secondary, error };
+        root.c = next;
+        blending.restart();
+    }
+    function mix(n: string): color {
+        const a = Qt.lighter(was[n] ?? c[n], 1), b = Qt.lighter(c[n], 1), t = blend;
+        return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t);
+    }
+    readonly property color bg: mix("bg")
+    readonly property color surface: mix("surface")
+    readonly property color surfaceHigh: mix("surfaceHigh")
+    readonly property color text: mix("text")
+    readonly property color subtext: mix("subtext")
+    readonly property color accent: mix("accent")
+    readonly property color onAccent: mix("onAccent")
+    readonly property color secondary: mix("secondary")
+    readonly property color error: mix("error")
     // Islands and panels: see-through, so Hyprland's blur shows (rules.lua blurs above 40% alpha)
     readonly property color glass: Qt.alpha(bg, Math.max(0.45, 0.76 * Config.appearance.opacity))
     readonly property color panel: glass
@@ -27,10 +43,6 @@ Singleton {
     readonly property color card: Qt.alpha(surface, 0.62)    // boxes inside panels
     readonly property string mono: "JetBrainsMono NF"
 
-    Behavior on bg { ColorAnimation { duration: 300 } }
-    Behavior on surface { ColorAnimation { duration: 300 } }
-    Behavior on text { ColorAnimation { duration: 300 } }
-    Behavior on accent { ColorAnimation { duration: 300 } }
 
     readonly property int fs: Config.appearance.fontSize
     readonly property int radius: Config.appearance.rounding
@@ -61,7 +73,7 @@ Singleton {
         printErrors: false
         onFileChanged: reload()
         onLoaded: {
-            try { root.c = Object.assign({}, root.c, JSON.parse(text())); }
+            try { root.setColors(Object.assign({}, root.c, JSON.parse(text()))); }
             catch (e) { console.warn("Theme is not valid JSON:", path, e); }
         }
     }
@@ -80,7 +92,20 @@ Singleton {
     // Terminal colours: foot.ini includes this file, so new terminals match the theme
     readonly property string footColors: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/myshell/foot-colors.ini"
     onCChanged: footTimer.restart()
-    Timer { id: footTimer; interval: 500; onTriggered: { mkdir.running = true; } }
+    Timer { id: footTimer; interval: 500; onTriggered: { mkdir.running = true; root.paintBorders(); } }
+
+    // Window borders: Hyprland gets the accent too (Settings > Look), again after every reload
+    function paintBorders() {
+        if (!Config.appearance.borders || !Hyprland.usingLua) return;
+        const h = col => "rgb(" + String(col).replace("#", "").slice(-6) + ")";
+        const on = h(c.accent), off = h(c.surfaceHigh);
+        Quickshell.execDetached(["hyprctl", "eval", `hl.config({ general = { col = { active_border = "${on}", inactive_border = "${off}" } }, `
+            + `group = { col = { border_active = "${on}", border_inactive = "${off}" } } })`]);
+    }
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) { if (event.name === "configreloaded") footTimer.restart(); }
+    }
     Process { id: mkdir; command: ["mkdir", "-p", root.footColors.replace(/\/[^/]*$/, "")]; onExited: foot.setText(root.footText()) }
     FileView { id: foot; path: root.footColors; printErrors: false }
     function footText(): string {

@@ -271,5 +271,5 @@ The first comment in each file says what it is; this list is those comments.
 | File | What it is |
 |---|---|
 | `Config.qml` | Every setting and its default. Values live in settings.json, which is reloaded when you save it and written when you use the Settings panel. New setting = one new property here, then use it as Config.<group>.<name>. |
-| `Theme.qml` | Colours from themes/<name>.json, or generated from the wallpaper by matugen. |
+| `Theme.qml` | Colours from themes/<name>.json, or generated from the wallpaper by matugen. They blend over when they change, and also go to new foot terminals and Hyprland's window borders. |
 
