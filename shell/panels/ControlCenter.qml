@@ -9,6 +9,7 @@ import qs.services
 Item {
     id: root
     property string page: Panels.query || "main"
+    Connections { target: Panels; function onQueryChanged() { root.page = Panels.query || "main"; } }
 
     component Toggle: Button {
         Layout.fillWidth: true
@@ -77,7 +78,36 @@ Item {
                 Button { icon: "tune"; implicitWidth: 34; base: Theme.card; onClicked: root.page = "sound" }
             }
             Slider { Layout.fillWidth: true; visible: Brightness.available; icon: "brightness_medium"; value: Brightness.value; onMoved: v => Brightness.set(v) }
-            Rectangle {
+            Slider { Layout.fillWidth: true; visible: Audio.source !== null; icon: Audio.micMuted ? "mic_off" : "mic"; value: Audio.micMuted ? 0 : Audio.micVolume; onMoved: v => Audio.setMicVolume(v) }
+            // Warmth, while the night light is on (left is warmer)
+            Slider {
+                Layout.fillWidth: true
+                visible: Config.nightLight.enabled
+                icon: "nightlight"
+                value: (6000 - Config.nightLight.temperature) / 3500
+                onMoved: v => Config.nightLight.temperature = Math.round((6000 - v * 3500) / 100) * 100
+            }
+            // Quick actions. The panel closes first, so it isn't in the picture.
+            RowLayout {
+                spacing: 6
+                readonly property string scripts: Quickshell.shellPath("../hypr/scripts/")
+                component Action: Button {
+                    property var run
+                    property bool keep: false
+                    Layout.fillWidth: true
+                    implicitHeight: 40
+                    base: Theme.card
+                    onClicked: { if (!keep) Panels.close(); run(); }
+                }
+                Action { icon: "screenshot_region"; run: () => Quickshell.execDetached(["sh", "-c", "sleep 0.4; exec \"$0\" area", parent.scripts + "screenshot.sh"]) }
+                Action { icon: Toggles.recording ? "stop_circle" : "screen_record"; tint: Toggles.recording ? Theme.error : Theme.text; run: () => Toggles.toggleRecording() }
+                Action { icon: "colorize"; run: () => Quickshell.execDetached(["sh", "-c", "sleep 0.4; hyprpicker -a"]) }
+                Action { icon: "wallpaper"; keep: true; run: () => Wallpapers.next() }
+                Action { icon: Config.sidebar.side === "left" ? "left_panel_open" : "right_panel_open"; keep: true; run: () => Panels.open("sidebar") }
+                Action { icon: "keyboard"; keep: true; run: () => Panels.open("keys") }
+                Action { icon: "lock"; run: () => LockState.locked = true }
+            }
+            Shaped {
                 Layout.fillWidth: true
                 visible: Player.active !== null
                 implicitHeight: 84

@@ -1,7 +1,8 @@
 {
     "appearance": {
         "animationSpeed": 1,
-        "font": "Google Sans Flex",
+        "clock24": true,
+        "font": "JetBrainsMono NF",
         "fontSize": 13,
         "opacity": 1,
         "rounding": 16,
@@ -18,10 +19,13 @@
         "end": [
             "Tray",
             "Recording",
+            "Timer",
             "SysMon",
             "Status",
+            "Sidebar",
             "Session"
         ],
+        "gap": 8,
         "position": "top",
         "start": [
             "Launcher",
@@ -29,8 +33,19 @@
             "ActiveWindow"
         ],
         "thickness": 40,
-        "workspaces": 5,
-        "gap": 8
+        "workspaces": 5
+    },
+    "battery": {
+        "warnAt": [
+            20,
+            10,
+            5
+        ],
+        "warnings": true
+    },
+    "nightLight": {
+        "enabled": false,
+        "temperature": 4000
     },
     "notifications": {
         "doNotDisturb": false,
@@ -43,8 +58,13 @@
         "suspend": "systemctl suspend"
     },
     "wallpaper": {
+        "clock": true,
         "enabled": true,
         "folder": "~/Pictures/Wallpapers",
         "path": "~/Pictures/Wallpapers/floating-islands-fantasy-landscape.jpg"
+    },
+    "weather": {
+        "city": "",
+        "units": "celsius"
     }
 }

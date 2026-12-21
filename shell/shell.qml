@@ -3,6 +3,7 @@ import Quickshell
 import qs.config
 import qs.services
 import qs.panels
+import qs.cards      // hover cards: the bar widgets load later, so tell Quickshell about the folder here
 
 ShellRoot {
     Variants {
@@ -18,6 +19,7 @@ ShellRoot {
     Ipc {}
     Lock {}
     Shortcuts {}
+    Idle {}
     // Start these now, so warnings and recording state work before any panel opens
     readonly property var services: [Battery, Toggles]
 }

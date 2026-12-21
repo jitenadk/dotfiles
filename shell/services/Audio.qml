@@ -9,6 +9,12 @@ Singleton {
     readonly property bool muted: sink?.audio?.muted ?? false
     readonly property real volume: sink?.audio?.volume ?? 0
     readonly property bool micMuted: source?.audio?.muted ?? false
+    readonly property real micVolume: source?.audio?.volume ?? 0
+    function setMicVolume(v: real) {
+        if (!source?.audio) return;
+        source.audio.muted = false;
+        source.audio.volume = Math.max(0, Math.min(1, v));
+    }
     readonly property string icon: muted || volume <= 0 ? "volume_off" : volume < 0.5 ? "volume_down" : "volume_up"
     function setVolume(v: real) {
         if (!sink?.audio) return;
