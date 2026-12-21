@@ -57,6 +57,21 @@ Singleton {
         matugen.running = true;
     }
     FileView { id: output; path: root.generated; printErrors: false }
+
+    // Terminal colours: foot.ini includes this file, so new terminals match the theme
+    readonly property string footColors: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/myshell/foot-colors.ini"
+    onCChanged: footTimer.restart()
+    Timer { id: footTimer; interval: 500; onTriggered: { mkdir.running = true; } }
+    Process { id: mkdir; command: ["mkdir", "-p", root.footColors.replace(/\/[^/]*$/, "")]; onExited: foot.setText(root.footText()) }
+    FileView { id: foot; path: root.footColors; printErrors: false }
+    function footText(): string {
+        const h = col => String(col).replace("#", "").slice(-6);
+        return "# Written by the shell from the current theme. Edits are overwritten.\n[colors-dark]\n"
+            + `background=${h(c.bg)}\nforeground=${h(c.text)}\ncursor=${h(c.bg)} ${h(c.accent)}\n`
+            + `selection-background=${h(c.accent)}\nselection-foreground=${h(c.onAccent)}\n`
+            + `regular4=${h(c.accent)}\nbright4=${h(c.accent)}\nregular6=${h(c.secondary)}\nbright6=${h(c.secondary)}\n`
+            + `regular1=${h(c.error)}\nbright1=${h(c.error)}\nbright0=${h(c.surfaceHigh)}\n`;
+    }
     Process {
         id: matugen
         stdout: StdioCollector {

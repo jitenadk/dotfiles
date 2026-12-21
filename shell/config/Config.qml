@@ -69,6 +69,7 @@ Singleton {
                 property bool enabled: true
                 property string path: ""
                 property string folder: "~/Pictures/Wallpapers"
+                property bool clock: true           // a clock on the desktop
             }
             property JsonObject notifications: JsonObject {
                 property bool doNotDisturb: false

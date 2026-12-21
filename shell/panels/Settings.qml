@@ -237,6 +237,7 @@ Item {
         Column {
             spacing: 12
             Switch { label: "Draw wallpaper"; on: Config.wallpaper.enabled; onToggled: Config.wallpaper.enabled = !Config.wallpaper.enabled }
+            Switch { label: "Clock on the desktop"; on: Config.wallpaper.clock; onToggled: Config.wallpaper.clock = !Config.wallpaper.clock }
             Label { width: parent.width; text: "From " + Config.wallpaper.folder; color: Theme.subtext }
             Flow {
                 width: parent.width; spacing: 10
