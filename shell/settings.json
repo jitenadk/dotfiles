@@ -2,10 +2,14 @@
     "appearance": {
         "animationSpeed": 1,
         "clock24": true,
+        "dim": 0.25,
         "font": "JetBrainsMono NF",
         "fontSize": 13,
+        "motion": "bouncy",
         "opacity": 1,
         "rounding": 16,
+        "shadows": true,
+        "shape": "leaf",
         "theme": "wallpaper"
     },
     "apps": {
@@ -27,12 +31,15 @@
         ],
         "gap": 8,
         "position": "top",
+        "seconds": false,
+        "showDate": true,
         "start": [
             "Launcher",
             "Workspaces",
             "ActiveWindow"
         ],
         "thickness": 40,
+        "workspaceStyle": "dots",
         "workspaces": 5
     },
     "battery": {
@@ -43,12 +50,33 @@
         ],
         "warnings": true
     },
+    "desktop": {
+        "clockPosition": "bottom-left",
+        "clockSize": 150,
+        "details": true,
+        "dim": 0
+    },
+    "hover": {
+        "delay": 350,
+        "enabled": true
+    },
+    "idle": {
+        "lockAfter": 0,
+        "screenOffAfter": 0
+    },
+    "launcher": {
+        "height": 540,
+        "hints": true,
+        "width": 660
+    },
     "nightLight": {
         "enabled": false,
         "temperature": 4000
     },
     "notifications": {
         "doNotDisturb": false,
+        "max": 4,
+        "position": "top-right",
         "timeout": 5000
     },
     "session": {
@@ -57,11 +85,18 @@
         "shutdown": "systemctl poweroff",
         "suspend": "systemctl suspend"
     },
+    "sidebar": {
+        "side": "right",
+        "width": 420
+    },
+    "timer": {
+        "minutes": 25
+    },
     "wallpaper": {
         "clock": true,
         "enabled": true,
         "folder": "~/Pictures/Wallpapers",
-        "path": "~/Pictures/Wallpapers/floating-islands-fantasy-landscape.jpg"
+        "path": "~/Pictures/Wallpapers/greenyellowgirl.jpg"
     },
     "weather": {
         "city": "",
