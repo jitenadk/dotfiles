@@ -57,6 +57,10 @@ Check your changes before logging out:
 | Which edge a panel opens from, and its size | `panels/ShellWindow.qml` |
 | What the launcher can do | `panels/AppLauncher.qml` (`results`) |
 | The quick toggles | `panels/ControlCenter.qml` (`Toggle`, or `MenuToggle` for one with a list) |
+| The dashboard (`SUPER+A`) | `panels/Dashboard.qml`; weather is `services/Weather.qml`, the calendar `components/Calendar.qml` |
+| What quick toggles do | `services/Toggles.qml` (night light, keep awake, power profile, game mode, recording) |
+| The sound menu | `panels/AudioMenu.qml` |
+| Low battery warnings | `services/Battery.qml`; the levels are in `settings.json` |
 | The Wi-Fi or Bluetooth list | `panels/WifiMenu.qml`, `panels/BluetoothMenu.qml`; the data comes from `services/Net.qml` |
 | How list entries look | `components/ListRow.qml` |
 | The power menu | `panels/SessionMenu.qml`; its commands are in `settings.json` |

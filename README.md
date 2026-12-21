@@ -29,18 +29,20 @@ Button { icon: "favorite"; tint: Theme.accent; onClicked: console.log("hi") }
 Icon names: https://fonts.google.com/icons
 
 ## Launcher
-Type to find apps. `>` commands and themes, `;` clipboard, `=` calculator, `:` emoji.
+Type to find apps. `>` commands, themes and wallpaper, `;` clipboard, `=` calculator, `:` emoji,
+`#` open windows, `?` web search.
 
 ## Keybinds
 | Keys | Does |
 |---|---|
 | `SUPER+Space` / `SUPER+V` / `SUPER+.` | launcher / clipboard / emoji |
-| `SUPER+N` / `SUPER+K` | control center / settings |
+| `SUPER+A` / `SUPER+N` / `SUPER+K` | dashboard / control center / settings |
 | `SUPER+Return` `W` `C` `E` | terminal, browser, editor, files |
 | `SUPER+Q` / `SUPER+F` | close / fullscreen |
 | `SUPER+1..0`, with `SHIFT` | go to workspace, send window there |
 | `SUPER+S` / `SUPER+D` / `SUPER+R` | scratchpad / chat / to-do |
-| `Print` / `SUPER+SHIFT+S` | screenshot of the screen / an area |
+| `Print` / `SUPER+SHIFT+S` | screenshot of the screen / an area (the screen freezes while you choose) |
+| `CTRL+ALT+R` | start or stop recording |
 | `SUPER+L` / `SUPER+SHIFT+L` | lock / sleep |
 | `CTRL+ALT+Delete` | power menu |
 
