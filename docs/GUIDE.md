@@ -21,9 +21,10 @@ system         -> services -+               --> panels  (open from the edges)
 | `shell/themes/` | One JSON file of 9 colours per theme | add a theme |
 | `shell/data/` | Lists the shell reads, like the emoji | add searchable things |
 | `shell/services/` | Talk to the system: audio, network, media, notifications | show new information |
-| `shell/components/` | Reusable parts: Island, Glass, Button, Label, Icon, Slider, Pill | restyle everything at once |
+| `shell/components/` | Reusable parts: Shaped, Glass, Island, Button, Label, Icon, Slider, Pill, Ring, Graph, Keycap | restyle everything at once |
 | `shell/widgets/` | Things on the bar, one file each | change or add a bar item |
-| `shell/panels/` | Launcher, control center, settings, and so on | change or add a panel |
+| `shell/cards/` | What the hover cards show, one file each | change what pointing at a widget shows |
+| `shell/panels/` | Launcher, control center, side panel, settings, and so on | change or add a panel |
 
 ## The other dotfiles
 | Folder | What |
@@ -40,17 +41,20 @@ Hyprland manages windows and keys; the shell draws the bar and panels.
 | `hyprland.lua` | Starting point; loads the others |
 | `settings.lua` | **Start here:** apps, gaps, rounding, touchpad, colours |
 | `keybinds.lua` | Every shortcut, except... |
-| `shellbinds.lua` | ...the ones that use the shell (panels, screenshots, media, brightness, lock). `try.sh` loads these into Caelestia's session too |
+| `shellbinds.lua` | ...the ones that use the shell (panels, screenshots, media, brightness, lock). The shell loads these itself after every Hyprland reload, so they also work inside Caelestia's session |
 | `rules.lua` | Which windows float, are see-through, or open on a hidden workspace |
 | `look.lua` / `input.lua` / `env.lua` | Animations and blur / keyboard and touchpad / environment |
 | `autostart.lua` | What starts when you log in |
 | `hyprlock.conf` / `hypridle.conf` | Lock screen / when to lock, turn the screen off and sleep |
 | `scripts/` | Screenshots and recording |
 
-Add a shortcut in `keybinds.lua`:
+Add a shortcut in `keybinds.lua` (the text is what the key list, `SUPER+/`, shows):
 ```lua
-bind("SUPER + G", "steam")                 -- run a program
-bind("SUPER + B", shell("control"))        -- open something in our shell
+bind("SUPER + G", "steam", "Steam")                            -- run a program
+```
+and one that opens something in our shell in `shellbinds.lua`:
+```lua
+bind("SUPER + Y", shell("control"), "Control center")
 ```
 The names `shell(...)` accepts are listed in `shell/services/Shortcuts.qml`.
 
@@ -60,7 +64,13 @@ Check your changes before logging out:
 ## "I want to change..."
 | What | File |
 |---|---|
+| The shape of everything (leaf, round, square) | `Theme.corner()` in `config/Theme.qml`; `components/Shaped.qml` uses it |
 | How all buttons look | `components/Button.qml` |
+| Hover cards: when they show and how they move | `services/Hover.qml` (timing), `panels/HoverCard.qml` (the card); what each shows is in `cards/` |
+| The side panel and its tabs | `panels/SidePanel.qml`; notes are kept by `services/Notes.qml`, the timer is `services/Focus.qml` |
+| The key list (`SUPER+/`) | `panels/KeysPanel.qml`; it reads `hyprctl binds` |
+| Locking and screen off when idle | `services/Idle.qml`; the minutes are in Settings > System |
+| Stepping through wallpapers | `services/Wallpapers.qml` |
 | How islands stretch into panels, and the timing | `components/Island.qml`; the curves are in `config/Theme.qml` (`spring`, `exit`) |
 | The see-through surface and its edge | `components/Glass.qml`; blur is a layer rule in `hypr/rules.lua` |
 | Which island opens a panel, and its size | `panels/ShellWindow.qml` (`panels:` on each `Island`) |
