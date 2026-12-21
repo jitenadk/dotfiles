@@ -5,7 +5,7 @@ A desktop shell written from scratch for Quickshell and Hyprland.
 New here? Read [docs/GUIDE.md](docs/GUIDE.md): how the files fit together and how to add things.
 
 ## Try it
-`./try.sh` swaps it in for Caelestia. Press Ctrl+C in that terminal to swap back.
+`./try.sh` swaps it in for Caelestia, keys included. Press Ctrl+C in that terminal to swap back.
 While trying it, open panels from the bar: Caelestia's own keybinds won't work.
 
 ## Customize
@@ -52,7 +52,7 @@ Type to find apps. `>` commands, themes and wallpaper, `;` clipboard, `=` calcul
 | `SUPER+L` / `SUPER+SHIFT+L` | lock / sleep (`SUPER+ALT+L` opens hyprlock if the lock screen ever fails) |
 | `CTRL+ALT+Delete` | power menu |
 
-All of them are in `hypr/keybinds.lua`.
+They are in `hypr/keybinds.lua`, and the ones that use the shell in `hypr/shellbinds.lua`.
 
 ## Use it full-time
 `./install.sh` links these into `~/.config`, keeping whatever was there as `*.before-dotfiles`:

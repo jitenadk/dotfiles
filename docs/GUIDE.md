@@ -39,7 +39,8 @@ Hyprland manages windows and keys; the shell draws the bar and panels.
 |---|---|
 | `hyprland.lua` | Starting point; loads the others |
 | `settings.lua` | **Start here:** apps, gaps, rounding, touchpad, colours |
-| `keybinds.lua` | Every shortcut |
+| `keybinds.lua` | Every shortcut, except... |
+| `shellbinds.lua` | ...the ones that use the shell (panels, screenshots, media, brightness, lock). `try.sh` loads these into Caelestia's session too |
 | `rules.lua` | Which windows float, are see-through, or open on a hidden workspace |
 | `look.lua` / `input.lua` / `env.lua` | Animations and blur / keyboard and touchpad / environment |
 | `autostart.lua` | What starts when you log in |
