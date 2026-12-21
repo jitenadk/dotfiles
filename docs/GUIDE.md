@@ -20,10 +20,18 @@ system         -> services -+               --> panels  (open from the edges)
 | `shell/config/` | `Config.qml` (settings) and `Theme.qml` (colours) | add a setting or a colour |
 | `shell/themes/` | One JSON file of 9 colours per theme | add a theme |
 | `shell/data/` | Lists the shell reads, like the emoji | add searchable things |
+| `shell/pam/` | How the lock screen checks your password | almost never |
 | `shell/services/` | Talk to the system: audio, network, media, notifications | show new information |
 | `shell/components/` | Reusable parts: Button, Label, Icon, Slider, Pill, Drawer | restyle everything at once |
 | `shell/widgets/` | Things on the bar, one file each | change or add a bar item |
 | `shell/panels/` | Launcher, control center, settings, and so on | change or add a panel |
+
+## The other dotfiles
+| Folder | What |
+|---|---|
+| `foot/` | Terminal. Colours follow the shell theme in new windows |
+| `fish/` | Shell commands: abbreviations like `gs` for `git status`, and `update` |
+| `fastfetch/` | The system summary shown when a terminal opens |
 
 ## The Hyprland files
 Hyprland manages windows and keys; the shell draws the bar and panels.
@@ -61,6 +69,9 @@ Check your changes before logging out:
 | What quick toggles do | `services/Toggles.qml` (night light, keep awake, power profile, game mode, recording) |
 | The sound menu | `panels/AudioMenu.qml` |
 | Low battery warnings | `services/Battery.qml`; the levels are in `settings.json` |
+| The lock screen | `panels/LockSurface.qml` (looks), `panels/Lock.qml` (password check) |
+| The desktop clock | `panels/Background.qml` |
+| Terminal colours | `config/Theme.qml` writes them; `foot/foot.ini` reads them |
 | The Wi-Fi or Bluetooth list | `panels/WifiMenu.qml`, `panels/BluetoothMenu.qml`; the data comes from `services/Net.qml` |
 | How list entries look | `components/ListRow.qml` |
 | The power menu | `panels/SessionMenu.qml`; its commands are in `settings.json` |

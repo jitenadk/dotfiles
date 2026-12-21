@@ -28,6 +28,12 @@ Button { icon: "favorite"; tint: Theme.accent; onClicked: console.log("hi") }
 
 Icon names: https://fonts.google.com/icons
 
+## Bar widgets
+Add, remove and order them in Settings > Widgets:
+ActiveWindow, Battery, Bluetooth, Clock, KeepAwake, Keyboard, Launcher, Media, Network, Notifications,
+Recording, Separator, Session, Spacer, Status (network, Bluetooth, volume and battery together),
+SysMon, Tray, Volume, Weather, Workspaces.
+
 ## Launcher
 Type to find apps. `>` commands, themes and wallpaper, `;` clipboard, `=` calculator, `:` emoji,
 `#` open windows, `?` web search.
@@ -43,13 +49,15 @@ Type to find apps. `>` commands, themes and wallpaper, `;` clipboard, `=` calcul
 | `SUPER+S` / `SUPER+D` / `SUPER+R` | scratchpad / chat / to-do |
 | `Print` / `SUPER+SHIFT+S` | screenshot of the screen / an area (the screen freezes while you choose) |
 | `CTRL+ALT+R` | start or stop recording |
-| `SUPER+L` / `SUPER+SHIFT+L` | lock / sleep |
+| `SUPER+L` / `SUPER+SHIFT+L` | lock / sleep (`SUPER+ALT+L` opens hyprlock if the lock screen ever fails) |
 | `CTRL+ALT+Delete` | power menu |
 
 All of them are in `hypr/keybinds.lua`.
 
 ## Use it full-time
-`./install.sh` links `~/.config/hypr` to `hypr/` and keeps the old folder. Then log out and in.
+`./install.sh` links these into `~/.config`, keeping whatever was there as `*.before-dotfiles`:
+`hypr`, `foot`, `fastfetch`, and fish's `config.fish` and greeting. Then log out and in.
+Settings for one computer only can go in `~/.config/fish/local.fish`.
 `./install.sh --undo` goes back. If the desktop won't start, press `CTRL+ALT+F3`, log in and run the undo there.
 Don't run `caelestia update` while it's installed: it would write into this repo.
 
