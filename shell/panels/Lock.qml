@@ -31,8 +31,9 @@ Scope {
 
     PamContext {
         id: pam
-        configDirectory: Quickshell.shellPath("pam")
-        config: "lock"
+        // The system's own login rule in /etc/pam.d, the same one hyprlock uses.
+        // (A rule file in this repo can't "include login": PAM would look for login here too.)
+        config: "login"
         onResponseRequiredChanged: if (responseRequired) respond(root.password)
         onCompleted: result => {
             root.password = "";
@@ -44,7 +45,13 @@ Scope {
                 root.fails++;
             }
         }
-        onError: e => { root.password = ""; root.message = "Couldn't check the password"; root.fails++; }
+        // The check itself broke (not a wrong password). Say how to get out.
+        onError: e => {
+            console.warn("Lock screen: password check failed:", PamError.toString(e));
+            root.password = "";
+            root.message = "Couldn't check the password. Press Ctrl+Alt+F3, log in, run: pkill qs";
+            root.fails++;
+        }
     }
 
     WlSessionLock {
