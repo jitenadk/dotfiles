@@ -7,4 +7,5 @@ Button {
     implicitHeight: implicitWidth
     icon: Net.icon
     onClicked: Panels.toggle("control", "wifi")
+    tip: Net.name
 }

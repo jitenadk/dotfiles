@@ -1,9 +1,11 @@
 import QtQuick
+import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Widgets
 import qs.components
 import qs.config
 
-// Dots for workspaces. The bright blob stretches as it moves to the one you're on:
+// Dots (or numbers) for workspaces. Point at one to see its windows. The bright blob stretches as it moves to the one you're on:
 // its front edge leads and the back edge catches up.
 Item {
     id: root
@@ -32,7 +34,7 @@ Item {
     readonly property real lo: Math.min(head, tail)
     readonly property real hi: Math.max(head, tail)
 
-    Rectangle {
+    Shaped {
         readonly property real start: root.lo * root.cell + 2
         readonly property real length: (root.hi - root.lo + 1) * root.cell - 4
         x: root.vertical ? 2 : start
@@ -58,10 +60,21 @@ Item {
                 readonly property int ws: root.first + index
                 readonly property bool here: ws === root.current
                 readonly property bool used: Hyprland.workspaces.values.some(w => w.id === ws)
+                readonly property var windows: Hyprland.toplevels.values.filter(t => t.workspace?.id === ws)
                 width: root.cell; height: root.cell
+                Label {
+                    anchors.centerIn: parent
+                    visible: Config.bar.workspaceStyle === "numbers" && !slot.here
+                    text: slot.ws
+                    font { family: Theme.mono; pixelSize: Theme.fs - 1; bold: slot.used }
+                    color: slot.used ? Theme.text : Theme.subtext
+                    opacity: slot.used ? 0.9 : 0.45
+                    scale: area.containsMouse ? 1.25 : 1
+                    Behavior on scale { NumberAnimation { duration: Theme.dur(250); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }
+                }
                 Rectangle {
                     anchors.centerIn: parent
-                    visible: !slot.here
+                    visible: !slot.here && Config.bar.workspaceStyle !== "numbers"
                     width: area.containsMouse ? 10 : slot.used ? 7 : 5
                     height: width; radius: width / 2
                     color: slot.used ? Theme.text : Theme.subtext
@@ -69,6 +82,23 @@ Item {
                     Behavior on width { NumberAnimation { duration: Theme.dur(250); easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spring } }
                 }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.go(slot.ws) }
+                HoverTip {
+                    card: Column {
+                        spacing: 4
+                        Label { text: "Workspace " + slot.ws + (slot.here ? "  ·  here" : ""); font.bold: true }
+                        Label { visible: slot.windows.length === 0; text: "Empty"; color: Theme.subtext }
+                        Repeater {
+                            model: slot.windows.slice(0, 8)
+                            Row {
+                                required property var modelData
+                                readonly property string app: modelData.wayland?.appId ?? modelData.lastIpcObject?.class ?? ""
+                                spacing: 8
+                                IconImage { implicitSize: 18; source: Quickshell.iconPath(DesktopEntries.heuristicLookup(parent.app)?.icon ?? parent.app, "application-x-executable") }
+                                Label { width: Math.min(implicitWidth, 280); text: parent.modelData.title || parent.app; font.pixelSize: Theme.fs - 1 }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

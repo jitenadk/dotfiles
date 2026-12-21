@@ -8,4 +8,5 @@ Button {
     icon: "power_settings_new"
     tint: Theme.error
     onClicked: Panels.toggle("session")
+    tip: "Power  ·  Super + Esc"
 }

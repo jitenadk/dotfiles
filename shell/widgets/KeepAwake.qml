@@ -9,4 +9,5 @@ Button {
     icon: "coffee"
     active: Toggles.keepAwake
     onClicked: Toggles.keepAwake = !Toggles.keepAwake
+    tip: Toggles.keepAwake ? "Staying awake: click to allow sleep" : "Keep the screen awake"
 }

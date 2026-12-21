@@ -1,4 +1,5 @@
 import QtQuick
+import qs.cards
 import qs.components
 import qs.config
 import qs.services
@@ -9,7 +10,8 @@ Button {
     implicitWidth: Config.bar.thickness - 8
     implicitHeight: implicitWidth
     icon: Config.notifications.doNotDisturb ? "notifications_off" : Notifs.all.length ? "notifications_unread" : "notifications"
-    onClicked: Panels.toggle("control")
+    onClicked: Panels.toggle("sidebar")
+    tipCard: InboxCard {}
     onRightClicked: Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb
     Rectangle {
         visible: Notifs.all.length > 0 && !Config.notifications.doNotDisturb

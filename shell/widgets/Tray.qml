@@ -17,6 +17,7 @@ Pill {
             required property var modelData
             implicitSize: 18
             source: modelData.icon
+            HoverTip { text: entry.modelData.tooltipTitle || entry.modelData.title || entry.modelData.id }
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.RightButton

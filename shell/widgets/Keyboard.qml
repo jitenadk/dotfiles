@@ -10,6 +10,7 @@ Pill {
     id: root
     property string layout: ""
     padding: 8
+    tip: "Keyboard layout  ·  click for the next"
     function short(name) {
         const inside = name.match(/\(([^)]+)\)/);
         return (inside ? inside[1] : name).slice(0, 2).toUpperCase();

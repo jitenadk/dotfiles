@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Services.UPower
+import qs.cards
 import qs.components
 import qs.config
 import qs.services
@@ -9,6 +10,7 @@ Pill {
     id: root
     padding: 9
     spacing: 8
+    tipCard: StatusCard {}
     readonly property var battery: UPower.displayDevice
     readonly property int percent: Math.round((battery?.percentage ?? 0) * 100)
     readonly property bool charging: !UPower.onBattery

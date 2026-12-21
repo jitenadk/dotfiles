@@ -1,4 +1,5 @@
 import QtQuick
+import qs.cards
 import qs.components
 import qs.config
 import qs.services
@@ -11,6 +12,7 @@ Button {
     implicitWidth: Config.vertical ? implicitHeight : row.implicitWidth + 18
     onClicked: Player.active.togglePlaying()
     onRightClicked: Player.active.next()
+    tipCard: MediaCard {}
     Row {
         id: row
         anchors.centerIn: parent

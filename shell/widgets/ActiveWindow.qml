@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Wayland
+import qs.cards
 import qs.components
 import qs.config
 
@@ -16,4 +17,5 @@ Item {
         leftPadding: Config.vertical ? 0 : 4
         rightPadding: Config.vertical ? 0 : 8
     }
+    HoverTip { card: WindowCard {} }
 }

@@ -1,4 +1,5 @@
 import QtQuick
+import qs.cards
 import qs.components
 import qs.config
 import qs.services
@@ -6,6 +7,7 @@ import qs.services
 Pill {
     readonly property bool shown: Battery.present
     padding: 8
+    tipCard: StatusCard {}
     Icon {
         text: Battery.charging ? "battery_charging_full" : Battery.percent > 85 ? "battery_full" : Battery.percent > 55 ? "battery_5_bar"
             : Battery.percent > 25 ? "battery_3_bar" : "battery_alert"

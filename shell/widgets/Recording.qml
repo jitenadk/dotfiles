@@ -11,6 +11,7 @@ Button {
     icon: "stop_circle"
     tint: Theme.error
     onClicked: Toggles.toggleRecording()
+    tip: "Recording  ·  click to stop"
     SequentialAnimation on opacity {
         running: Toggles.recording; loops: Animation.Infinite
         NumberAnimation { to: 0.4; duration: 800 } NumberAnimation { to: 1; duration: 800 }

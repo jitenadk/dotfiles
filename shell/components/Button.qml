@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // A rounded clickable area. Put anything inside, or just set icon/text.
-Rectangle {
+Shaped {
     id: root
     property string icon: ""
     property string text: ""
@@ -10,6 +10,8 @@ Rectangle {
     property color tint: Theme.text
     property color base: "transparent"
     readonly property color fg: active ? Theme.onAccent : tint
+    property string tip: ""             // shown when you point at it (on the bar)
+    property Component tipCard: null    // or a whole card (see cards/)
     signal clicked()
     signal rightClicked()
     signal scrolled(real delta)
@@ -27,6 +29,7 @@ Rectangle {
         Icon { visible: root.icon; text: root.icon; color: root.fg; filled: root.active; anchors.verticalCenter: parent.verticalCenter }
         Label { visible: root.text; text: root.text; color: root.fg; anchors.verticalCenter: parent.verticalCenter }
     }
+    HoverTip { text: root.tip; card: root.tipCard }
     MouseArea {
         id: area
         anchors.fill: parent

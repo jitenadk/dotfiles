@@ -8,4 +8,5 @@ Button {
     icon: Net.btIcon
     onClicked: Panels.toggle("control", "bluetooth")
     onRightClicked: Net.toggleBluetooth()
+    tip: (Net.btDevice?.name ?? (Net.bluetooth ? "Bluetooth on" : "Bluetooth off")) + "  ·  right click to turn " + (Net.bluetooth ? "off" : "on")
 }

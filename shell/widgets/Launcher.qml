@@ -9,6 +9,7 @@ Button {
     implicitWidth: Config.bar.thickness - 8
     implicitHeight: implicitWidth
     onClicked: Panels.toggle("launcher")
+    tip: "Apps  ·  Super + Space"
     readonly property bool on: Panels.current === "launcher"
     Rectangle {
         anchors.centerIn: parent
