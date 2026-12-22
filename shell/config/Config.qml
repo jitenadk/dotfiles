@@ -162,6 +162,7 @@ Singleton {
             property JsonObject gameMode: JsonObject {
                 property bool quiet: true           // do not disturb while it's on
                 property bool performance: true     // the performance power profile (when auto is on)
+                property bool auto: true            // turn on by itself while a game asks gamemode (gamemoderun, Steam...)
                 // Programs to pause (stop) while it's on, then carry on after. Only your own.
                 property list<string> pause: ["baloo_file", "baloo_file_extractor", "localsearch-3", "tracker-miner-fs-3"]
             }

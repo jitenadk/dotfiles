@@ -164,8 +164,16 @@ The control center, or `qs -p ~/dotfiles/shell ipc call toggle gameMode`. While 
   after. Out of the box that's only file indexers. Add others yourself, like `codium`; the shell
   never pauses your apps on its own, since you may want Discord or music while you play.
 
-Turning it off puts everything back. For more speed in the game itself, `gamemode` (Feral)
-can raise its priority: `pacman -S gamemode`, then start games with `gamemoderun`.
+- **gamemode** (Feral's, `pacman -S gamemode lib32-gamemode`): the shell asks for it, so it sets
+  the CPU, GPU and disk scheduling for games.
+
+Turning it off puts everything back.
+
+**By itself**: a game that asks gamemode turns game mode on, and 10 s after the last such game
+quits, off again (Settings > System, "Turn on by itself", `gameMode.auto`). Games ask when you
+start them with `gamemoderun`: in Steam, a game's Properties > Launch options:
+`gamemoderun %command%`; Lutris and Heroic have a "Feral GameMode" switch. Turned on by hand,
+it stays on until you turn it off.
 
 ## Dashboard (`SUPER+SHIFT+A`, or click the clock)
 Time and weather, the month's calendar (arrows change the month), music, and the computer's health.

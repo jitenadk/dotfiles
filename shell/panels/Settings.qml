@@ -365,8 +365,9 @@ Item {
             Title { text: "Game mode" }
             Switch { label: "Do not disturb while it's on"; on: Config.gameMode.quiet; onToggled: Config.gameMode.quiet = !Config.gameMode.quiet }
             Switch { label: "Performance profile while it's on"; on: Config.gameMode.performance; onToggled: Config.gameMode.performance = !Config.gameMode.performance }
+            Switch { label: "Turn on by itself while a game uses gamemode"; on: Config.gameMode.auto; onToggled: Config.gameMode.auto = !Config.gameMode.auto }
             Field { label: "Pause these programs"; hint: "Names, with commas"; value: [...Config.gameMode.pause].join(", "); onEdited: v => Config.gameMode.pause = v.split(",").map(x => x.trim()).filter(x => x) }
-            Note { text: "Game mode turns off animations, blur, shadows, rounding and gaps, lets full-screen games skip the compositor, stops the shell's system polling and keeps the screen awake. Paused programs carry on when it's off. Names are as in btop or 'ps -e', like codium or Discord." }
+            Note { text: "Game mode turns off animations, blur, shadows, rounding and gaps, lets full-screen games skip the compositor, stops the shell's system polling and keeps the screen awake, and asks gamemode (if installed) to tune the CPU and GPU. Paused programs carry on when it's off. Names are as in btop or 'ps -e', like codium or Discord." }
             Title { text: "Focus timer" }
             Range { label: "Length (minutes)"; from: 5; to: 120; step: 5; value: Config.timer.minutes; onChanged: v => Config.timer.minutes = v }
             Title { text: "Weather" }

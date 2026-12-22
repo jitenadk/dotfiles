@@ -197,6 +197,7 @@ In the panel: Settings > System
 |---|---|---|
 | `quiet` | `true` | Do not disturb while it's on |
 | `performance` | `true` | The performance power profile (when auto is on) |
+| `auto` | `true` | Turn on by itself while a game asks gamemode (gamemoderun, Steam...) |
 | `pause` | `["baloo_file", "baloo_file_extractor", "localsearch-3", "tracker-miner-fs-3"]` | Programs to pause (stop) while it's on, then carry on after. Only your own. |
 
 ## `keys`

@@ -18,6 +18,9 @@ Singleton {
     //  - The shell: no animations, no system polling, do not disturb (gameMode.quiet), keep awake.
     //  - Power: the performance profile (gameMode.performance, with power.auto on).
     //  - Programs in gameMode.pause are stopped, and carry on after.
+    //  - gamemode (Feral), when installed, is asked for: it sets the CPU, GPU and I/O for games.
+    //    And a game that asks gamemode itself (gamemoderun, Steam, Lutris, Heroic) turns game
+    //    mode on, and off again when it quits (gameMode.auto).
     property var before: null           // what to put back
     onGameModeChanged: {
         Config.gaming = gameMode;
@@ -31,10 +34,47 @@ Singleton {
                 + "general = { gaps_in = 0, gaps_out = 0 }, render = { direct_scanout = 1 } })"]);
             if (names.length) Quickshell.execDetached(["pkill", "-STOP", "-u", Quickshell.env("USER"), "-x", names.join("|")]);
         } else {
+            autoOn = false;
             if (before) { Config.notifications.doNotDisturb = before.quiet; keepAwake = before.awake; }
             before = null;
             Quickshell.execDetached(["hyprctl", "reload"]);
             if (names.length) Quickshell.execDetached(["pkill", "-CONT", "-u", Quickshell.env("USER"), "-x", names.join("|")]);
+        }
+    }
+
+    // ---- gamemode
+    property bool hasGamemode: false
+    Process {
+        running: true
+        command: ["sh", "-c", "command -v gamemoded"]
+        onExited: code => root.hasGamemode = code === 0
+    }
+    // Our own request: held while game mode is on, dropped when it goes off
+    Process {
+        id: hold
+        running: root.gameMode && root.hasGamemode
+        command: ["gamemoded", "-r"]
+    }
+    // Every 5 s: how many programs have asked gamemode, not counting ours
+    property bool autoOn: false         // game mode was turned on by a game, so turn it off after
+    property int quiet: 0               // readings in a row with no game
+    Timer {
+        interval: 5000; repeat: true
+        running: root.hasGamemode && Config.gameMode.auto
+        onTriggered: count.running = true
+    }
+    Process {
+        id: count
+        command: ["gdbus", "call", "--session", "--dest", "com.feralinteractive.GameMode", "--object-path", "/com/feralinteractive/GameMode",
+            "--method", "org.freedesktop.DBus.Properties.Get", "com.feralinteractive.GameMode", "ClientCount"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const n = parseInt((text.match(/\d+/) ?? ["0"])[0]);
+                const games = n - (hold.running ? 1 : 0);
+                if (games > 0 && !root.gameMode) { root.autoOn = true; root.gameMode = true; }
+                root.quiet = games > 0 ? 0 : root.quiet + 1;
+                if (root.autoOn && root.quiet >= 2) root.gameMode = false;   // 10 s with no game
+            }
         }
     }
 
