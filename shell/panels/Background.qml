@@ -118,7 +118,7 @@ PanelWindow {
 
         Label {
             text: Qt.formatDate(clock.date, "dddd").toUpperCase()
-            font { family: Theme.mono; pixelSize: 15; letterSpacing: 6 }
+            font { family: Theme.mono; pixelSize: 15; letterSpacing: 15 }
             color: Theme.accent
             leftPadding: 6
         }
