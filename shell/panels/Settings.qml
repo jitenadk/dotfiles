@@ -394,7 +394,7 @@ Item {
             }
             Title { text: "The ones you'll use most" }
             Repeater {
-                model: [["Launcher", "Super", "Space"], ["Clipboard", "Super", "V"], ["Find a window", "Super", "Tab"], ["Side panel", "Super", "B"],
+                model: [["Launcher", "Super", "Space"], ["Command palette", "Super Shift", "Space"], ["Clipboard", "Super", "V"], ["Find a window", "Super", "Tab"], ["Side panel", "Super", "B"],
                     ["Control center", "Super", "N"], ["Dashboard", "Super", "A"], ["Settings", "Super", "K"], ["Every key", "Super", "/"],
                     ["Louder / quieter", "Super", "] ["], ["Brighter / dimmer", "Super Shift", "] ["], ["Mute", "Super Shift", "M"], ["Wallpapers", "Super Shift", "W"],
                     ["Hide the bar", "Super Shift", "B"], ["Power menu", "Super", "Esc"]]

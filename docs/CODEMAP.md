@@ -57,7 +57,7 @@ Every panel grows out of an island. Which island and how big is set in one place
 
 | Panel | Opens with | File | Grows from |
 |---|---|---|---|
-| Launcher (apps, `>` commands, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) | `SUPER+Space` | `shell/panels/AppLauncher.qml` | middle island |
+| Launcher (apps, `/` command palette, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) | `SUPER+Space` | `shell/panels/AppLauncher.qml` | middle island |
 | Dashboard (calendar, weather, music, health) | `SUPER+A`, click the clock | `shell/panels/Dashboard.qml` | middle island |
 | Settings | `SUPER+K` | `shell/panels/Settings.qml` | middle island |
 | Key list | `SUPER+/` | `shell/panels/KeysPanel.qml` | middle island |
@@ -73,9 +73,10 @@ Every panel grows out of an island. Which island and how big is set in one place
 ### Inside the launcher (`shell/panels/AppLauncher.qml`)
 | What | Look for |
 |---|---|
-| The list of `>` commands | `const cmds = [` — one line per command: `name`, `hint`, `icon`, `run` |
+| The command palette (`/`) | `const cmds = [` — one line per command: `group` (its heading), `name`, `hint`, `icon`, `run` |
+| The headings between groups | `id: heading` in the `delegate` |
 | How apps are found and ranked | `function score` |
-| The symbol chips at the bottom | `model: [[">", "commands"], ...` |
+| The symbol chips at the bottom | `model: [["/", "commands"], ...` |
 | Its size | Settings > Panels, or `launcher.width` / `launcher.height` in `settings.json` |
 
 ### Inside the control center (`shell/panels/ControlCenter.qml`)
@@ -202,7 +203,7 @@ The first comment in each file says what it is; this list is those comments.
 
 | File | What it is |
 |---|---|
-| `AppLauncher.qml` | Type to find apps. ">" commands and themes ";" clipboard "=" calculator ":" emoji "#" open windows "?" web search |
+| `AppLauncher.qml` | Type to find apps. "/" the command palette ";" clipboard "=" calculator ":" emoji "#" open windows "?" web search |
 | `AudioMenu.qml` | Choose speakers and microphone, and set each app's volume |
 | `Background.qml` | The desktop: wallpaper and the home clock. How a new wallpaper comes in (grow, fade, slide) is the `reveal` animation and `component Paper` |
 | `BluetoothMenu.qml` | The control center's Bluetooth page: turn it on or off, pair, connect and forget devices. |

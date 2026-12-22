@@ -8,13 +8,13 @@ import qs.components
 import qs.config
 import qs.services
 
-// Type to find apps.  ">" commands and themes   ";" clipboard   "=" calculator   ":" emoji   "#" open windows   "?" web search
+// Type to find apps.  "/" the command palette   ";" clipboard   "=" calculator   ":" emoji   "#" open windows   "?" web search
 Item {
     id: root
     property var clips: []
     property string answer: ""
     readonly property string query: input.text
-    readonly property string mode: [">", ";", "=", ":", "#", "?"].includes(query[0]) ? query[0] : ""
+    readonly property string mode: ["/", ";", "=", ":", "#", "?"].includes(query[0]) ? query[0] : ""
     readonly property string term: (mode ? query.slice(1) : query).trim().toLowerCase()
 
     FolderListModel { id: themes; folder: Qt.resolvedUrl("../themes"); nameFilters: ["*.json"]; showDirs: false }
@@ -57,29 +57,58 @@ Item {
             name: c.replace(/^\d+\t/, ""), hint: "", icon: "content_paste",
             run: () => Quickshell.execDetached(["sh", "-c", 'printf "%s" "$1" | cliphist decode | wl-copy', "sh", c])
         }));
-        if (mode === ">") {
+        if (mode === "/") {
+            // The command palette, in groups (shown as headings, in this order).
+            // Add a line to add a command: group, name, hint, icon (fonts.google.com/icons), run.
+            // keep: true leaves the launcher open (for commands that open a panel or another mode).
+            const sc = Quickshell.shellPath("../hypr/scripts/");
+            const later = cmd => Quickshell.execDetached(["sh", "-c", "sleep 0.4; " + cmd]);
+            const go = text => () => { input.text = text; input.cursorPosition = text.length; };
             const cmds = [
-                { name: "Settings", hint: "Customize the shell", icon: "settings", run: () => Panels.toggle("settings"), keep: true },
-                { name: "Power menu", hint: "Lock, log out, shut down", icon: "power_settings_new", run: () => Panels.toggle("session"), keep: true },
-                { name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper" },
-                { name: "Wallpaper: pick", hint: "The picker, with every picture in " + Config.wallpaper.folder, icon: "photo_library", run: () => Panels.open("wallpapers"), keep: true },
-                { name: "Wallpaper: random", hint: "From " + Config.wallpaper.folder, icon: "shuffle", run: () => Wallpapers.random() },
-                { name: "Dashboard", hint: "Time, weather, calendar, music", icon: "dashboard", run: () => Panels.toggle("dashboard"), keep: true },
-                { name: "Record screen", hint: Toggles.recording ? "Stop recording" : "Start recording", icon: "screen_record", run: () => Toggles.toggleRecording() },
-                { name: "Side panel", hint: "Notifications, notes, focus timer, system", icon: "right_panel_open", run: () => Panels.open("sidebar"), keep: true },
-                { name: "Notes", hint: "Quick notes in the side panel", icon: "edit_note", run: () => Panels.open("sidebar", "notes"), keep: true },
-                { name: "Focus timer: start " + Config.timer.minutes + " minutes", hint: "Counts down, then notifies you", icon: "timer", run: () => Focus.start(Config.timer.minutes) },
-                { name: "Keys", hint: "Every keyboard shortcut", icon: "keyboard", run: () => Panels.open("keys"), keep: true },
-                { name: "Wallpaper: next", hint: "From " + Config.wallpaper.folder, icon: "skip_next", run: () => Wallpapers.next() },
-                { name: "Hide the bar", hint: "Super + Shift + B brings it back", icon: "vertical_align_top", run: () => Panels.barHidden = true },
-                { name: "Do not disturb", hint: Config.notifications.doNotDisturb ? "On: turn off" : "Off: turn on", icon: "notifications_off", run: () => Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb },
-                { name: "Lock", hint: "Lock the screen", icon: "lock", run: () => LockState.locked = true }
+                { group: "Panels", name: "Settings", hint: "Customize the shell", icon: "settings", run: () => Panels.open("settings"), keep: true },
+                { group: "Panels", name: "Control center", hint: "Wi-Fi, Bluetooth, sound, quick toggles", icon: "tune", run: () => Panels.open("control"), keep: true },
+                { group: "Panels", name: "Dashboard", hint: "Time, weather, calendar, music", icon: "dashboard", run: () => Panels.open("dashboard"), keep: true },
+                { group: "Panels", name: "Side panel", hint: "Notifications, notes, focus timer, system", icon: "right_panel_open", run: () => Panels.open("sidebar"), keep: true },
+                { group: "Panels", name: "Notes", hint: "Quick notes in the side panel", icon: "edit_note", run: () => Panels.open("sidebar", "notes"), keep: true },
+                { group: "Panels", name: "Keys", hint: "Every keyboard shortcut", icon: "keyboard", run: () => Panels.open("keys"), keep: true },
+                { group: "Panels", name: "Power menu", hint: "Lock, log out, shut down", icon: "power_settings_new", run: () => Panels.open("session"), keep: true },
+
+                { group: "Search", name: "Clipboard", hint: "Type ; — what you copied before", icon: "content_paste", run: go(";"), keep: true },
+                { group: "Search", name: "Emoji", hint: "Type : — find one and type it", icon: "mood", run: go(":"), keep: true },
+                { group: "Search", name: "Calculator", hint: "Type = — like =12*7 or =5 km to mi", icon: "calculate", run: go("="), keep: true },
+                { group: "Search", name: "Open windows", hint: "Type # — go to one", icon: "select_window", run: go("#"), keep: true },
+                { group: "Search", name: "The web", hint: "Type ? — search in your browser", icon: "travel_explore", run: go("?"), keep: true },
+                { group: "Search", name: "Apps", hint: "Clear the box — every app", icon: "apps", run: go(""), keep: true },
+
+                { group: "Wallpaper", name: "Wallpaper: pick", hint: "The picker, with every picture in " + Config.wallpaper.folder, icon: "photo_library", run: () => Panels.open("wallpapers"), keep: true },
+                { group: "Wallpaper", name: "Wallpaper: next", hint: "From " + Config.wallpaper.folder, icon: "skip_next", run: () => Wallpapers.next() },
+                { group: "Wallpaper", name: "Wallpaper: random", hint: "From " + Config.wallpaper.folder, icon: "shuffle", run: () => Wallpapers.random() },
+
+                { group: "Tools", name: "Screenshot an area", hint: "Saved to ~/Pictures/Screenshots and copied", icon: "screenshot_region", run: () => later('exec "' + sc + 'screenshot.sh" area') },
+                { group: "Tools", name: "Screenshot the screen", hint: "Saved to ~/Pictures/Screenshots and copied", icon: "screenshot_monitor", run: () => later('exec "' + sc + 'screenshot.sh"') },
+                { group: "Tools", name: Toggles.recording ? "Stop recording" : "Record the screen", hint: "Saved to ~/Videos/Recordings", icon: Toggles.recording ? "stop_circle" : "screen_record", run: () => Toggles.toggleRecording() },
+                { group: "Tools", name: "Pick a colour", hint: "Its code is copied", icon: "colorize", run: () => later("hyprpicker -a") },
+                { group: "Tools", name: Focus.running ? "Focus timer: pause" : "Focus timer: start " + Config.timer.minutes + " minutes", hint: "Counts down, then notifies you", icon: "timer", run: () => Focus.running ? Focus.toggle() : Focus.start(Config.timer.minutes) },
+
+                { group: "Switches", name: "Do not disturb", hint: Config.notifications.doNotDisturb ? "On — turn off" : "Off — turn on", icon: "notifications_off", run: () => Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb, keep: true },
+                { group: "Switches", name: "Night light", hint: Config.nightLight.enabled ? "On — turn off" : "Off — turn on", icon: "nightlight", run: () => Config.nightLight.enabled = !Config.nightLight.enabled, keep: true },
+                { group: "Switches", name: "Keep awake", hint: Toggles.keepAwake ? "On — turn off" : "Off — the screen won't lock or sleep", icon: "coffee", run: () => Toggles.keepAwake = !Toggles.keepAwake, keep: true },
+                { group: "Switches", name: "Game mode", hint: Toggles.gameMode ? "On — turn off" : "Off — no animations, blur or gaps", icon: "sports_esports", run: () => Toggles.gameMode = !Toggles.gameMode, keep: true },
+                { group: "Switches", name: "Power profile: " + Toggles.profileName, hint: "Switch to the next one", icon: Toggles.profileIcon, run: () => Toggles.nextProfile(), keep: true },
+                { group: "Switches", name: "Hide the bar", hint: "Super + Shift + B brings it back", icon: "vertical_align_top", run: () => Panels.barHidden = true },
+
+                { group: "Themes", name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper", keep: true },
+
+                { group: "Session", name: "Lock", hint: "Lock the screen", icon: "lock", run: () => LockState.locked = true },
+                { group: "Session", name: "Restart the shell", hint: "Reloads everything", icon: "restart_alt", run: () => Quickshell.reload(false) }
             ];
             for (let i = 0; i < themes.count; i++) {
                 const t = themes.get(i, "fileBaseName");
-                cmds.push({ name: "Theme: " + t, hint: "", icon: "palette", run: () => Config.appearance.theme = t });
+                cmds.splice(cmds.findIndex(c => c.group === "Session"), 0,
+                    { group: "Themes", name: "Theme: " + t, hint: Config.appearance.theme === t ? "In use" : "", icon: "palette", run: () => Config.appearance.theme = t, keep: true });
             }
-            return cmds.filter(c => c.name.toLowerCase().includes(term));
+            // Search the name, the hint and the group ("wallpaper", "tools"...)
+            return cmds.filter(c => (c.name + " " + c.group + " " + c.hint).toLowerCase().includes(term));
         }
         return DesktopEntries.applications.values.filter(a => !a.noDisplay)
             .map(a => ({ s: term ? score(a.name, a.genericName + " " + a.keywords.join(" ")) : 1, a }))
@@ -100,7 +129,7 @@ Item {
         r.run();
     }
 
-    readonly property var modeNames: ({ "": "Apps", ">": "Commands", ";": "Clipboard", "=": "Calculator", ":": "Emoji", "#": "Windows", "?": "Web" })
+    readonly property var modeNames: ({ "": "Apps", "/": "Commands", ";": "Clipboard", "=": "Calculator", ":": "Emoji", "#": "Windows", "?": "Web" })
 
     // Search, at the top where the island was
     Item {
@@ -118,7 +147,7 @@ Item {
         Label {
             anchors.fill: input
             visible: !input.text
-            text: "Search apps, or type a symbol below"
+            text: "Search apps, or / for every command"
             color: Theme.subtext
             font.pixelSize: Theme.fs + 5
         }
@@ -152,21 +181,40 @@ Item {
         spacing: 2
         model: root.results
         boundsBehavior: Flickable.StopAtBounds
-        highlightMoveDuration: Theme.dur(160)
-        highlightMoveVelocity: -1
-        highlightResizeDuration: 0
-        highlight: Shaped {
-            radius: Theme.radius - 2
-            color: Qt.alpha(Theme.accent, 0.14)
-            Rectangle { x: 6; anchors.verticalCenter: parent.verticalCenter; width: 3; height: parent.height * 0.45; radius: 2; color: Theme.accent }
-        }
+        // Commands come in groups: a heading above the first of each
         delegate: Item {
             id: entry
             required property var modelData
             required property int index
             readonly property bool current: ListView.isCurrentItem
+            readonly property string group: modelData.group ?? ""
+            readonly property bool heads: group !== "" && (index === 0 || root.results[index - 1]?.group !== group)
             width: ListView.view.width
+            height: row.height + (heads ? heading.height : 0)
+            Label {
+                id: heading
+                visible: entry.heads
+                height: 30
+                leftPadding: 20
+                topPadding: entry.index === 0 ? 0 : 8
+                verticalAlignment: Text.AlignBottom
+                bottomPadding: 4
+                text: entry.group
+                color: Theme.accent
+                font { pixelSize: Theme.fs - 2; weight: Font.DemiBold; letterSpacing: 1.2; capitalization: Font.AllUppercase }
+            }
+            Item {
+            id: row
+            anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
             height: 54
+            Shaped {
+                anchors.fill: parent
+                radius: Theme.radius - 2
+                color: Qt.alpha(Theme.accent, 0.14)
+                opacity: entry.current ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: Theme.dur(140) } }
+                Rectangle { x: 6; anchors.verticalCenter: parent.verticalCenter; width: 3; height: parent.height * 0.45; radius: 2; color: Theme.accent }
+            }
             Item {
                 id: art
                 x: 20; width: 34; height: 34
@@ -192,6 +240,7 @@ Item {
                 Behavior on opacity { NumberAnimation { duration: Theme.dur(150) } }
             }
             MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onPositionChanged: list.currentIndex = entry.index; onClicked: root.activate(entry.index) }
+            }
         }
         Label { anchors.centerIn: parent; visible: list.count === 0; text: root.mode === "=" ? "Type a calculation" : root.mode === ":" && !root.term ? "Type to search emoji" : root.mode === "?" ? "Type what to search for" : "Nothing found"; color: Theme.subtext }
     }
@@ -203,7 +252,7 @@ Item {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 14 }
         spacing: 6
         Repeater {
-            model: [[">", "commands"], [";", "clipboard"], ["=", "math"], [":", "emoji"], ["#", "windows"], ["?", "web"]]
+            model: [["/", "commands"], [";", "clipboard"], ["=", "math"], [":", "emoji"], ["#", "windows"], ["?", "web"]]
             Shaped {
                 required property var modelData
                 readonly property bool on: root.mode === modelData[0]

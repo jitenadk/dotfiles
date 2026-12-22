@@ -98,7 +98,7 @@ A symbol at the start switches what it searches:
 | Type | Searches | Its own key |
 |---|---|---|
 | (nothing) | apps, by name, description and keywords | `SUPER+Space` |
-| `>` | commands: settings, power menu, themes, wallpaper, recording, notes, focus timer, keys, hide the bar, do not disturb, lock | |
+| `/` | the command palette: every command, under headings (below) | `SUPER+SHIFT+Space` |
 | `;` | clipboard history; Enter copies it again | `SUPER+V` |
 | `=` | calculator, like `=12*7` or `=5 km to mi`; Enter copies the answer | |
 | `:` | emoji; Enter types it where you were, and copies it | `SUPER+.` |
@@ -106,7 +106,24 @@ A symbol at the start switches what it searches:
 | `?` | the web (DuckDuckGo) in your browser | |
 
 While it's open, another mode's key switches to it, and the same key again closes it.
-Add your own `>` command in `shell/panels/AppLauncher.qml` (`const cmds = [`).
+
+### The command palette (`/`)
+Every command, in groups. Typing after the `/` searches the names, the hints and the group
+names, so `/wall` shows the Wallpaper group and `/tools` the Tools group.
+
+| Group | Commands |
+|---|---|
+| Panels | Settings, Control center, Dashboard, Side panel, Notes, Keys, Power menu |
+| Search | the launcher's other modes: Clipboard, Emoji, Calculator, Open windows, The web, Apps. Enter switches to it |
+| Wallpaper | pick (the picker), next, random |
+| Tools | screenshot an area or the screen, record the screen, pick a colour, the focus timer |
+| Switches | Do not disturb, Night light, Keep awake, Game mode, Power profile, Hide the bar |
+| Themes | wallpaper, and every file in `shell/themes/` |
+| Session | Lock, Restart the shell |
+
+Switches and themes keep the palette open, so you can see the change and try another.
+Add your own command in `shell/panels/AppLauncher.qml` (`const cmds = [`):
+[GUIDE.md](GUIDE.md#add-a-command-to-the-launcher)
 
 ## Control center (`SUPER+N`)
 Opens from the last island:
@@ -167,11 +184,11 @@ the one you have now.
 | Close | `Esc`, or click outside |
 
 Without the picker: `SUPER+ALT+W` is the next wallpaper, `CTRL+SUPER+SHIFT+W` a random one,
-scrolling on the Wallpaper widget steps through them, and `>` in the launcher has "Wallpaper:
+scrolling on the Wallpaper widget steps through them, and `/` in the launcher has "Wallpaper:
 pick", "next" and "random". With the **wallpaper** theme, the colours follow the new picture.
 
 ## Themes
-Settings > Look, or `>` in the launcher. **wallpaper** makes the colours from the current
+Settings > Look, or `/` in the launcher. **wallpaper** makes the colours from the current
 wallpaper (with matugen), again each time the wallpaper changes; the others are files in
 `shell/themes/`. Copy one to make your own. A new theme blends over in under a second.
 
@@ -239,6 +256,6 @@ The shell answers commands, for scripts or your own keys:
 Hyprland keys can also call the shell directly, which is faster:
 `hl.dsp.global("myshell:<name>")`, written `shell("<name>")` in `hypr/shellbinds.lua`.
 The names are in `shell/services/Shortcuts.qml`: launcher, clipboard, emoji, windows, dashboard,
-control, sidebar, keys, settings, session, bar, quiet, wallpapers, wallpaperNext, wallpaperRandom, focusTimer,
+commands, control, sidebar, keys, settings, session, bar, quiet, wallpapers, wallpaperNext, wallpaperRandom, focusTimer,
 clearNotifications, volumeUp, volumeDown, brightnessUp, brightnessDown, mediaToggle, mediaNext,
 mediaPrevious, mediaStop.

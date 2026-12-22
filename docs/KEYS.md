@@ -12,6 +12,7 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | Keys | Does |
 |---|---|
 | `SUPER + Space` | Launcher: apps, commands, calculator |
+| `SUPER + SHIFT + Space` | Command palette: every command, in groups |
 | `SUPER + V` | Clipboard history |
 | `SUPER + Tab` | Find an open window |
 | `SUPER + N` | Control center: Wi-Fi, sound, toggles |
@@ -42,6 +43,7 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | Keys | Does |
 |---|---|
 | `SUPER + Space` | Launcher: apps, commands, calculator |
+| `SUPER + SHIFT + Space` | Command palette: every command, in groups |
 | `SUPER + V` | Clipboard history |
 | `SUPER + .` | Emoji |
 | `SUPER + Tab` | Find an open window |

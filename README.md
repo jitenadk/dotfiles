@@ -32,7 +32,8 @@ The desktop has a large clock with the date, weather and what's playing.
 | Keys | Does |
 |---|---|
 | `SUPER + /` | **every key, with search** |
-| `SUPER + Space` | launcher (`>` commands, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) |
+| `SUPER + Space` | launcher (`/` command palette, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) |
+| `SUPER + SHIFT + Space` | command palette: every command, in groups |
 | `SUPER + V` / `SUPER + Tab` | clipboard / find an open window |
 | `SUPER + N` / `SUPER + B` / `SUPER + A` / `SUPER + K` | control center / side panel / dashboard / settings |
 | `SUPER + ]` / `SUPER + [` / `SUPER + SHIFT + M` | louder / quieter / mute (the media keys work too) |

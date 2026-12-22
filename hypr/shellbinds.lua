@@ -12,6 +12,7 @@ local function shell(name) return hl.dsp.global("myshell:" .. name) end
 
 section("Panels")
 bind("SUPER + Space", shell("launcher"), "*Launcher: apps, commands, calculator")
+bind("SUPER + SHIFT + Space", shell("commands"), "*Command palette: every command, in groups")
 bind("SUPER + V", shell("clipboard"), "*Clipboard history")
 bind("SUPER + Period", shell("emoji"), "Emoji")
 bind("SUPER + Tab", shell("windows"), "*Find an open window")

@@ -11,6 +11,7 @@ Scope {
     component Key: GlobalShortcut { appid: "myshell" }
 
     Key { name: "launcher"; onPressed: Panels.toggle("launcher") }
+    Key { name: "commands"; onPressed: Panels.toggle("launcher", "/") }
     Key { name: "clipboard"; onPressed: Panels.toggle("launcher", ";") }
     Key { name: "emoji"; onPressed: Panels.toggle("launcher", ":") }
     Key { name: "windows"; onPressed: Panels.toggle("launcher", "#") }

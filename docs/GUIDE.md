@@ -133,9 +133,11 @@ widget. Other objects use `HoverTip { card: GreetingCard {} }` inside them.
 ### Add a command to the launcher
 In `shell/panels/AppLauncher.qml`, inside `const cmds = [`, add a line:
 ```js
-{ name: "Open my notes", hint: "In the side panel", icon: "edit_note", run: () => Panels.open("sidebar", "notes"), keep: true },
+{ group: "Tools", name: "Open my notes", hint: "In the side panel", icon: "edit_note", run: () => Panels.open("sidebar", "notes"), keep: true },
 ```
-`keep: true` means the launcher stays open while the command opens a panel. Type `>` to see it.
+`group` is the heading it goes under: put the line next to the others of its group (a new
+name makes a new heading, where its first line is). `keep: true` means the launcher stays open
+while the command opens a panel. Type `/` (or press `SUPER+SHIFT+Space`) to see it.
 
 ### Add a toggle to the control center
 In `shell/panels/ControlCenter.qml`, next to the other `Toggle { }` lines:
