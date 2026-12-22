@@ -102,9 +102,11 @@ Item {
                 { group: "Session", name: "Lock", hint: "Lock the screen", icon: "lock", run: () => LockState.locked = true },
                 { group: "Session", name: "Restart the shell", hint: "Reloads everything", icon: "restart_alt", run: () => Quickshell.reload(false) }
             ];
+            // One "Theme: <name>" per file in shell/themes/, before Session (or at the end).
+            // Delete these five lines to leave them out.
             for (let i = 0; i < themes.count; i++) {
-                const t = themes.get(i, "fileBaseName");
-                cmds.splice(cmds.findIndex(c => c.group === "Session"), 0,
+                const t = themes.get(i, "fileBaseName"), at = cmds.findIndex(c => c.group === "Session");
+                cmds.splice(at < 0 ? cmds.length : at, 0,
                     { group: "Themes", name: "Theme: " + t, hint: Config.appearance.theme === t ? "In use" : "", icon: "palette", run: () => Config.appearance.theme = t, keep: true });
             }
             // Search the name, the hint and the group ("wallpaper", "tools"...)
