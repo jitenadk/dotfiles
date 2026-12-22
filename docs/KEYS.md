@@ -15,7 +15,8 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + SHIFT + Space` | Command palette: every command, in groups |
 | `SUPER + V` | Clipboard history |
 | `SUPER + Tab` | Find an open window |
-| `SUPER + N` | Control center: Wi-Fi, sound, toggles |
+| `SUPER + N` | Notifications |
+| `SUPER + A` | Control center: Wi-Fi, sound, toggles |
 | `SUPER + B` | Side panel: notifications, notes, timer |
 | `SUPER + /` | Every key, with search |
 | `SUPER + K` | Settings |
@@ -47,8 +48,9 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + V` | Clipboard history |
 | `SUPER + .` | Emoji |
 | `SUPER + Tab` | Find an open window |
-| `SUPER + A` | Dashboard: calendar, weather, music |
-| `SUPER + N` | Control center: Wi-Fi, sound, toggles |
+| `SUPER + SHIFT + A` | Dashboard: calendar, weather, music |
+| `SUPER + N` | Notifications |
+| `SUPER + A` | Control center: Wi-Fi, sound, toggles |
 | `SUPER + B` | Side panel: notifications, notes, timer |
 | `SUPER + /` | Every key, with search |
 | `SUPER + K` | Settings |

@@ -24,7 +24,7 @@ In VS Code or Codium, `Ctrl+Shift+F` does the same search, and `Ctrl+P` opens a 
  └─────────────────────────┘        └───────────────┘         └──────────────────────────────┘
    Launcher Workspaces ActiveWindow    Clock  Media             Tray SysMon Status Sidebar Session
                                         │                                 │
-                     SUPER+Space: launcher, dashboard,          SUPER+N: control center,
+                     SUPER+Space: launcher, dashboard,          SUPER+A: control center,
                      settings and keys grow out of it           power menu grow out of it
 
    MONDAY
@@ -58,14 +58,14 @@ Every panel grows out of an island. Which island and how big is set in one place
 | Panel | Opens with | File | Grows from |
 |---|---|---|---|
 | Launcher (apps, `/` command palette, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) | `SUPER+Space` | `shell/panels/AppLauncher.qml` | middle island |
-| Dashboard (calendar, weather, music, health) | `SUPER+A`, click the clock | `shell/panels/Dashboard.qml` | middle island |
+| Dashboard (calendar, weather, music, health) | `SUPER+SHIFT+A`, click the clock | `shell/panels/Dashboard.qml` | middle island |
 | Settings | `SUPER+K` | `shell/panels/Settings.qml` | middle island |
 | Key list | `SUPER+/` | `shell/panels/KeysPanel.qml` | middle island |
 | Wallpaper picker | `SUPER+SHIFT+W`, click the Wallpaper widget | `shell/panels/WallpaperPicker.qml` (the list of pictures: `shell/services/Wallpapers.qml`) | middle island |
-| Control center | `SUPER+N`, click the status icons | `shell/panels/ControlCenter.qml` | end island |
+| Control center | `SUPER+A`, click the status icons | `shell/panels/ControlCenter.qml` | end island |
 | ... its Wi-Fi, Bluetooth and sound pages | the arrows in the control center | `shell/panels/WifiMenu.qml`, `BluetoothMenu.qml`, `AudioMenu.qml` | |
 | Power menu | `SUPER+Esc`, the power button | `shell/panels/SessionMenu.qml` | end island |
-| Side panel (inbox, notes, focus timer, system) | `SUPER+B` | `shell/panels/SidePanel.qml` | the screen's side |
+| Side panel (inbox, notes, focus timer, system) | `SUPER+B`; `SUPER+N` opens it on the inbox | `shell/panels/SidePanel.qml` | the screen's side |
 | Notification popups | an app sends one | `shell/panels/NotificationPopups.qml`, one card is `NotificationCard.qml` | the corner in Settings > Panels |
 | Lock screen | `SUPER+L` | `shell/panels/LockSurface.qml` (looks), `Lock.qml` (password) | the whole screen |
 | Desktop: wallpaper and home clock | always | `shell/panels/Background.qml` | behind everything |
@@ -170,7 +170,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Network.qml` | Wi-Fi or wired. Click for the network list. |
 | `NightLight.qml` | Warm screen at night. Scroll to change how warm. |
 | `Notifications.qml` | A bell with the number of notifications. Right click toggles do not disturb. |
-| `PowerProfile.qml` | Power saver, balanced or performance. Click for the next. |
+| `PowerProfile.qml` | Power saver, balanced or performance. Click for the next (that turns auto off), right click to go back to auto. |
 | `Recording.qml` | Shows while recording. Click to stop. |
 | `Screenshot.qml` | Click: screenshot of an area. Right click: the whole screen. |
 | `Separator.qml` | A short line between widgets |
@@ -207,7 +207,7 @@ The first comment in each file says what it is; this list is those comments.
 | `AudioMenu.qml` | Choose speakers and microphone, and set each app's volume |
 | `Background.qml` | The desktop: wallpaper and the home clock. How a new wallpaper comes in (grow, fade, slide) is the `reveal` animation and `component Paper` |
 | `BluetoothMenu.qml` | The control center's Bluetooth page: turn it on or off, pair, connect and forget devices. |
-| `ControlCenter.qml` | The control center (SUPER+N, or click the status icons): toggles, sliders, quick actions, music and notifications. It also shows the Wi-Fi, Bluetooth and sound pages (Panels.query picks one). |
+| `ControlCenter.qml` | The control center (SUPER+A, or click the status icons): toggles, sliders, quick actions, music and notifications. It also shows the Wi-Fi, Bluetooth and sound pages (Panels.query picks one). |
 | `Dashboard.qml` | Drops from the top: time and weather, calendar, music, and the computer's health |
 | `HoverCard.qml` | One glass card that follows the mouse along the bar: it glides from widget to widget instead of popping up a new tip each time. |
 | `KeysPanel.qml` | Every key Hyprland has, with what it does, under headings. Read live, so it is always right. The text comes from hypr/keybinds.lua and hypr/shellbinds.lua as "Heading · text"; a ★ (a * in the Lua file) also lists the key under "Most used" at the top. Type to search. |
@@ -263,9 +263,10 @@ The first comment in each file says what it is; this list is those comments.
 | `Osd.qml` | Volume or brightness just changed: the middle island shows it for a moment. While the pointer is on it, it stays, and you can scroll or click to change it. Turn it off in Settings > System (controls.osd). |
 | `Panels.qml` | Which panel is open, and on which screen. Only one is open at a time. |
 | `Player.qml` | The music or video app playing now (any app that supports MPRIS), with its title and artist. |
+| `Power.qml` | Power profiles (saver, balanced, performance), through power-profiles-daemon. Auto (Config.power.auto) picks one by itself: on battery, or the battery low, saver; plugged in, balanced; game mode, or busy while plugged in, performance. |
 | `Shortcuts.qml` | What Hyprland keybinds can trigger: hl.dsp.global("myshell:<name>"). The keys themselves are in hypr/shellbinds.lua (and hypr/keybinds.lua for the rest). |
 | `SysInfo.qml` | CPU, memory, disk, temperature, network speed, uptime and the busiest programs. Reads /proc only while something on screen shows it (users > 0). |
-| `Toggles.qml` | Quick settings that aren't saved: keep awake, game mode, power profile, recording. And the night light: hyprsunset, eased over hyprctl |
+| `Toggles.qml` | Quick settings that aren't saved: keep awake, game mode, recording. And the night light: hyprsunset, eased over hyprctl |
 | `Wallpapers.qml` | The pictures in the wallpaper folder, and stepping through them |
 | `Weather.qml` | Weather from Open-Meteo (free, no account). Only the city name you set is sent. |
 

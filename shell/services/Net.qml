@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Networking
 import Quickshell.Bluetooth
+import Quickshell.Io
 
 // Wi-Fi, wired and Bluetooth state, plus the lists the menus show
 Singleton {
@@ -41,7 +42,29 @@ Singleton {
         .sort((a, b) => b.connected - a.connected || b.paired - a.paired || a.name.localeCompare(b.name))
     property int searchUsers: 0   // looks for new devices only while a menu is open
     Binding { target: root.adapter; property: "discovering"; value: root.bluetooth && root.searchUsers > 0; when: root.adapter !== null }
-    function toggleBluetooth() { if (adapter) adapter.enabled = !adapter.enabled; }
+    // Turning it on: if the radio is switched off (rfkill "soft blocked", which is how a laptop's
+    // airplane key or a past "off" leaves it), unblock it first, then power the adapter on.
+    readonly property bool btBlocked: !adapter || adapter.state === BluetoothAdapterState.Blocked
+    function toggleBluetooth() {
+        if (bluetooth) { adapter.enabled = false; return; }
+        if (btBlocked) { unblock.running = true; return; }
+        adapter.enabled = true;
+    }
+    Process {
+        id: unblock
+        command: ["rfkill", "unblock", "bluetooth"]
+        onExited: { powerOn.tries = 0; powerOn.start(); }
+    }
+    // The adapter needs a moment after rfkill before it can be powered on
+    Timer {
+        id: powerOn
+        property int tries: 0
+        interval: 250; repeat: true
+        onTriggered: {
+            if (root.adapter && !root.btBlocked) { root.adapter.enabled = true; stop(); }
+            else if (++tries > 20) { stop(); console.warn("Bluetooth: still blocked after rfkill unblock"); }
+        }
+    }
     function deviceIcon(icon: string): string {
         if (icon.startsWith("audio")) return "headphones";
         if (icon.includes("phone")) return "smartphone";

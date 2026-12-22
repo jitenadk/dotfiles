@@ -2,10 +2,9 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Services.UPower
 import qs.config
 
-// Quick settings that aren't saved: keep awake, game mode, power profile, recording.
+// Quick settings that aren't saved: keep awake, game mode, recording.
 // And the night light (its settings are saved, in Config.nightLight)
 Singleton {
     id: root
@@ -13,17 +12,30 @@ Singleton {
     property bool gameMode: false
     property bool recording: false
 
-    onGameModeChanged: Quickshell.execDetached(gameMode
-        ? ["hyprctl", "eval", "hl.config({ animations = { enabled = false }, decoration = { blur = { enabled = false }, shadow = { enabled = false } }, general = { gaps_in = 0, gaps_out = 0 } })"]
-        : ["hyprctl", "reload"])
-
-    readonly property var profiles: [PowerProfile.PowerSaver, PowerProfile.Balanced]
-        .concat(PowerProfiles.hasPerformanceProfile ? [PowerProfile.Performance] : [])
-    readonly property string profileName: ["Saver", "Balanced", "Performance"][PowerProfiles.profile] ?? "Balanced"
-    readonly property string profileIcon: ["energy_savings_leaf", "balance", "bolt"][PowerProfiles.profile] ?? "balance"
-    function nextProfile() {
-        const i = profiles.indexOf(PowerProfiles.profile);
-        PowerProfiles.profile = profiles[(i + 1) % profiles.length];
+    // Game mode: everything for the game. Off puts it all back.
+    //  - Hyprland: no animations, blur, shadows, rounding or gaps; full-screen games skip the
+    //    compositor (direct scanout). Off reloads Hyprland's config.
+    //  - The shell: no animations, no system polling, do not disturb (gameMode.quiet), keep awake.
+    //  - Power: the performance profile (gameMode.performance, with power.auto on).
+    //  - Programs in gameMode.pause are stopped, and carry on after.
+    property var before: null           // what to put back
+    onGameModeChanged: {
+        Config.gaming = gameMode;
+        const names = [...Config.gameMode.pause];
+        if (gameMode) {
+            before = { quiet: Config.notifications.doNotDisturb, awake: keepAwake };
+            if (Config.gameMode.quiet) Config.notifications.doNotDisturb = true;
+            keepAwake = true;
+            Quickshell.execDetached(["hyprctl", "eval", "hl.config({ animations = { enabled = false }, "
+                + "decoration = { blur = { enabled = false }, shadow = { enabled = false }, rounding = 0, dim_inactive = false }, "
+                + "general = { gaps_in = 0, gaps_out = 0 }, render = { direct_scanout = 1 } })"]);
+            if (names.length) Quickshell.execDetached(["pkill", "-STOP", "-u", Quickshell.env("USER"), "-x", names.join("|")]);
+        } else {
+            if (before) { Config.notifications.doNotDisturb = before.quiet; keepAwake = before.awake; }
+            before = null;
+            Quickshell.execDetached(["hyprctl", "reload"]);
+            if (names.length) Quickshell.execDetached(["pkill", "-CONT", "-u", Quickshell.env("USER"), "-x", names.join("|")]);
+        }
     }
 
     // Night light. One hyprsunset runs for the whole session, and the shell tells it the

@@ -40,7 +40,7 @@ Pointing at any of them shows a hover card with more (see below).
 | Network | Wi-Fi or wired | network list | | |
 | NightLight | a moon | on / off (eases in and out) | | warmth, smoothly |
 | Notifications | a bell with the count | side panel | do not disturb | |
-| PowerProfile | saver, balanced or performance | next profile | | |
+| PowerProfile | saver, balanced or performance | next profile (auto off) | back to auto | |
 | Recording | shows while recording | stop | | |
 | Screenshot | a camera | screenshot an area | the whole screen | |
 | Separator | a short line | | | |
@@ -123,17 +123,51 @@ modes, tools, switches) are in the file, turned off with `//` in front: delete t
 Add your own command in `shell/panels/AppLauncher.qml` (`const cmds = [`):
 [GUIDE.md](GUIDE.md#add-a-command-to-the-launcher)
 
-## Control center (`SUPER+N`)
+## Control center (`SUPER+A`)
 Opens from the last island:
 - **Toggles**: Wi-Fi and Bluetooth (the arrow opens their lists), microphone, quiet (do not
-  disturb), night light, keep awake, power profile, game mode.
-- **Sliders**: volume, brightness, microphone, night-light warmth.
+  disturb), night light, keep awake, game mode, hide the bar.
+- **Power**: Auto, Saver, Balanced, Performance, and why it is on the one it is ([below](#power-profiles)).
+- **Sliders**: volume, brightness. The microphone level shows while the microphone is on, and
+  the night-light warmth while the night light is on.
 - **Quick actions**: screenshot an area, record, pick a colour, the wallpaper picker, side panel, key list, lock.
 - **Music**, and the latest **notifications** with Clear.
 - **Pages**: Wi-Fi (join a network, with a password box), Bluetooth (pair, connect, forget),
   sound (speakers, microphone, each app's volume).
 
-## Dashboard (`SUPER+A`, or click the clock)
+Bluetooth: if the radio is switched off at the hardware level (rfkill "soft blocked", which an
+airplane key leaves behind), turning it on unblocks it first.
+
+## Notifications (`SUPER+N`)
+Opens the side panel on its inbox: every notification, grouped by app.
+
+## Power profiles
+The control center's power row, the PowerProfile widget, or Settings > System.
+
+| Profile | When auto picks it |
+|---|---|
+| **Saver** | on battery, and always when the battery is at or below 20% (`power.lowAt`) |
+| **Balanced** | plugged in |
+| **Performance** | game mode is on (unless the battery is low), or plugged in and the CPU has been above 75% (`power.busyAt`) for 20 s (`power.busyFor`). It goes back after a calm minute |
+
+Picking a profile by hand turns auto off; **Auto** turns it on again. The profiles come from
+power-profiles-daemon: check with `powerprofilesctl`, or `qs -p ~/dotfiles/shell ipc call power get`.
+
+## Game mode
+The control center, or `qs -p ~/dotfiles/shell ipc call toggle gameMode`. While it's on:
+- **Hyprland**: no animations, blur, shadows, rounding or gaps, and full-screen games go
+  straight to the screen (direct scanout).
+- **The shell**: no animations, no system polling (the SysMon numbers stop), do not disturb, and the
+  screen won't lock or sleep.
+- **Power**: performance (Settings > System can turn that part off).
+- **Programs you list** (Settings > System > Game mode, `gameMode.pause`) are paused and carry on
+  after. Out of the box that's only file indexers. Add others yourself, like `codium`; the shell
+  never pauses your apps on its own, since you may want Discord or music while you play.
+
+Turning it off puts everything back. For more speed in the game itself, `gamemode` (Feral)
+can raise its priority: `pacman -S gamemode`, then start games with `gamemoderun`.
+
+## Dashboard (`SUPER+SHIFT+A`, or click the clock)
 Time and weather, the month's calendar (arrows change the month), music, and the computer's health.
 
 ## Side panel (`SUPER+B`)
@@ -244,6 +278,8 @@ The shell answers commands, for scripts or your own keys:
 | `volume` | `up`, `down`, `set <percent>`, `mute`, `mic` |
 | `brightness` | `up`, `down`, `set <percent>` |
 | `toggle` | `nightLight`, `keepAwake`, `gameMode`, `quiet` |
+| `bluetooth` | `toggle`, `isOn` |
+| `power` | `auto`, `set saver|balanced|performance`, `get` |
 | `nightLight` | `toggle`, `warmth <kelvin>` (also turns it on) |
 | `wallpaper` | `pick` (the picker), `next`, `previous`, `random`, `set <path>`, `get` |
 | `theme` | `set <name>` |
@@ -253,7 +289,7 @@ The shell answers commands, for scripts or your own keys:
 
 Hyprland keys can also call the shell directly, which is faster:
 `hl.dsp.global("myshell:<name>")`, written `shell("<name>")` in `hypr/shellbinds.lua`.
-The names are in `shell/services/Shortcuts.qml`: launcher, clipboard, emoji, windows, dashboard,
+The names are in `shell/services/Shortcuts.qml`: launcher, notifications, clipboard, emoji, windows, dashboard,
 commands, control, sidebar, keys, settings, session, bar, quiet, wallpapers, wallpaperNext, wallpaperRandom, focusTimer,
 clearNotifications, volumeUp, volumeDown, brightnessUp, brightnessDown, mediaToggle, mediaNext,
 mediaPrevious, mediaStop.

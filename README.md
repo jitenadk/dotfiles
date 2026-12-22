@@ -35,7 +35,8 @@ The desktop has a large clock with the date, weather and what's playing.
 | `SUPER + Space` | launcher (`/` command palette, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) |
 | `SUPER + SHIFT + Space` | command palette: every command, in groups |
 | `SUPER + V` / `SUPER + Tab` | clipboard / find an open window |
-| `SUPER + N` / `SUPER + B` / `SUPER + A` / `SUPER + K` | control center / side panel / dashboard / settings |
+| `SUPER + A` / `SUPER + N` / `SUPER + B` / `SUPER + K` | control center / notifications / side panel / settings |
+| `SUPER + SHIFT + A` | dashboard (or click the clock) |
 | `SUPER + ]` / `SUPER + [` / `SUPER + SHIFT + M` | louder / quieter / mute (the media keys work too) |
 | `SUPER + SHIFT + ]` / `SUPER + SHIFT + [` | brighter / dimmer |
 | `SUPER + SHIFT + W` | wallpaper picker (`←` `→`, `Enter`, or type a name) |

@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.config
 
 // CPU, memory, disk, temperature, network speed, uptime and the busiest programs.
 // Reads /proc only while something on screen shows it (users > 0).
@@ -31,7 +32,7 @@ Singleton {
     property string kernel: ""
     property string host: ""
     Timer {
-        interval: 3000; repeat: true; triggeredOnStart: true; running: root.users > 0
+        interval: 3000; repeat: true; triggeredOnStart: true; running: root.users > 0 && !Config.gaming
         onTriggered: {
             stat.reload(); mem.reload(); up.reload(); net.reload(); if (heat.path) heat.reload(); df.running = true;
             if (root.topUsers > 0) ps.running = true;

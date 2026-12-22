@@ -20,6 +20,7 @@ ShellRoot {
     Lock {}
     Shortcuts {}
     Idle {}
-    // Start these now, so warnings and recording state work before any panel opens
-    readonly property var services: [Battery, Toggles]
+    // Start these now, so battery warnings, recording state and the automatic power
+    // profile work before any panel opens
+    readonly property var services: [Battery, Toggles, Power]
 }

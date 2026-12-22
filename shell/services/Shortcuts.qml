@@ -17,6 +17,7 @@ Scope {
     Key { name: "windows"; onPressed: Panels.toggle("launcher", "#") }
     Key { name: "dashboard"; onPressed: Panels.toggle("dashboard") }
     Key { name: "control"; onPressed: Panels.toggle("control") }
+    Key { name: "notifications"; onPressed: Panels.toggle("sidebar", "inbox") }
     Key { name: "sidebar"; onPressed: Panels.toggle("sidebar") }
     Key { name: "keys"; onPressed: Panels.toggle("keys") }
     Key { name: "settings"; onPressed: Panels.toggle("settings") }

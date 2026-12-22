@@ -62,7 +62,7 @@ Singleton {
     readonly property var smooth: [0.25, 0.1, 0.1, 1, 1, 1]
     function dur(ms: int): int {
         const s = Config.appearance.animationSpeed;
-        return s <= 0 ? 0 : ms / s;
+        return s <= 0 || Config.gaming ? 0 : ms / s;     // game mode: no animations
     }
 
     FileView {

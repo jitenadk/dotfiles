@@ -25,6 +25,11 @@ Singleton {
     property alias timer: data.timer
     property alias controls: data.controls
     property alias keys: data.keys
+    property alias power: data.power
+    property alias gameMode: data.gameMode
+
+    // Not saved: true while game mode is on (Toggles.gameMode). Theme turns animations off for it.
+    property bool gaming: false
 
     readonly property bool vertical: bar.position === "left" || bar.position === "right"
 
@@ -135,6 +140,18 @@ Singleton {
                 property int volumeStep: 5          // percent per key press or scroll
                 property int brightnessStep: 5      // percent per key press or scroll
                 property bool osd: true             // show the level in the middle island when it changes
+            }
+            property JsonObject power: JsonObject {
+                property bool auto: true            // pick the power profile by itself (services/Power.qml)
+                property int lowAt: 20              // percent: at or below this on battery, always saver
+                property int busyAt: 75             // percent CPU that counts as busy (plugged in: performance)
+                property int busyFor: 20            // seconds it must stay busy first
+            }
+            property JsonObject gameMode: JsonObject {
+                property bool quiet: true           // do not disturb while it's on
+                property bool performance: true     // the performance power profile (when auto is on)
+                // Programs to pause (stop) while it's on, then carry on after. Only your own.
+                property list<string> pause: ["baloo_file", "baloo_file_extractor", "localsearch-3", "tracker-miner-fs-3"]
             }
             property JsonObject keys: JsonObject {
                 // Load every key in hypr/keybinds.lua, not only the shell's (hypr/shellbinds.lua).

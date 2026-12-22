@@ -43,6 +43,17 @@ Scope {
         function get(): string { return Config.wallpaper.path; }
     }
     IpcHandler {
+        target: "bluetooth"
+        function toggle(): void { Net.toggleBluetooth(); }
+        function isOn(): bool { return Net.bluetooth; }
+    }
+    IpcHandler {
+        target: "power"
+        function auto(): void { Power.setAuto(); }
+        function set(name: string): void { const i = ["saver", "balanced", "performance"].indexOf(name); if (i >= 0) Power.pick(i); }
+        function get(): string { return Power.name.toLowerCase() + (Power.auto ? " (auto: " + Power.reason + ")" : ""); }
+    }
+    IpcHandler {
         target: "nightLight"
         function toggle(): void { Config.nightLight.enabled = !Config.nightLight.enabled; }
         function warmth(kelvin: int): void { Config.nightLight.temperature = Math.max(2500, Math.min(6000, kelvin)); Config.nightLight.enabled = true; }

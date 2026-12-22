@@ -179,6 +179,25 @@ In the panel: Settings > System
 | `brightnessStep` | `5` | Percent per key press or scroll |
 | `osd` | `true` | Show the level in the middle island when it changes |
 
+## `power`
+In the panel: Settings > System (and the control center's power row)
+
+| Setting | Default | What it does |
+|---|---|---|
+| `auto` | `true` | Pick the power profile by itself (services/Power.qml) |
+| `lowAt` | `20` | Percent: at or below this on battery, always saver |
+| `busyAt` | `75` | Percent CPU that counts as busy (plugged in: performance) |
+| `busyFor` | `20` | Seconds it must stay busy first |
+
+## `gameMode`
+In the panel: Settings > System
+
+| Setting | Default | What it does |
+|---|---|---|
+| `quiet` | `true` | Do not disturb while it's on |
+| `performance` | `true` | The performance power profile (when auto is on) |
+| `pause` | `["baloo_file", "baloo_file_extractor", "localsearch-3", "tracker-miner-fs-3"]` | Programs to pause (stop) while it's on, then carry on after. Only your own. |
+
 ## `keys`
 In the panel: Settings > Keys
 

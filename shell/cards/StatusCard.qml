@@ -14,7 +14,7 @@ Column {
     InfoRow { width: parent.width; icon: Net.btIcon; label: "Bluetooth"; value: !Net.bluetooth ? "Off" : Net.btDevice?.name ?? "On" }
     InfoRow { width: parent.width; icon: Audio.icon; label: "Volume"; value: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%" }
     InfoRow { width: parent.width; icon: Audio.micMuted ? "mic_off" : "mic"; label: "Microphone"; value: Audio.micMuted ? "Muted" : "On" }
-    InfoRow { width: parent.width; icon: Toggles.profileIcon; label: "Power"; value: Toggles.profileName }
+    InfoRow { width: parent.width; icon: Power.icon; label: "Power"; value: Power.name + (Power.auto ? " (auto)" : "") }
     InfoRow {
         width: parent.width
         visible: parent.battery?.isLaptopBattery ?? false

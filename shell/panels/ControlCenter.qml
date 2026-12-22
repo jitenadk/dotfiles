@@ -5,7 +5,7 @@ import qs.components
 import qs.config
 import qs.services
 
-// The control center (SUPER+N, or click the status icons): toggles, sliders, quick actions,
+// The control center (SUPER+A, or click the status icons): toggles, sliders, quick actions,
 // music and notifications. It also shows the Wi-Fi, Bluetooth and sound pages (Panels.query picks one).
 Item {
     id: root
@@ -70,8 +70,38 @@ Item {
                     onClicked: Config.nightLight.enabled = !Config.nightLight.enabled
                 }
                 Toggle { icon: "coffee"; text: "Keep awake"; active: Toggles.keepAwake; onClicked: Toggles.keepAwake = !Toggles.keepAwake }
-                Toggle { icon: Toggles.profileIcon; text: Toggles.profileName; active: Toggles.profileName !== "Balanced"; onClicked: Toggles.nextProfile() }
                 Toggle { icon: "sports_esports"; text: "Game mode"; active: Toggles.gameMode; onClicked: Toggles.gameMode = !Toggles.gameMode }
+                Toggle { icon: "hide_source"; text: "Hide the bar"; active: Panels.barHidden; onClicked: Panels.barHidden = !Panels.barHidden }
+            }
+            // Power profile. Auto follows the charger, the battery, game mode and how busy the CPU is.
+            ColumnLayout {
+                spacing: 6
+                RowLayout {
+                    spacing: 6
+                    Repeater {
+                        model: [{ p: -1, icon: "auto_mode", name: "Auto" }, { p: 0, icon: "energy_savings_leaf", name: "Saver" },
+                            { p: 1, icon: "balance", name: "Balanced" }, { p: 2, icon: "bolt", name: "Performance" }]
+                        Button {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            implicitHeight: 40
+                            base: Theme.card
+                            icon: modelData.icon
+                            tip: modelData.name
+                            text: modelData.p === -1 ? "Auto" : ""
+                            active: modelData.p === -1 ? Power.auto : Power.profile === modelData.p
+                            onClicked: modelData.p === -1 ? Power.setAuto() : Power.pick(modelData.p)
+                        }
+                    }
+                }
+                Label {
+                    Layout.fillWidth: true
+                    text: Power.name + (Power.auto ? "  ·  auto, " + Power.reason : "  ·  picked by hand")
+                    color: Theme.subtext
+                    font.pixelSize: Theme.fs - 2
+                    horizontalAlignment: Text.AlignHCenter
+                }
             }
             RowLayout {
                 spacing: 6
@@ -79,7 +109,8 @@ Item {
                 Button { icon: "tune"; implicitWidth: 34; base: Theme.card; onClicked: root.page = "sound" }
             }
             Slider { Layout.fillWidth: true; visible: Brightness.available; icon: "brightness_medium"; value: Brightness.value; onMoved: v => Brightness.set(v) }
-            Slider { Layout.fillWidth: true; visible: Audio.source !== null; icon: Audio.micMuted ? "mic_off" : "mic"; value: Audio.micMuted ? 0 : Audio.micVolume; onMoved: v => Audio.setMicVolume(v) }
+            // Microphone level, while the microphone is on (like the warmth below)
+            Slider { Layout.fillWidth: true; visible: Audio.source !== null && !Audio.micMuted; icon: "mic"; value: Audio.micVolume; onMoved: v => Audio.setMicVolume(v) }
             // Warmth, while the night light is on (left is warmer)
             Slider {
                 Layout.fillWidth: true
