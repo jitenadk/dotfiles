@@ -35,6 +35,7 @@ Singleton {
             if (names.length) Quickshell.execDetached(["pkill", "-STOP", "-u", Quickshell.env("USER"), "-x", names.join("|")]);
         } else {
             autoOn = false;
+            offAt = Date.now();
             if (before) { Config.notifications.doNotDisturb = before.quiet; keepAwake = before.awake; }
             before = null;
             Quickshell.execDetached(["hyprctl", "reload"]);
@@ -58,6 +59,9 @@ Singleton {
     // Every 5 s: how many programs have asked gamemode, not counting ours
     property bool autoOn: false         // game mode was turned on by a game, so turn it off after
     property int quiet: 0               // readings in a row with no game
+    // gamemode takes a few seconds to drop our own request after game mode goes off: until then
+    // it still counts one, which must not look like a game
+    property real offAt: 0
     Timer {
         interval: 5000; repeat: true
         running: root.hasGamemode && Config.gameMode.auto
@@ -71,7 +75,7 @@ Singleton {
             onStreamFinished: {
                 const n = parseInt((text.match(/\d+/) ?? ["0"])[0]);
                 const games = n - (hold.running ? 1 : 0);
-                if (games > 0 && !root.gameMode) { root.autoOn = true; root.gameMode = true; }
+                if (games > 0 && !root.gameMode && Date.now() - root.offAt > 15000) { root.autoOn = true; root.gameMode = true; }
                 root.quiet = games > 0 ? 0 : root.quiet + 1;
                 if (root.autoOn && root.quiet >= 2) root.gameMode = false;   // 10 s with no game
             }
