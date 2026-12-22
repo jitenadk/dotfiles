@@ -124,7 +124,8 @@ the computer   -> services/          --+                --> cards/    (hover car
 | `shellbinds.lua` | Keys that use the shell: panels, sound, brightness, music, screenshots, lock | `section(...)`, `shell("name")` |
 | `bindtools.lua` | How `bind()` and `section()` work; you don't need to change it | |
 | `rules.lua` | Which windows float or open on a hidden workspace, and the blur behind the shell | `hl.window_rule`, `hl.layer_rule` |
-| `look.lua` | Window gaps, borders, shadows and animations | `animations` |
+| `look.lua` | Window borders, shadows and animations | `animations` |
+| `gaps.lua` | Window gaps: small next to the bar, none in game mode. The shell runs it (`shell/services/Gaps.qml`) | `bar_gap` in `settings.lua` |
 | `input.lua` | Keyboard layout, touchpad, mouse | |
 | `env.lua` | Environment variables (cursor, toolkit themes) | |
 | `autostart.lua` | Programs started at login, the shell among them | the list of commands |
@@ -217,7 +218,7 @@ The first comment in each file says what it is; this list is those comments.
 | `NotificationCard.qml` | One notification: icon or picture, app, title, text and its buttons. Click to dismiss. Used by the popups and the side panel. |
 | `NotificationPopups.qml` | New notifications slide in from the side and wait; hovering pauses them |
 | `OsdPeek.qml` | What the middle island shows when volume or brightness changes (when: services/Osd.qml). Point at it to keep it; scroll or click on the bar to change the level, click the icon to mute. |
-| `ReservedSpace.qml` | Invisible strips that keep windows from covering the bar and frame |
+| `ReservedSpace.qml` | Invisible strips that keep windows from covering the bar. A hidden bar keeps no space, so windows grow into it. |
 | `SessionMenu.qml` | Log out, reboot and shut down ask for a second click |
 | `Settings.qml` | Edits Config directly. Changes apply at once and are saved to settings.json. |
 | `ShellWindow.qml` | One transparent window per screen: the three islands, their panels and popups. Which island opens which panel, and how big, is set below. |
@@ -253,6 +254,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Battery.qml` | Warns once at each level in Config.battery.warnAt while on battery |
 | `Brightness.qml` | Screen brightness through brightnessctl, and the steps the keys and scrolling use. |
 | `Focus.qml` | The focus timer: counts down, then sends a notification. Kept while the shell runs. |
+| `Gaps.qml` | Window gaps: runs hypr/gaps.lua with where the bar is, whether it is hidden, and game mode. |
 | `Hover.qml` | The hover card: which bar widget the mouse is on, and what card it shows. Widgets ask for one with components/HoverTip.qml; panels/HoverCard.qml draws it. |
 | `Idle.qml` | Lock and turn the screen off after a while without input (Settings > System). Keep awake, and apps playing video, hold both off. |
 | `Ipc.qml` | Commands for the terminal, scripts and keybinds: qs -p ~/dotfiles/shell ipc call <target> <function> List them all: qs -p ~/dotfiles/shell ipc show |

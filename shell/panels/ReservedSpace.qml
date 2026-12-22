@@ -2,8 +2,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.config
+import qs.services
 
-// Invisible strips that keep windows from covering the bar and frame
+// Invisible strips that keep windows from covering the bar. A hidden bar keeps no space,
+// so windows grow into it.
 Scope {
     id: root
     required property var screen
@@ -19,7 +21,7 @@ Scope {
             }
             implicitWidth: 1
             implicitHeight: 1
-            exclusiveZone: Config.inset(modelData)
+            exclusiveZone: Panels.barHidden ? 0 : Config.inset(modelData)
             color: "transparent"
             mask: Region {}
             WlrLayershell.namespace: "myshell-space"

@@ -31,7 +31,7 @@ Singleton {
             keepAwake = true;
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ animations = { enabled = false }, "
                 + "decoration = { blur = { enabled = false }, shadow = { enabled = false }, rounding = 0, dim_inactive = false }, "
-                + "general = { gaps_in = 0, gaps_out = 0 }, render = { direct_scanout = 1 } })"]);
+                + "render = { direct_scanout = 1 } })"]);     // gaps: services/Gaps.qml
             if (names.length) Quickshell.execDetached(["pkill", "-STOP", "-u", Quickshell.env("USER"), "-x", names.join("|")]);
         } else {
             autoOn = false;

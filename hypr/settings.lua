@@ -13,6 +13,7 @@ return {
     gaps_in       = 5,
     gaps_out      = 10,
     gaps_single   = 20,    -- when a workspace has only one window
+    bar_gap       = 5,     -- between the bar and the windows (the shell sets it: gaps.lua)
     rounding      = 12,
     border        = 0,
     opacity       = 0.95,
