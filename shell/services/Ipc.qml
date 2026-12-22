@@ -43,6 +43,10 @@ Scope {
         function get(): string { return Config.wallpaper.path; }
     }
     IpcHandler {
+        target: "shell"
+        function restart(): void { Quickshell.reload(true); }
+    }
+    IpcHandler {
         target: "bluetooth"
         function toggle(): void { Net.toggleBluetooth(); }
         function isOn(): bool { return Net.bluetooth; }

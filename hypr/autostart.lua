@@ -13,6 +13,6 @@ hl.on("hyprland.start", function()
         "hyprctl setcursor " .. s.cursor .. " " .. s.cursor_size,
         "gsettings set org.gnome.desktop.interface cursor-theme " .. s.cursor,
         "gsettings set org.gnome.desktop.interface cursor-size " .. s.cursor_size,
-        "qs -p " .. s.shell,
+        "qs -n -p " .. s.shell,
     }) do hl.exec_cmd(command) end
 end)

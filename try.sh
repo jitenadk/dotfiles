@@ -13,4 +13,4 @@ trap restore EXIT
 trap 'exit 130' INT TERM HUP
 caelestia shell -k
 hyprctl eval "dofile('$repo/hypr/shellbinds.lua')" >/dev/null && echo "The shell's keys are on until you press Ctrl+C."
-qs -p "$repo/shell"
+qs -n -p "$repo/shell"     # -n: not if it is already running
