@@ -8,6 +8,7 @@ import qs.services
 
 // The wallpaper picker (SUPER+SHIFT+W): a strip of pictures from Config.wallpaper.folder.
 // ← → (or scroll) to look, Enter or a click to set it, type to search by file name.
+// The strip goes round: past the last picture comes the first again.
 // The panel stays open, so you can try a few. How the new one comes in: Config.wallpaper.transition.
 Item {
     id: root
@@ -15,9 +16,9 @@ Item {
     readonly property string term: search.text.trim().toLowerCase()
     readonly property var shown: Wallpapers.files.filter(f => !term || Wallpapers.name(f).toLowerCase().includes(term))
     function apply() { if (strip.currentIndex >= 0 && shown.length) Wallpapers.set(shown[strip.currentIndex]); }
-    function move(by: int) { if (shown.length) strip.currentIndex = Math.max(0, Math.min(shown.length - 1, strip.currentIndex + by)); }
+    function move(by: int) { if (shown.length > 1) by > 0 ? strip.incrementCurrentIndex() : strip.decrementCurrentIndex(); }
     // Start on the wallpaper you have now
-    Component.onCompleted: Qt.callLater(() => strip.positionViewAtIndex(strip.currentIndex = Math.max(0, shown.indexOf(now)), ListView.Center))
+    Component.onCompleted: Qt.callLater(() => { const i = Math.max(0, shown.indexOf(now)); strip.positionViewAtIndex(i, PathView.Center); strip.currentIndex = i; })
     onTermChanged: strip.currentIndex = 0
 
     ColumnLayout {
@@ -62,22 +63,29 @@ Item {
             }
         }
 
-        // The strip. The chosen picture sits in the middle, bigger; the rest lean back.
-        ListView {
+        // The strip, a loop. The chosen picture sits in the middle, bigger; the rest lean back.
+        PathView {
             id: strip
             Layout.fillWidth: true
             Layout.fillHeight: true
-            orientation: ListView.Horizontal
             model: root.shown
-            spacing: 14
             clip: true
             readonly property real cardW: Math.min(320, height * 1.7)
-            highlightRangeMode: ListView.StrictlyEnforceRange
-            preferredHighlightBegin: (width - cardW) / 2
-            preferredHighlightEnd: (width + cardW) / 2
+            readonly property real step: cardW + 14
+            // As many as fit, plus one cut off at each side, so cards slide in and out of view
+            pathItemCount: Math.min(root.shown.length, Math.ceil(width / step) + 2)
+            readonly property real length: Math.max(1, pathItemCount) * step
+            path: Path {
+                startX: strip.width / 2 - strip.length / 2; startY: strip.height / 2
+                PathLine { x: strip.width / 2 + strip.length / 2; y: strip.height / 2 }
+            }
+            preferredHighlightBegin: 0.5
+            preferredHighlightEnd: 0.5
+            highlightRangeMode: PathView.StrictlyEnforceRange
             highlightMoveDuration: Theme.dur(380)
-            boundsBehavior: Flickable.StopAtBounds
-            cacheBuffer: cardW * 4
+            snapMode: PathView.SnapToItem
+            interactive: root.shown.length > 1
+            cacheItemCount: 4
             WheelHandler {
                 acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                 onWheel: e => root.move((e.angleDelta.y || -e.angleDelta.x) > 0 ? -1 : 1)
@@ -86,7 +94,7 @@ Item {
                 id: card
                 required property string modelData
                 required property int index
-                readonly property bool chosen: ListView.isCurrentItem
+                readonly property bool chosen: PathView.isCurrentItem
                 readonly property bool isNow: modelData === root.now
                 width: strip.cardW
                 height: strip.height

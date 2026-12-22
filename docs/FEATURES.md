@@ -159,7 +159,7 @@ the one you have now.
 
 | Do | How |
 |---|---|
-| Look through them | `←` `→` (or Tab), scroll, or point at one |
+| Look through them | `←` `→` (or Tab), scroll, or point at one. It goes round: after the last comes the first |
 | Set one | `Enter`, or click it. The picker stays open, so you can try a few |
 | Find one | type part of its file name |
 | A random one | the shuffle button |

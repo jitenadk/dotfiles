@@ -221,7 +221,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Settings.qml` | Edits Config directly. Changes apply at once and are saved to settings.json. |
 | `ShellWindow.qml` | One transparent window per screen: the three islands, their panels and popups. Which island opens which panel, and how big, is set below. |
 | `SidePanel.qml` | Slides in from the side of the screen: notifications, notes, the focus timer and the computer. Tabs: inbox, notes, focus, system (Panels.open("sidebar", tab)). |
-| `WallpaperPicker.qml` | The wallpaper picker (SUPER+SHIFT+W): a strip of pictures from Config.wallpaper.folder. ← → (or scroll) to look, Enter or a click to set it, type to search by file name. |
+| `WallpaperPicker.qml` | The wallpaper picker (SUPER+SHIFT+W): a strip of pictures from Config.wallpaper.folder. ← → (or scroll) to look, Enter or a click to set it, type to search by file name. The strip goes round: past the last picture comes the first again. |
 | `WifiMenu.qml` | The control center's Wi-Fi page: turn it on or off, the networks around, and joining one. |
 
 ### shell/components/
