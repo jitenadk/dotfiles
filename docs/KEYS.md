@@ -12,16 +12,15 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | Keys | Does |
 |---|---|
 | `SUPER + Space` | Launcher: apps, commands, calculator |
-| `SUPER + SHIFT + Space` | Command palette: every command, in groups |
+| `SUPER + SHIFT + Space` | Command palette |
 | `SUPER + V` | Clipboard history |
 | `SUPER + Tab` | Find an open window |
-| `SUPER + N` | Notifications |
 | `SUPER + A` | Control center: Wi-Fi, sound, toggles |
-| `SUPER + B` | Side panel: notifications, notes, timer |
+| `SUPER + N` | Side panel: notifications, notes, timer |
 | `SUPER + /` | Every key, with search |
 | `SUPER + K` | Settings |
 | `SUPER + Esc` or `CTRL + ALT + Del` | Power menu |
-| `SUPER + SHIFT + W` | Wallpapers: pick one |
+| `SUPER + SHIFT + W` | Wallpapers |
 | `Volume up key` or `SUPER + ]` | Louder |
 | `Volume down key` or `SUPER + [` | Quieter |
 | `Mute key` or `SUPER + SHIFT + M` | Mute |
@@ -37,25 +36,26 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + F` | Fullscreen |
 | `SUPER + ALT + Space` | Float or tile the window |
 | `SUPER + 1…0` | Go to workspace 1 to 10 |
-| `SUPER + ALT + 1…0` | Move the window to workspace 1 to 10 |
+| `SUPER + SHIFT + 1…0` | Move the window to workspace 1 to 10 |
+| `SUPER + D` | Chat (Discord) |
+| `SUPER + M` | Music |
 
 ## Panels
 
 | Keys | Does |
 |---|---|
 | `SUPER + Space` | Launcher: apps, commands, calculator |
-| `SUPER + SHIFT + Space` | Command palette: every command, in groups |
+| `SUPER + SHIFT + Space` | Command palette |
 | `SUPER + V` | Clipboard history |
 | `SUPER + .` | Emoji |
 | `SUPER + Tab` | Find an open window |
-| `SUPER + SHIFT + A` | Dashboard: calendar, weather, music |
-| `SUPER + N` | Notifications |
 | `SUPER + A` | Control center: Wi-Fi, sound, toggles |
-| `SUPER + B` | Side panel: notifications, notes, timer |
+| `SUPER + SHIFT + A` | Dashboard: calendar, weather, music |
+| `SUPER + N` | Side panel: notifications, notes, timer |
 | `SUPER + /` | Every key, with search |
 | `SUPER + K` | Settings |
 | `SUPER + Esc` or `CTRL + ALT + Del` | Power menu |
-| `SUPER + SHIFT + W` | Wallpapers: pick one |
+| `SUPER + SHIFT + W` | Wallpapers |
 
 ## Shell
 
@@ -63,11 +63,9 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 |---|---|
 | `SUPER + SHIFT + B` | Hide or show the bar |
 | `SUPER + SHIFT + N` | Do not disturb |
-| `CTRL + ALT + C` | Clear notifications |
+| `SUPER + CTRL + N` | Clear notifications |
 | `SUPER + ALT + W` | Next wallpaper |
-| `SUPER + CTRL + SHIFT + W` | Random wallpaper |
 | `SUPER + SHIFT + T` | Start or pause the focus timer |
-| `SUPER + CTRL + SHIFT + R` | Quit the shell |
 | `SUPER + CTRL + ALT + R` | Restart the shell |
 
 ## Sound and screen
@@ -88,7 +86,7 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `Play key` or `Pause key` or `SUPER + CTRL + Space` | Play or pause |
 | `Next key` or `SUPER + CTRL + =` | Next track |
 | `Previous key` or `SUPER + CTRL + -` | Previous track |
-| `Stop key` or `SUPER + CTRL + Backspace` | Stop playing |
+| `Stop key` | Stop playing |
 
 ## Screenshots and recording
 
@@ -96,11 +94,9 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 |---|---|
 | `PrtSc` | Screenshot of the screen |
 | `SUPER + SHIFT + S` | Screenshot of an area |
-| `SUPER + ALT + SHIFT + S` | Screenshot an area and edit it |
-| `SUPER + CTRL + SHIFT + S` | Screenshot an area without freezing |
-| `CTRL + ALT + R` | Record the screen (again to stop) |
-| `SUPER + ALT + R` | Record the screen with sound |
-| `SUPER + ALT + SHIFT + R` | Record an area |
+| `SUPER + CTRL + S` | Screenshot an area and edit it |
+| `SUPER + CTRL + R` | Record the screen with sound (again to stop) |
+| `SUPER + CTRL + SHIFT + R` | Record an area (again to stop) |
 | `SUPER + SHIFT + C` | Pick a colour from the screen |
 
 ## Lock and power
@@ -119,8 +115,8 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + W` | Browser |
 | `SUPER + C` | Editor |
 | `SUPER + E` | Files |
-| `CTRL + ALT + V` | Sound mixer |
-| `CTRL + ALT + SHIFT + V` | Type the clipboard |
+| `SUPER + CTRL + V` | Sound mixer |
+| `SUPER + SHIFT + V` | Type the clipboard |
 
 ## Windows
 
@@ -130,8 +126,8 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + F` | Fullscreen |
 | `SUPER + ALT + F` | Maximise |
 | `SUPER + ALT + Space` | Float or tile the window |
+| `SUPER + ALT + C` | Center a floating window |
 | `SUPER + P` | Pin on every workspace |
-| `SUPER + CTRL + \` | Center a floating window |
 | `SUPER + ←` | Focus the window left |
 | `SUPER + SHIFT + ←` | Move the window left |
 | `SUPER + →` | Focus the window right |
@@ -140,13 +136,12 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 | `SUPER + SHIFT + ↑` | Move the window up |
 | `SUPER + ↓` | Focus the window down |
 | `SUPER + SHIFT + ↓` | Move the window down |
-| `SUPER + Z` or `SUPER + Left drag` | Drag the window |
-| `SUPER + X` or `SUPER + Right drag` | Resize with the mouse |
-| `SUPER + -` or `SUPER + ALT + ←` | Narrower |
-| `SUPER + =` or `SUPER + ALT + →` | Wider |
-| `SUPER + SHIFT + -` or `SUPER + ALT + ↑` | Shorter |
-| `SUPER + SHIFT + =` or `SUPER + ALT + ↓` | Taller |
-| `SUPER + CTRL + ALT + \` | Float big in the middle |
+| `SUPER + Left drag` | Drag the window |
+| `SUPER + Right drag` | Resize with the mouse |
+| `SUPER + ALT + ←` | Narrower |
+| `SUPER + ALT + →` | Wider |
+| `SUPER + ALT + ↑` | Shorter |
+| `SUPER + ALT + ↓` | Taller |
 | `SUPER + ALT + \` | Picture in picture |
 
 ## Tab groups
@@ -155,36 +150,25 @@ How to add or change one: [GUIDE.md](GUIDE.md#keys).
 |---|---|
 | `ALT + Tab` | Next window |
 | `ALT + SHIFT + Tab` | Previous window |
-| `SUPER + ,` | Make or break a tab group |
-| `SUPER + SHIFT + ,` | Lock the tab group |
-| `SUPER + U` | Take the window out of its group |
-| `CTRL + ALT + Tab` | Next tab |
-| `CTRL + ALT + SHIFT + Tab` | Previous tab |
+| `SUPER + ,` | Make or break a tab group (click a tab to switch) |
 
 ## Workspaces
 
 | Keys | Does |
 |---|---|
 | `SUPER + 1…0` | Go to workspace 1 to 10 |
-| `SUPER + ALT + 1…0` | Move the window to workspace 1 to 10 |
-| `SUPER + SHIFT + 1…0` | Send the window to workspace 1 to 10, stay here |
-| `SUPER + CTRL + 1…0` | Go to workspace group 1 to 10 |
-| `SUPER + CTRL + ALT + 1…0` | Move the window to group 1 to 10 |
-| `SUPER + CTRL + →` or `SUPER + PgDn` or `SUPER + Scroll down` | Next workspace |
-| `SUPER + CTRL + ←` or `SUPER + PgUp` or `SUPER + Scroll up` | Previous workspace |
-| `SUPER + CTRL + Scroll down` | Next workspace group |
-| `SUPER + CTRL + Scroll up` | Previous workspace group |
-| `SUPER + CTRL + SHIFT + →` or `SUPER + ALT + PgDn` or `SUPER + ALT + Scroll down` | Move the window to the next workspace |
-| `SUPER + CTRL + SHIFT + ←` or `SUPER + ALT + PgUp` or `SUPER + ALT + Scroll up` | Move the window to the previous workspace |
+| `SUPER + SHIFT + 1…0` | Move the window to workspace 1 to 10 |
+| `SUPER + CTRL + →` or `SUPER + Scroll down` | Next workspace |
+| `SUPER + CTRL + ←` or `SUPER + Scroll up` | Previous workspace |
+| `SUPER + CTRL + SHIFT + →` | Move the window to the next workspace |
+| `SUPER + CTRL + SHIFT + ←` | Move the window to the previous workspace |
 
 ## Hidden workspaces
 
 | Keys | Does |
 |---|---|
 | `SUPER + S` | Show or hide the scratchpad |
-| `SUPER + ALT + S` or `SUPER + CTRL + SHIFT + ↑` | Move the window to the scratchpad |
-| `SUPER + CTRL + SHIFT + ↓` | Bring the window back from the scratchpad |
+| `SUPER + ALT + S` | Move the window to the scratchpad |
 | `CTRL + SHIFT + Esc` | System monitor |
-| `SUPER + D` | Chat |
-| `SUPER + R` | To-do list |
+| `SUPER + D` | Chat (Discord) |
 | `SUPER + M` | Music |

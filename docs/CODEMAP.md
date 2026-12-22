@@ -9,7 +9,7 @@ Search for the words you see on screen. Every label is written in the file that 
 ```sh
 cd ~/dotfiles
 grep -rn "Do not disturb" shell/     # which files show that text
-grep -rn "SUPER + B" hypr/           # which file sets that key
+grep -rn "SUPER + N" hypr/           # which file sets that key
 grep -rn "Config.bar.thickness" shell/   # who uses a setting
 ```
 
@@ -31,7 +31,7 @@ In VS Code or Codium, `Ctrl+Shift+F` does the same search, and `Ctrl+P` opens a 
    17:03                         <- the home clock and wallpaper: shell/panels/Background.qml
    21 December 2026
                                                       popups ┐  shell/panels/NotificationPopups.qml
-                                                 side panel ┘  shell/panels/SidePanel.qml (SUPER+B)
+                                                 side panel ┘  shell/panels/SidePanel.qml (SUPER+N)
 ```
 
 ### The bar
@@ -65,7 +65,7 @@ Every panel grows out of an island. Which island and how big is set in one place
 | Control center | `SUPER+A`, click the status icons | `shell/panels/ControlCenter.qml` | end island |
 | ... its Wi-Fi, Bluetooth and sound pages | the arrows in the control center | `shell/panels/WifiMenu.qml`, `BluetoothMenu.qml`, `AudioMenu.qml` | |
 | Power menu | `SUPER+Esc`, the power button | `shell/panels/SessionMenu.qml` | end island |
-| Side panel (inbox, notes, focus timer, system) | `SUPER+B`; `SUPER+N` opens it on the inbox | `shell/panels/SidePanel.qml` | the screen's side |
+| Side panel (inbox, notes, focus timer, system) | `SUPER+N` (opens on the inbox) | `shell/panels/SidePanel.qml` | the screen's side |
 | Notification popups | an app sends one | `shell/panels/NotificationPopups.qml`, one card is `NotificationCard.qml` | the corner in Settings > Panels |
 | Lock screen | `SUPER+L` | `shell/panels/LockSurface.qml` (looks), `Lock.qml` (password) | the whole screen |
 | Desktop: wallpaper and home clock | always | `shell/panels/Background.qml` | behind everything |

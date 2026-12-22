@@ -170,6 +170,18 @@ Keys live in two Lua files:
 - `hypr/shellbinds.lua`: anything that uses the shell (panels, sound, brightness, music, screenshots, lock).
 - `hypr/keybinds.lua`: apps, windows, workspaces, hidden workspaces.
 
+To pick a key for something new, follow the same rule as the others:
+
+| Modifier | For |
+|---|---|
+| `SUPER + key` | opening or doing the main thing |
+| `SUPER + SHIFT + key` | the other version of the same key, or moving something (a window, to a workspace) |
+| `SUPER + ALT + key` | the window's size and place |
+| `SUPER + CTRL + key` | music, recording, the system |
+
+Leave out `SUPER` only for the usual ones (`ALT+Tab`, `Print`, `CTRL+ALT+Del`): without it,
+a key is taken from every app. Before using a key, search for it in `SUPER+/`.
+
 Each key is one line, under a `section("Heading")`, which is the heading it gets in `SUPER+/`:
 ```lua
 section("Apps")

@@ -406,8 +406,8 @@ Item {
             }
             Title { text: "The ones you'll use most" }
             Repeater {
-                model: [["Launcher", "Super", "Space"], ["Command palette", "Super Shift", "Space"], ["Clipboard", "Super", "V"], ["Find a window", "Super", "Tab"], ["Side panel", "Super", "B"],
-                    ["Control center", "Super", "A"], ["Notifications", "Super", "N"], ["Dashboard", "Super Shift", "A"], ["Settings", "Super", "K"], ["Every key", "Super", "/"],
+                model: [["Launcher", "Super", "Space"], ["Command palette", "Super Shift", "Space"], ["Clipboard", "Super", "V"], ["Find a window", "Super", "Tab"],
+                    ["Control center", "Super", "A"], ["Side panel", "Super", "N"], ["Dashboard", "Super Shift", "A"], ["Settings", "Super", "K"], ["Every key", "Super", "/"],
                     ["Louder / quieter", "Super", "] ["], ["Brighter / dimmer", "Super Shift", "] ["], ["Mute", "Super Shift", "M"], ["Wallpapers", "Super Shift", "W"],
                     ["Hide the bar", "Super Shift", "B"], ["Power menu", "Super", "Esc"]]
                 RowLayout {

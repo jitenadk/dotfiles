@@ -178,7 +178,7 @@ it stays on until you turn it off.
 ## Dashboard (`SUPER+SHIFT+A`, or click the clock)
 Time and weather, the month's calendar (arrows change the month), music, and the computer's health.
 
-## Side panel (`SUPER+B`)
+## Side panel (`SUPER+N`)
 Slides in from the side (Settings > Panels: left or right, and its width). Four tabs:
 - **Inbox**: notifications grouped by app. The × clears one app's, Clear all clears every one.
 - **Notes**: type, and it saves by itself to `~/.local/state/myshell/notes.md`.
@@ -190,7 +190,7 @@ Slides in from the side (Settings > Panels: left or right, and its width). Four 
 New ones slide in at a corner (Settings > Panels: which corner, how long, how many at once).
 Pointing at one holds it. Click to dismiss. All of them stay in the inbox until cleared.
 **Do not disturb** (`SUPER+SHIFT+N`) stops the popups; they still go to the inbox.
-`CTRL+ALT+C` clears them all.
+`SUPER+CTRL+N` clears them all.
 
 ## Key list (`SUPER+/`)
 Every key Hyprland has, with what it does, under headings. **Most used** comes first.
@@ -223,7 +223,7 @@ the one you have now.
 | Change how it comes in | the button next to shuffle: **grow** (a soft circle opens from the middle), **fade**, **slide** |
 | Close | `Esc`, or click outside |
 
-Without the picker: `SUPER+ALT+W` is the next wallpaper, `CTRL+SUPER+SHIFT+W` a random one,
+Without the picker: `SUPER+ALT+W` is the next wallpaper, the shuffle button or `/` in the launcher a random one,
 scrolling on the Wallpaper widget steps through them, and `/` in the launcher has "Wallpaper:
 pick", "next" and "random". With the **wallpaper** theme, the colours follow the new picture.
 
@@ -263,18 +263,26 @@ Keep awake, and apps playing video, hold both off.
 |---|---|---|
 | `Print` | the whole screen | `~/Pictures/Screenshots`, and copied |
 | `SUPER+SHIFT+S` | an area (the screen freezes while you choose) | same |
-| `CTRL+SUPER+SHIFT+S` | an area, without freezing | same |
-| `SUPER+SHIFT+ALT+S` | an area, then edit it in swappy | same |
-| `CTRL+ALT+R` | record the screen; again to stop | `~/Videos/Recordings` |
-| `SUPER+ALT+R` | record with sound | same |
-| `SUPER+SHIFT+ALT+R` | record an area | same |
+| `SUPER+CTRL+S` | an area, then edit it in swappy | same |
+| `SUPER+CTRL+R` | record the screen with sound; again to stop | `~/Videos/Recordings` |
+| `SUPER+CTRL+SHIFT+R` | record an area; again to stop | same |
 | `SUPER+SHIFT+C` | pick a colour; its code is copied | |
 
 While recording, a stop button shows on the bar.
 
 ## Hidden workspaces
-`SUPER+S` drops a scratchpad over the current workspace. `SUPER+D` (chat), `SUPER+R` (to-do),
-`SUPER+M` (music) and `CTRL+SHIFT+Esc` (btop) open their own, starting the app if it isn't running.
+`SUPER+S` drops a scratchpad over the current workspace; `SUPER+ALT+S` puts the window there.
+`SUPER+D` (Discord), `SUPER+M` (music: Spotify and others) and `CTRL+SHIFT+Esc` (btop) show or
+hide their app on its own hidden workspace. The key finds the app's window wherever it is (another
+setup may have put it on a hidden workspace of its own) and starts Discord or btop if they aren't
+running. The apps it looks for are in `app_space(...)` at the end of `hypr/keybinds.lua`.
+
+## Window gaps
+Windows keep 5 px from the bar (`bar_gap` in `hypr/settings.lua`) and 10 px from the other edges
+(`gaps_out`), 20 px when a workspace has one window (`gaps_single`). Hiding the bar
+(`SUPER+SHIFT+B`) frees its space too, so windows grow into it. Game mode takes all gaps away.
+The shell sets these (`hypr/gaps.lua`) when it starts, after every Hyprland reload, and when the
+bar moves or hides.
 
 ## Terminal commands
 The shell answers commands, for scripts or your own keys:
