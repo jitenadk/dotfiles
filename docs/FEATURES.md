@@ -113,15 +113,13 @@ names, so `/wall` shows the Wallpaper group and `/tools` the Tools group.
 
 | Group | Commands |
 |---|---|
-| Panels | Settings, Control center, Dashboard, Side panel, Notes, Keys, Power menu |
-| Search | the launcher's other modes: Clipboard, Emoji, Calculator, Open windows, The web, Apps. Enter switches to it |
-| Wallpaper | pick (the picker), next, random |
-| Tools | screenshot an area or the screen, record the screen, pick a colour, the focus timer |
-| Switches | Do not disturb, Night light, Keep awake, Game mode, Power profile, Hide the bar |
+| Panels | Settings, Control center, Side panel, Notes, Keys, Power menu |
+| Wallpaper | Wallpaper (the picker), random |
 | Themes | wallpaper, and every file in `shell/themes/` |
 | Session | Lock, Restart the shell |
 
-Switches and themes keep the palette open, so you can see the change and try another.
+Themes keep the palette open, so you can try another. More commands (Dashboard, the launcher's
+modes, tools, switches) are in the file, turned off with `//` in front: delete the `//` to bring one back.
 Add your own command in `shell/panels/AppLauncher.qml` (`const cmds = [`):
 [GUIDE.md](GUIDE.md#add-a-command-to-the-launcher)
 

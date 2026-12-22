@@ -67,35 +67,35 @@ Item {
             const cmds = [
                 { group: "Panels", name: "Settings", hint: "Customize the shell", icon: "settings", run: () => Panels.open("settings"), keep: true },
                 { group: "Panels", name: "Control center", hint: "Wi-Fi, Bluetooth, sound, quick toggles", icon: "tune", run: () => Panels.open("control"), keep: true },
-                { group: "Panels", name: "Dashboard", hint: "Time, weather, calendar, music", icon: "dashboard", run: () => Panels.open("dashboard"), keep: true },
+                //{ group: "Panels", name: "Dashboard", hint: "Time, weather, calendar, music", icon: "dashboard", run: () => Panels.open("dashboard"), keep: true },
                 { group: "Panels", name: "Side panel", hint: "Notifications, notes, focus timer, system", icon: "right_panel_open", run: () => Panels.open("sidebar"), keep: true },
                 { group: "Panels", name: "Notes", hint: "Quick notes in the side panel", icon: "edit_note", run: () => Panels.open("sidebar", "notes"), keep: true },
                 { group: "Panels", name: "Keys", hint: "Every keyboard shortcut", icon: "keyboard", run: () => Panels.open("keys"), keep: true },
                 { group: "Panels", name: "Power menu", hint: "Lock, log out, shut down", icon: "power_settings_new", run: () => Panels.open("session"), keep: true },
 
-                { group: "Search", name: "Clipboard", hint: "Type ; — what you copied before", icon: "content_paste", run: go(";"), keep: true },
-                { group: "Search", name: "Emoji", hint: "Type : — find one and type it", icon: "mood", run: go(":"), keep: true },
-                { group: "Search", name: "Calculator", hint: "Type = — like =12*7 or =5 km to mi", icon: "calculate", run: go("="), keep: true },
-                { group: "Search", name: "Open windows", hint: "Type # — go to one", icon: "select_window", run: go("#"), keep: true },
-                { group: "Search", name: "The web", hint: "Type ? — search in your browser", icon: "travel_explore", run: go("?"), keep: true },
-                { group: "Search", name: "Apps", hint: "Clear the box — every app", icon: "apps", run: go(""), keep: true },
+                //{ group: "Search", name: "Clipboard", hint: "Type ; — what you copied before", icon: "content_paste", run: go(";"), keep: true },
+                //{ group: "Search", name: "Emoji", hint: "Type : — find one and type it", icon: "mood", run: go(":"), keep: true },
+                //{ group: "Search", name: "Calculator", hint: "Type = — like =12*7 or =5 km to mi", icon: "calculate", run: go("="), keep: true },
+                //{ group: "Search", name: "Open windows", hint: "Type # — go to one", icon: "select_window", run: go("#"), keep: true },
+                //{ group: "Search", name: "The web", hint: "Type ? — search in your browser", icon: "travel_explore", run: go("?"), keep: true },
+                //{ group: "Search", name: "Apps", hint: "Clear the box — every app", icon: "apps", run: go(""), keep: true },
 
-                { group: "Wallpaper", name: "Wallpaper: pick", hint: "The picker, with every picture in " + Config.wallpaper.folder, icon: "photo_library", run: () => Panels.open("wallpapers"), keep: true },
-                { group: "Wallpaper", name: "Wallpaper: next", hint: "From " + Config.wallpaper.folder, icon: "skip_next", run: () => Wallpapers.next() },
+                { group: "Wallpaper", name: "Wallpaper", hint: "The picker, with every picture in " + Config.wallpaper.folder, icon: "photo_library", run: () => Panels.open("wallpapers"), keep: true },
+                //{ group: "Wallpaper", name: "Wallpaper: next", hint: "From " + Config.wallpaper.folder, icon: "skip_next", run: () => Wallpapers.next() },
                 { group: "Wallpaper", name: "Wallpaper: random", hint: "From " + Config.wallpaper.folder, icon: "shuffle", run: () => Wallpapers.random() },
 
-                { group: "Tools", name: "Screenshot an area", hint: "Saved to ~/Pictures/Screenshots and copied", icon: "screenshot_region", run: () => later('exec "' + sc + 'screenshot.sh" area') },
-                { group: "Tools", name: "Screenshot the screen", hint: "Saved to ~/Pictures/Screenshots and copied", icon: "screenshot_monitor", run: () => later('exec "' + sc + 'screenshot.sh"') },
-                { group: "Tools", name: Toggles.recording ? "Stop recording" : "Record the screen", hint: "Saved to ~/Videos/Recordings", icon: Toggles.recording ? "stop_circle" : "screen_record", run: () => Toggles.toggleRecording() },
-                { group: "Tools", name: "Pick a colour", hint: "Its code is copied", icon: "colorize", run: () => later("hyprpicker -a") },
-                { group: "Tools", name: Focus.running ? "Focus timer: pause" : "Focus timer: start " + Config.timer.minutes + " minutes", hint: "Counts down, then notifies you", icon: "timer", run: () => Focus.running ? Focus.toggle() : Focus.start(Config.timer.minutes) },
+                //{ group: "Tools", name: "Screenshot an area", hint: "Saved to ~/Pictures/Screenshots and copied", icon: "screenshot_region", run: () => later('exec "' + sc + 'screenshot.sh" area') },
+                //{ group: "Tools", name: "Screenshot the screen", hint: "Saved to ~/Pictures/Screenshots and copied", icon: "screenshot_monitor", run: () => later('exec "' + sc + 'screenshot.sh"') },
+                //{ group: "Tools", name: Toggles.recording ? "Stop recording" : "Record the screen", hint: "Saved to ~/Videos/Recordings", icon: Toggles.recording ? "stop_circle" : "screen_record", run: () => Toggles.toggleRecording() },
+                //{ group: "Tools", name: "Pick a colour", hint: "Its code is copied", icon: "colorize", run: () => later("hyprpicker -a") },
+                //{ group: "Tools", name: Focus.running ? "Focus timer: pause" : "Focus timer: start " + Config.timer.minutes + " minutes", hint: "Counts down, then notifies you", icon: "timer", run: () => Focus.running ? Focus.toggle() : Focus.start(Config.timer.minutes) },
 
-                { group: "Switches", name: "Do not disturb", hint: Config.notifications.doNotDisturb ? "On — turn off" : "Off — turn on", icon: "notifications_off", run: () => Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb, keep: true },
-                { group: "Switches", name: "Night light", hint: Config.nightLight.enabled ? "On — turn off" : "Off — turn on", icon: "nightlight", run: () => Config.nightLight.enabled = !Config.nightLight.enabled, keep: true },
-                { group: "Switches", name: "Keep awake", hint: Toggles.keepAwake ? "On — turn off" : "Off — the screen won't lock or sleep", icon: "coffee", run: () => Toggles.keepAwake = !Toggles.keepAwake, keep: true },
-                { group: "Switches", name: "Game mode", hint: Toggles.gameMode ? "On — turn off" : "Off — no animations, blur or gaps", icon: "sports_esports", run: () => Toggles.gameMode = !Toggles.gameMode, keep: true },
-                { group: "Switches", name: "Power profile: " + Toggles.profileName, hint: "Switch to the next one", icon: Toggles.profileIcon, run: () => Toggles.nextProfile(), keep: true },
-                { group: "Switches", name: "Hide the bar", hint: "Super + Shift + B brings it back", icon: "vertical_align_top", run: () => Panels.barHidden = true },
+                //{ group: "Switches", name: "Do not disturb", hint: Config.notifications.doNotDisturb ? "On — turn off" : "Off — turn on", icon: "notifications_off", run: () => Config.notifications.doNotDisturb = !Config.notifications.doNotDisturb, keep: true },
+                //{ group: "Switches", name: "Night light", hint: Config.nightLight.enabled ? "On — turn off" : "Off — turn on", icon: "nightlight", run: () => Config.nightLight.enabled = !Config.nightLight.enabled, keep: true },
+                //{ group: "Switches", name: "Keep awake", hint: Toggles.keepAwake ? "On — turn off" : "Off — the screen won't lock or sleep", icon: "coffee", run: () => Toggles.keepAwake = !Toggles.keepAwake, keep: true },
+                //{ group: "Switches", name: "Game mode", hint: Toggles.gameMode ? "On — turn off" : "Off — no animations, blur or gaps", icon: "sports_esports", run: () => Toggles.gameMode = !Toggles.gameMode, keep: true },
+                //{ group: "Switches", name: "Power profile: " + Power.name, hint: "Switch to the next one", icon: Power.icon, run: () => Power.next(), keep: true },
+                //{ group: "Switches", name: "Hide the bar", hint: "Super + Shift + B brings it back", icon: "vertical_align_top", run: () => Panels.barHidden = true },
 
                 { group: "Themes", name: "Theme: wallpaper", hint: "Colours from your wallpaper", icon: "wallpaper", run: () => Config.appearance.theme = "wallpaper", keep: true },
 
@@ -149,7 +149,7 @@ Item {
         Label {
             anchors.fill: input
             visible: !input.text
-            text: "Search apps, or / for every command"
+            text: "Search apps"
             color: Theme.subtext
             font.pixelSize: Theme.fs + 5
         }
