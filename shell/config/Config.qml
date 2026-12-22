@@ -3,8 +3,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Every setting and its default. Values live in settings.json, which is
-// reloaded when you save it and written when you use the Settings panel.
+// Every setting and its default. Your values live in ~/.config/myshell/settings.json (outside the
+// repo, so they stay on this computer), which is reloaded when you save it and written when you use
+// the Settings panel. A setting missing from it takes the default below.
 // New setting = one new property here, then use it as Config.<group>.<name>.
 Singleton {
     id: root
@@ -43,14 +44,25 @@ Singleton {
         return edge === bar.position ? bar.gap + bar.thickness : 0;
     }
 
+    // Where your settings live. MYSHELL_CONFIG moves it (the tests use that).
+    readonly property string dir: Quickshell.env("MYSHELL_CONFIG") || (Quickshell.env("XDG_CONFIG_HOME") || home + "/.config") + "/myshell"
+    readonly property string settingsFile: dir + "/settings.json"
+    // The first time: make the folder, and move over a settings.json from inside the repo
+    // (where older versions kept it), so nothing you set is lost.
+    Process {
+        id: firstRun
+        command: ["sh", "-c", 'mkdir -p "$1" && if [ -f "$2" ]; then mv "$2" "$1/settings.json" && echo moved; fi',
+            "sh", root.dir, Quickshell.shellPath("settings.json")]
+        stdout: StdioCollector { onStreamFinished: text.trim() === "moved" ? file.reload() : file.writeAdapter() }
+    }
     FileView {
         id: file
-        path: Quickshell.shellPath("settings.json")
+        path: root.settingsFile
         watchChanges: true
         blockLoading: true
         onFileChanged: reload()
         onAdapterUpdated: saveTimer.restart()
-        onLoadFailed: error => { if (error === FileViewError.FileNotFound) writeAdapter(); }
+        onLoadFailed: error => { if (error === FileViewError.FileNotFound) firstRun.running = true; }
 
         JsonAdapter {
             id: data

@@ -49,7 +49,7 @@ The desktop has a large clock with the date, weather and what's playing.
 All of them: [docs/KEYS.md](docs/KEYS.md).
 
 ## Customize
-Most things are in the Settings panel (`SUPER+K`) or `shell/settings.json` (applies on save).
+Most things are in the Settings panel (`SUPER+K`) or `~/.config/myshell/settings.json` (applies on save). That file is yours: it lives outside the repo, so your city, wallpaper and other choices never get pushed.
 Hyprland's gaps, apps, keyboard and cursor are in `hypr/settings.lua`.
 For anything else, find the file in [docs/CODEMAP.md](docs/CODEMAP.md) and follow a recipe in
 [docs/GUIDE.md](docs/GUIDE.md).

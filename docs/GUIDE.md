@@ -61,7 +61,7 @@ Icon names come from https://fonts.google.com/icons (use the name in lowercase w
 ## Recipes
 
 ### Make the bar taller, move it, change the gap
-Settings > Bar, or in `shell/settings.json`:
+Settings > Bar, or in `~/.config/myshell/settings.json`:
 ```json
 "bar": { "thickness": 44, "gap": 10, "position": "bottom" }
 ```

@@ -4,7 +4,8 @@ Every setting the shell has, its default, and what it does.
 
 ## Three ways to change a setting
 1. **The Settings panel** (`SUPER+K`, or the gear in the control center). Changes apply at once and are saved.
-2. **`shell/settings.json`**. Edit and save; the shell picks it up at once. A setting you never
+2. **`~/.config/myshell/settings.json`**. Edit and save; the shell picks it up at once. It is outside the
+   repo, so it stays on this computer and is never pushed. The shell makes it the first time it runs. A setting you never
    changed may not be in the file yet: add it in its group, like `"bar": { "thickness": 44 }`.
 3. **From a terminal**, for a few of them: `qs -p ~/dotfiles/shell ipc call theme set nord`,
    `... ipc call bar position left` (all commands: [FEATURES.md](FEATURES.md#terminal-commands)).

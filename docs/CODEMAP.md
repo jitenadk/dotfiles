@@ -38,8 +38,8 @@ In VS Code or Codium, `Ctrl+Shift+F` does the same search, and `Ctrl+P` opens a 
 | What you see | File | Look for |
 |---|---|---|
 | The three floating islands | `shell/components/Island.qml` | `pad` (space inside), the `Glass` it draws, `tuck` (hiding) |
-| Which widgets are on each island, and their order | `shell/settings.json` | `bar.start`, `bar.center`, `bar.end` (or Settings > Widgets) |
-| Height of the islands, gap to the screen edge, which edge | `shell/settings.json` | `bar.thickness`, `bar.gap`, `bar.position` (or Settings > Bar) |
+| Which widgets are on each island, and their order | `~/.config/myshell/settings.json` | `bar.start`, `bar.center`, `bar.end` (or Settings > Widgets) |
+| Height of the islands, gap to the screen edge, which edge | `~/.config/myshell/settings.json` | `bar.thickness`, `bar.gap`, `bar.position` (or Settings > Bar) |
 | The glass surface and its lit edge | `shell/components/Glass.qml` | `fill`, `border`, the `Gradient`, the `RectangularShadow` |
 | The leaf shape (two round corners, two tight) | `shell/config/Theme.qml` | `function corner()`; `shell/components/Shaped.qml` uses it |
 | One widget (a clock, an icon...) | `shell/widgets/<Name>.qml` | one file per widget, the name is the file name |
@@ -135,7 +135,7 @@ the computer   -> services/          --+                --> cards/    (hover car
 | Path | What it is |
 |---|---|
 | `shell/shell.qml` | The shell's starting point: makes the windows for each screen, starts the services |
-| `shell/settings.json` | Your settings. Edit and save, and the shell changes at once |
+| `~/.config/myshell/settings.json` | Your settings (not in the repo). Edit and save, and the shell changes at once. The defaults are in `shell/config/Config.qml` |
 | `shell/themes/*.json` | One colour scheme per file |
 | `shell/data/emoji.tsv` | The emoji the launcher searches |
 | `foot/foot.ini` | The terminal |
