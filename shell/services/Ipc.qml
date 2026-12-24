@@ -55,6 +55,9 @@ Scope {
         target: "power"
         function auto(): void { Power.setAuto(); }
         function set(name: string): void { const i = ["saver", "balanced", "performance"].indexOf(name); if (i >= 0) Power.pick(i); }
+        // The profiles this computer has, and the firmware's own mode
+        function list(): string { return Power.choices.map(p => ["saver", "balanced", "performance"][p]).join(" "); }
+        function firmware(): string { return Power.firmware; }
         function get(): string { return Power.name.toLowerCase() + (Power.auto ? " (auto: " + Power.reason + ")" : ""); }
     }
     IpcHandler {

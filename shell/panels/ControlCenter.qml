@@ -74,13 +74,15 @@ Item {
                 Toggle { icon: "hide_source"; text: "Hide the bar"; active: Panels.barHidden; onClicked: Panels.barHidden = !Panels.barHidden }
             }
             // Power profile. Auto follows the charger, the battery, game mode and how busy the CPU is.
+            // Hidden when the computer has no power profiles service.
             ColumnLayout {
+                visible: Power.available
                 spacing: 6
                 RowLayout {
                     spacing: 6
                     Repeater {
-                        model: [{ p: -1, icon: "auto_mode", name: "Auto" }, { p: 0, icon: "energy_savings_leaf", name: "Saver" },
-                            { p: 1, icon: "balance", name: "Balanced" }, { p: 2, icon: "bolt", name: "Performance" }]
+                        // Only the profiles this computer has (Power.choices)
+                        model: [{ p: -1, icon: "auto_mode", name: "Auto" }].concat(Power.choices.map(p => ({ p: p, icon: Power.icons[p], name: Power.names[p] })))
                         Button {
                             required property var modelData
                             Layout.fillWidth: true
@@ -98,6 +100,7 @@ Item {
                 Label {
                     Layout.fillWidth: true
                     text: Power.name + (Power.auto ? "  ·  auto, " + Power.reason : "  ·  picked by hand")
+                        + (Power.firmware ? "  ·  firmware: " + Power.firmware : "") + (Power.degraded ? "  ·  held back: " + Power.degraded : "")
                     color: Theme.subtext
                     font.pixelSize: Theme.fs - 2
                     horizontalAlignment: Text.AlignHCenter

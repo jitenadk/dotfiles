@@ -142,7 +142,19 @@ airplane key leaves behind), turning it on unblocks it first.
 Opens the side panel on its inbox: every notification, grouped by app.
 
 ## Power profiles
-The control center's power row, the PowerProfile widget, or Settings > System.
+The control center's power row, the PowerProfile widget on the bar, or Settings > System.
+On the bar: click to open the control center and pick one, scroll to step through them,
+right click for auto.
+
+What's offered comes from the computer, through power-profiles-daemon (or tuned-ppd), so it
+works on any PC that runs one of them. Every computer has Saver and Balanced; Performance shows
+only where the CPU or firmware supports it (many desktops don't have it). Where there is no
+such service, the row and the bar widget are hidden. Next to the profile, the control center shows
+the **firmware's own mode** (`/sys/firmware/acpi/platform_profile`, for example `low-power`,
+`balanced`, `performance`), the one a laptop's mode light follows. It also shows why performance
+is held back, if it is (too hot, or the laptop is on a lap). If a profile you pick doesn't take,
+a notification says so. A change made elsewhere (`powerprofilesctl`, a laptop's own mode key)
+shows at once.
 
 | Profile | When auto picks it |
 |---|---|
@@ -151,7 +163,9 @@ The control center's power row, the PowerProfile widget, or Settings > System.
 | **Performance** | game mode is on (unless the battery is low), or plugged in and the CPU has been above 75% (`power.busyAt`) for 20 s (`power.busyFor`). It goes back after a calm minute |
 
 Picking a profile by hand turns auto off; **Auto** turns it on again. The profiles come from
-power-profiles-daemon: check with `powerprofilesctl`, or `qs -p ~/dotfiles/shell ipc call power get`.
+power-profiles-daemon: check with `powerprofilesctl`. From a script: `ipc call power get`, `list`
+(the profiles this computer has), `firmware`, `set saver|balanced|performance`, `auto`.
+Without performance, auto uses balanced where it would use performance.
 
 ## Game mode
 The control center, or `qs -p ~/dotfiles/shell ipc call toggle gameMode`. While it's on:

@@ -171,7 +171,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Network.qml` | Wi-Fi or wired. Click for the network list. |
 | `NightLight.qml` | Warm screen at night. Scroll to change how warm. |
 | `Notifications.qml` | A bell with the number of notifications. Right click toggles do not disturb. |
-| `PowerProfile.qml` | Power saver, balanced or performance. Click for the next (that turns auto off), right click to go back to auto. |
+| `PowerProfile.qml` | The power profile in use. Click opens the control center to pick one, scroll steps through them, right click goes back to auto. Hidden without a power profiles service. |
 | `Recording.qml` | Shows while recording. Click to stop. |
 | `Screenshot.qml` | Click: screenshot of an area. Right click: the whole screen. |
 | `Separator.qml` | A short line between widgets |
@@ -265,7 +265,7 @@ The first comment in each file says what it is; this list is those comments.
 | `Osd.qml` | Volume or brightness just changed: the middle island shows it for a moment. While the pointer is on it, it stays, and you can scroll or click to change it. Turn it off in Settings > System (controls.osd). |
 | `Panels.qml` | Which panel is open, and on which screen. Only one is open at a time. |
 | `Player.qml` | The music or video app playing now (any app that supports MPRIS), with its title and artist. |
-| `Power.qml` | Power profiles (saver, balanced, performance), through power-profiles-daemon. Auto (Config.power.auto) picks one by itself: on battery, or the battery low, saver; plugged in, balanced; game mode, or busy while plugged in, performance. |
+| `Power.qml` | Power profiles, through power-profiles-daemon or tuned-ppd: only the ones the computer has (`choices`), the firmware's own mode (`firmware`), why performance is held back (`degraded`); warns when a pick doesn't take. Auto (Config.power.auto) picks one by itself: on battery, or the battery low, saver; plugged in, balanced; game mode, or busy while plugged in, performance. |
 | `Shortcuts.qml` | What Hyprland keybinds can trigger: hl.dsp.global("myshell:<name>"). The keys themselves are in hypr/shellbinds.lua (and hypr/keybinds.lua for the rest). |
 | `SysInfo.qml` | CPU, memory, disk, temperature, network speed, uptime and the busiest programs. Reads /proc only while something on screen shows it (users > 0). |
 | `Toggles.qml` | Quick settings that aren't saved: keep awake, game mode, recording. And the night light: hyprsunset, eased over hyprctl |
