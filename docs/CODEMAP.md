@@ -258,7 +258,8 @@ The first comment in each file says what it is; this list is those comments.
 | `Hover.qml` | The hover card: which bar widget the mouse is on, and what card it shows. Widgets ask for one with components/HoverTip.qml; panels/HoverCard.qml draws it. |
 | `Idle.qml` | Lock and turn the screen off after a while without input (Settings > System). Keep awake, and apps playing video, hold both off. |
 | `Ipc.qml` | Commands for the terminal, scripts and keybinds: qs -p ~/dotfiles/shell ipc call <target> <function> List them all: qs -p ~/dotfiles/shell ipc show |
-| `LockState.qml` | Whether the screen is locked. Set locked = true to lock; panels/Lock.qml does the rest. |
+| `LockState.qml` | Whether the screen is locked (kept across shell restarts), and whether the lock screen is really up. Set locked = true to lock; panels/Lock.qml does the rest. |
+| `Logind.qml` | Locks before the computer sleeps (holds a delay sleep inhibitor, lets go once the lock is up), on `loginctl lock-session`, and again after a crash while locked (logind's LockedHint). |
 | `Net.qml` | Wi-Fi, wired and Bluetooth state, plus the lists the menus show |
 | `Notes.qml` | The side panel's notes, kept in ~/.local/state/myshell/notes.md |
 | `Todo.qml` | The side panel's to-do list, kept in ~/.local/state/myshell/todo.json, and where the Notes tab is split. An unreadable file is kept as todo.json.bad. |

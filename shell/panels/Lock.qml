@@ -55,7 +55,9 @@ Scope {
     }
 
     WlSessionLock {
+        id: sessionLock
         locked: LockState.locked
+        onSecureStateChanged: LockState.secure = secure
         WlSessionLockSurface {
             color: "black"
             LockSurface { anchors.fill: parent; lock: root }

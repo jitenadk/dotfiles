@@ -284,6 +284,19 @@ If the shell isn't running, `SUPER+L` opens hyprlock instead; `SUPER+ALT+L` alwa
 Settings > System can lock and turn the screen off after some idle minutes (off by default).
 Keep awake, and apps playing video, hold both off.
 
+**It always locks before the computer sleeps**: closing the lid, the sleep key, `SUPER+SHIFT+L`,
+the power menu or `systemctl suspend`. So the screen is locked when you open the lid, however long
+it slept. The shell does this itself (`services/Logind.qml`), so it works with or without hypridle
+and under `./try.sh`. It keeps a short "wait" on sleep (see `systemd-inhibit --list`: *Lock
+screen*). When the computer is about to sleep it locks, waits until the lock screen is on screen,
+then lets the sleep go on. logind never waits more than a few seconds, so this can't keep a
+computer awake. `loginctl lock-session` locks too.
+
+If the shell restarts while locked, the new one keeps the lock screen up. If it crashes and
+starts again, it locks again at once (logind remembers the session was locked). Either way you
+don't get Hyprland's "lock screen died" screen, and the computer isn't left open. If it ever
+shows anyway, `SUPER+ALT+L` brings up hyprlock in its place.
+
 ## Screenshots and recording
 | Keys | Does | Saved to |
 |---|---|---|

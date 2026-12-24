@@ -69,4 +69,4 @@ section("Lock and power")
 -- SUPER+ALT+L brings up hyprlock if the lock screen ever fails.
 bind("SUPER + L", "qs -p " .. s.shell .. " ipc call lock lock || pidof hyprlock || hyprlock", "*Lock", locked)
 bind("SUPER + ALT + L", "pidof hyprlock || hyprlock", "Lock with hyprlock (spare)", locked)
-bind("SUPER + SHIFT + L", "systemctl suspend", "Sleep", locked)  -- hypridle locks first
+bind("SUPER + SHIFT + L", "systemctl suspend", "Sleep", locked)  -- the shell locks first (services/Logind.qml)
