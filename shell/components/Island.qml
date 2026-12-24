@@ -91,10 +91,16 @@ Item {
         anchors.fill: parent
         clip: true
 
-        // The widgets
+        // The widgets. They hold to the island's own end (start island: its start), so when the
+        // island grows or shrinks (a longer window title) only its far end moves and the widgets
+        // stay still. Centered, they would slide along with the island's springy resize.
         Grid {
             id: section
-            anchors.centerIn: parent
+            readonly property real rest: root.align === "start" ? root.pad
+                : root.align === "end" ? (root.vertical ? parent.height : parent.width) - (root.vertical ? height : width) - root.pad
+                : ((root.vertical ? parent.height : parent.width) - (root.vertical ? height : width)) / 2
+            x: root.vertical ? (parent.width - width) / 2 : rest
+            y: root.vertical ? rest : (parent.height - height) / 2
             opacity: (root.peek ? 0 : 1) * Math.max(0, 1 - root.q * 3)
             visible: opacity > 0
             Behavior on opacity { enabled: !root.opened; NumberAnimation { duration: Theme.dur(160) } }
