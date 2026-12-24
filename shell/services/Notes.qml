@@ -9,12 +9,15 @@ Singleton {
     readonly property string path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/myshell/notes.md"
     property string text: ""
     property bool saved: true
+    // Saved a moment after you stop typing, and at once when the side panel closes
     function set(t: string) { if (t === text) return; text = t; saved = false; later.restart(); }
-    Timer { id: later; interval: 600; onTriggered: { mkdir.running = true; } }
-    Process { id: mkdir; command: ["mkdir", "-p", root.path.replace(/\/[^/]*$/, "")]; onExited: { file.setText(root.text); root.saved = true; } }
+    Timer { id: later; interval: 600; onTriggered: root.save() }
+    function save() { later.stop(); if (!saved) { file.setText(text); saved = true; } }
+    Process { running: true; command: ["mkdir", "-p", root.path.replace(/\/[^/]*$/, "")] }
     FileView {
         id: file
         path: root.path
+        blockWrites: true       // each save is finished before the next step
         printErrors: false
         onLoaded: root.text = text()
     }

@@ -42,6 +42,14 @@ Scope {
         function set(path: string): void { Wallpapers.set(path); }
         function get(): string { return Config.wallpaper.path; }
     }
+    // The to-do list: ipc call todo add "Buy milk" / list / done 2 / clearDone
+    IpcHandler {
+        target: "todo"
+        function add(text: string): void { Todo.add(text); }
+        function list(): string { return Todo.list(); }
+        function done(n: int): void { Todo.toggle(n - 1); }     // tick or untick the nth (from 1)
+        function clearDone(): void { Todo.clearDone(); }
+    }
     IpcHandler {
         target: "shell"
         function restart(): void { Quickshell.reload(true); }

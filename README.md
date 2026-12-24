@@ -25,7 +25,7 @@ the control center or power menu. Volume and brightness show inside the middle i
 point at that strip to scroll or drag the level.
 
 Point at a bar widget and a glass **hover card** shows its details. The **side panel**
-(`SUPER+N`) slides in with notifications, notes, a focus timer and the computer's health.
+(`SUPER+N`) slides in with notifications, a to-do list and notes, a focus timer and the computer's health.
 The desktop has a large clock with the date, weather and what's playing.
 
 ## Keys you'll use most
@@ -39,7 +39,7 @@ recording and the system.
 | `SUPER + Space` | launcher (`/` command palette, `;` clipboard, `=` maths, `:` emoji, `#` windows, `?` web) |
 | `SUPER + SHIFT + Space` | command palette: every command, in groups |
 | `SUPER + V` / `SUPER + Tab` | clipboard / find an open window |
-| `SUPER + A` / `SUPER + N` / `SUPER + K` | control center / side panel (notifications, notes) / settings |
+| `SUPER + A` / `SUPER + N` / `SUPER + K` | control center / side panel (notifications, to-do, notes) / settings |
 | `SUPER + SHIFT + A` | dashboard (or click the clock) |
 | `SUPER + ]` / `SUPER + [` / `SUPER + SHIFT + M` | louder / quieter / mute (the media keys work too) |
 | `SUPER + SHIFT + ]` / `SUPER + SHIFT + [` | brighter / dimmer |

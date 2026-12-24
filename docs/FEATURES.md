@@ -195,7 +195,19 @@ Time and weather, the month's calendar (arrows change the month), music, and the
 ## Side panel (`SUPER+N`)
 Slides in from the side (Settings > Panels: left or right, and its width). Four tabs:
 - **Inbox**: notifications grouped by app. The × clears one app's, Clear all clears every one.
-- **Notes**: type, and it saves by itself to `~/.local/state/myshell/notes.md`.
+- **Notes**: a to-do list on top and your notes below. Drag the handle between them to give
+  either more room (double-click it to reset). Both stay on this computer and save by themselves.
+  - **To do**, saved to `~/.local/state/myshell/todo.json`: type a task and press Enter. Tick
+    the circle when it's done: it moves under **Done** with a line through it, and the bar under
+    the heading fills up. Click a task's text to change it (Enter keeps it, Esc undoes it, empty
+    deletes it); point at it for the × to delete it. The ✓✓ button clears the done ones. A task
+    older than an hour shows its age (3h, 2d).
+    Keys: ↓ from the field goes into the list, ↑ ↓ move, Space ticks, Enter changes the text,
+    Delete removes, ↑ at the top goes back to the field.
+    From a script: `ipc call todo add "Buy milk"`, `list`, `done 2` (ticks the second),
+    `clearDone`.
+  - **Notes**, saved to `~/.local/state/myshell/notes.md`: plain text, saved as you type, and
+    at once when the panel closes.
 - **Focus**: a countdown timer (5 to 90 minutes). It notifies you when done, and shows on the bar while running.
   `SUPER+SHIFT+T` starts or pauses it.
 - **System**: CPU and memory graphs, temperature, disk, network, uptime, and the busiest programs.

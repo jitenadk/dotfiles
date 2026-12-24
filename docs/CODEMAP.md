@@ -144,7 +144,7 @@ the computer   -> services/          --+                --> cards/    (hover car
 | `fastfetch/config.jsonc` | The system summary shown in a new terminal |
 | `try.sh` | Try the shell inside your current session |
 | `install.sh` | Link everything into `~/.config` for good (`--undo` goes back) |
-| `~/.local/state/myshell/` | Not in the repo: your notes (`notes.md`) and the terminal colours |
+| `~/.local/state/myshell/` | Not in the repo: your notes (`notes.md`), to-do list (`todo.json`) and the terminal colours |
 
 ## Every shell file
 The first comment in each file says what it is; this list is those comments.
@@ -261,6 +261,7 @@ The first comment in each file says what it is; this list is those comments.
 | `LockState.qml` | Whether the screen is locked. Set locked = true to lock; panels/Lock.qml does the rest. |
 | `Net.qml` | Wi-Fi, wired and Bluetooth state, plus the lists the menus show |
 | `Notes.qml` | The side panel's notes, kept in ~/.local/state/myshell/notes.md |
+| `Todo.qml` | The side panel's to-do list, kept in ~/.local/state/myshell/todo.json, and where the Notes tab is split. An unreadable file is kept as todo.json.bad. |
 | `Notifs.qml` | Receives notifications from apps. popups: the ones on screen now. all: every one kept. |
 | `Osd.qml` | Volume or brightness just changed: the middle island shows it for a moment. While the pointer is on it, it stays, and you can scroll or click to change it. Turn it off in Settings > System (controls.osd). |
 | `Panels.qml` | Which panel is open, and on which screen. Only one is open at a time. |
