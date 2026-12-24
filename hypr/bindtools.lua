@@ -9,6 +9,30 @@
 -- action is a program to run (a string), a Hyprland action (hl.dsp...), or a Lua function.
 -- Each key first drops whatever it did before, so loading the files again never doubles a key.
 local M = {}
+
+-- Hyprland drops a key only when its modifiers are written in the same order as when it was
+-- bound ("CTRL + SUPER + Right" is not "SUPER + CTRL + Right"), so try every order. Without
+-- this, another setup's key (Caelestia's, under ./try.sh) stays and both run.
+local function unbind_all(key)
+    local parts = {}
+    for p in key:gmatch("[^+]+") do parts[#parts + 1] = p:match("^%s*(.-)%s*$") end
+    local last = table.remove(parts)
+    local function each(done, left)
+        if #left == 0 then
+            local t = {}
+            for _, p in ipairs(done) do t[#t + 1] = p end
+            t[#t + 1] = last
+            pcall(hl.unbind, table.concat(t, " + "))
+            return
+        end
+        for i = 1, #left do
+            local rest = {}
+            for j = 1, #left do if j ~= i then rest[#rest + 1] = left[j] end end
+            done[#done + 1] = left[i]; each(done, rest); done[#done] = nil
+        end
+    end
+    each({}, parts)
+end
 local group = "Other"
 
 function M.section(name) group = name end
@@ -25,7 +49,7 @@ function M.bind(keys, action, description, flags)
         f.description = group .. " · " .. (star and "★ " or "") .. description
     end
     for _, key in ipairs(type(keys) == "table" and keys or { keys }) do
-        pcall(hl.unbind, key)
+        unbind_all(key)
         hl.bind(key, action, f)
     end
 end
